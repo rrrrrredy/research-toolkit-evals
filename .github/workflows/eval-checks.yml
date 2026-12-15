@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: rrrrrredy/research-toolkit
-          ref: 3aada856fd9a9931683bc00b533b5ce84cbaf217 # v4.0.2
+          ref: b74bb4cb7c8dcbb764d3aec95eed67f88eb94e85 # v4.1.0
           path: research-toolkit
           fetch-depth: 0
           persist-credentials: false

@@ -6,16 +6,16 @@ This independent suite tests [Research Toolkit](https://github.com/rrrrrredy/res
 
 ## Run offline
 
-Use Python 3.10+ and Git with full history. CI tests v4.0.2. The offline checks use synthetic responses and local fixtures. No API key, paid request or source download is required.
+Use Python 3.10+ and Git with full history. CI tests v4.1.0. The offline checks use synthetic responses and local fixtures. No API key, paid request or source download is required.
 
 ```sh
-git clone --branch v4.0.2 https://github.com/rrrrrredy/research-toolkit.git
+git clone --branch v4.1.0 https://github.com/rrrrrredy/research-toolkit.git
 git clone https://github.com/rrrrrredy/research-toolkit-evals.git
 cd research-toolkit-evals
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_evals.py
 ```
 
-Set `RESEARCH_TOOLKIT_ROOT=/path/to/checkout` to test another checkout. The default is `../research-toolkit`. Select a tag in that checkout before running the suite. Historical comparisons read pinned Git objects. A changed protocol or runtime can block replay. In particular the experimental v4b probe requires a matching v4 assignment. The shipping v3 reviewer is used only for offline transport simulations on v4.0.2.
+Set `RESEARCH_TOOLKIT_ROOT=/path/to/checkout` to test another checkout. The default is `../research-toolkit`. Select a tag in that checkout before running the suite. Historical comparisons read pinned Git objects. A changed protocol or runtime can block replay. In particular the experimental v4b probe requires a matching v4 assignment. The shipping v3 reviewer is used only for offline transport simulations on v4.1.0.
 
 [Inputs and reproduction notes](evals/README.md) cover the frozen evidence and [judge rubric](evals/rubrics/blinded-pairwise.v2.json). Keep local receipts in `evals/runs/` and originals in `evals/cache/`. When receipts are present, additional checks replay them read-only. Live runners are separate from this command.
 
