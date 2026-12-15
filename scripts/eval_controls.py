@@ -1,6 +1,6 @@
 """Offline test inputs shared by saved-contract replay and budget measurements."""
 import toolkit_loader  # Resolve the tested checkout before any runtime imports.
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
 from datetime import datetime, timedelta, timezone
 from itertools import count
 import json
@@ -17,6 +17,20 @@ def missing_replay(test, message):
     test.skipTest(message)
 
 
+def supports_v42():
+    import verify_draft
+    import reasoning_guard as guard
+    import research_guidance
+    version = tuple(map(int, (toolkit_loader.TOOLKIT_ROOT / "VERSION").read_text().strip().split(".")))
+    features = (hasattr(guard, "calibrated_prompt_tokens"), hasattr(guard, "check_revision_budget"),
+                hasattr(research_guidance, "writer_guidance"), verify_draft.RULE_VERSION == "p2-v2")
+    if version < (4, 2, 0) and not any(features) and verify_draft.RULE_VERSION == "p2-v1":
+        return False
+    if not all(features):
+        raise AssertionError("Incomplete v4.2 runtime")
+    return True
+
+
 def offline():
     os.environ.update(RESEARCH_TOOLKIT_REVIEW_CONFIG="",
                       RESEARCH_TOOLKIT_REVIEW_BACKEND="", PYTHONDONTWRITEBYTECODE="1")
@@ -26,6 +40,7 @@ def offline():
 def frozen_p2_inputs():
     """Read the release ledger's original prompt sources while replaying historical receipts."""
     import run_release_slice as release
+    import verify_draft
 
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
@@ -33,7 +48,14 @@ def frozen_p2_inputs():
             path = root / name
             path.parent.mkdir(exist_ok=True)
             path.write_bytes(release.p0.git("show", f"{release.BASE}:{name}"))
-        with patch.object(release.p0, "ROOT", root):
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(release.p0, "ROOT", root))
+            # p2-v1 had no inline arithmetic. The new check would divert a
+            # historical exit into a rewrite, changing both request and budget.
+            if verify_draft.RULE_VERSION == "p2-v2":
+                stack.enter_context(patch.object(verify_draft, "inline_arithmetic_checks", lambda *_: None))
+            for module in (release, release.p2, verify_draft):
+                stack.enter_context(patch.object(module, "RULE_VERSION", "p2-v1"))
             yield
 
 

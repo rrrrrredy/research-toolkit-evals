@@ -56,6 +56,45 @@ class ReplayTests(unittest.TestCase):
         self.assertTrue(assess_shadow(CASE, mixed, True)["anchors"]["东站"])
         self.assertFalse(assess_shadow(CASE, mixed.replace("百分点）", "%）"), True)["anchors"]["东站"])
 
+    def test_live_rule_on_frozen_track_b(self):
+        from eval_controls import supports_v42
+        if not supports_v42():
+            return
+        from decimal import Decimal
+        import run_release_slice as release
+        import run_track_b_eval as track
+        if not track.RUN.exists():
+            missing_replay(self, "Private Track B replay unavailable")
+        delivered = []
+        inspected = set()
+        for path in sorted((track.RUN / "records").glob("*.json")):
+            row = release.p2.checked(path)[0]
+            if row["delivered"]:
+                self.check_clean(row["report"])
+                delivered.append(row["core"])
+            if path.stem not in {"trackb_0_9", "trackb_3_9", "trackb_4_9"}:
+                continue
+            inspected.add(path.stem)
+            draft = row["initial"]
+            check = verify_draft(draft, mode="enforce")
+            inline = [f for f in check["tier_a"] if f["rule"] == "inline_arithmetic"]
+            if path.stem != "trackb_4_9":
+                self.assertEqual(inline, [])
+                continue
+            self.assertIn("187,000 ÷ 10.58 = 17,675 单/月 ≈ 589 单/日", draft.splitlines()[138].replace("**", ""))
+            self.assertTrue(check["blocked"])
+            finding, = inline
+            self.assertEqual((finding["line"], finding["expression"], finding["observed"]),
+                             (183, "500×7.64×30 − 187,000 = −28,300", "-28300"))
+            exact = 500 * Decimal("7.64") * 30 - 187000
+            lo, hi = map(Decimal, finding["expected_interval"])
+            self.assertTrue(lo <= exact == -72400 <= hi < Decimal(finding["observed_interval"][0]))
+        self.assertEqual((len(inspected), len(delivered), sum(delivered)), (3, 23, 19))
+        historical, _ = release.p2.checked(release.V2 / "records/unit_4_9_0.json")
+        live = verify_draft(historical["report"], mode="enforce")
+        self.assertEqual([(f["line"], f["rule"]) for f in live["tier_a"]], [(158, "inline_arithmetic")])
+        print("p2-v2: L183 caught (-72400), L139 clean, 0/23 false blocks (19 core, 4 long), v2 L158 caught")
+
     def test_archived_standard_repairs(self):
         import run_release_slice as release
         import standard_review as standard

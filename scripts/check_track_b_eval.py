@@ -12,7 +12,7 @@ from unittest.mock import patch
 import benchmark_transport as tx
 from check_reasoning_guard import decode_review
 from check_run_benchmark import exit_response, response
-from eval_controls import frozen_p2_inputs, offline
+from eval_controls import frozen_p2_inputs, offline, supports_v42
 import run_release_slice as release
 import run_track_b_eval as track
 import track_b_budget as budget
@@ -260,9 +260,136 @@ class Replay:
         raise Captured()
 
 
-def historical():
+class TrackReplay:
+    """Rebuild and authenticate original author/exit wires without dispatch."""
+    carried = False
+
+    def __init__(self, calls):
+        self.calls = calls
+        self.seen = {}
+        self.blocked = {}
+
+    def unit(self, unit):
+        return [self.calls[k] for k in self.seen if self.calls[k]["unit"] == unit]
+
+    def call(self, name, model, messages, cap, *, unit, until, review, slot):
+        row = self.calls.get(name)
+        if name == "trackb_2_2_1_exit_step1":
+            # The validation text on this historical repair predates v4.0.2.
+            # Rebuild its wire only. The current validator still judges the reply.
+            prior = messages[-1]["content"].replace("verdict must be one of: pass, issues_found, inconclusive.",
+                                                    "Return the standard review verdict and its basis.")
+            messages = [*messages[:-1], dict(messages[-1], content=prior)]
+        wire = budget.serialize(model, messages, row["output_limit"] if row else cap)
+        if not row:
+            self.blocked[unit] = (wire, review, cap)
+            raise tx.UnitLimit("unit_budget")
+        if (name in self.seen or row["unit"] != unit or row["model"] != model or
+                row["request_sha256"] != tx.sha(wire) or row["input_reserved"] != budget.prompt_bound(wire)):
+            raise tx.Halt("request_drift " + name)
+        self.seen[name] = wire
+        return row
+
+
+def replay_track(cases):
+    from run_exit_v4_probe import SNAPSHOTS
+    if release.snapshot_digest(track.RUN) != dict(SNAPSHOTS)[track.RUN]:
+        raise tx.Halt("Track B snapshot changed")
+    def load(group):
+        return {p.stem: release.p2.checked(p)[0] for p in sorted((track.RUN / group).glob("*.json"))}
+    book = TrackReplay(load("calls"))
+    records = load("records")
+    core = []
+    with patch.object(release.p2, "route", side_effect=route), patch.object(tx, "post", side_effect=AssertionError):
+        for unit, row in records.items():
+            _, m, i = track.SCHEDULE[unit]
+            case, packet = cases[i]
+            with ExitStack() as stack:
+                if unit in ("trackb_3_8", "trackb_4_9"):
+                    # Reconstruct prior inputs from the sealed preflights. Check the same drafts
+                    # independently with the current rules in check_benchmark_replays.py.
+                    prior = []
+                    for f in row["preflights"]:
+                        errors = [f"Tier A {a['rule']} in final.md at line(s) {a['lines']}." for a in f["findings"]]
+                        prior.append(dict(ok=not f["blocked"], errors=errors, preflight=dict(
+                            mode="enforce", rule_version=release.RULE_VERSION, tier_a_count=f["count"],
+                            tier_a=f["findings"], blocked=f["blocked"])))
+                    stack.enter_context(patch.object(release.workflow, "check_draft", side_effect=prior))
+                result = release.author(book, unit, release.MODELS[m], "V4", case, packet,
+                                        budget.writer_prompt(case["language"]), i < 4)
+            if i < 4:
+                core.append((result, track.shadow(case, result)))
+    if set(book.seen) != set(book.calls):
+        raise tx.Halt("incomplete_track_reconstruction")
+    return book, core
+
+
+def verify_v42(cases, calls):
+    guard = release.reasoning_guard
+    book, core = replay_track(cases)
+    systems = [*release.systems().values(), release.p0.JUDGE, budget.build_review_messages({})[0]["content"]]
+    lookup = {tx.sha(text): text for text in systems}
+    historical = {}
+    for key, row in calls.items():
+        first, *rest = row["messages"]
+        messages = [dict(role="system", content=lookup[first["sha256"]]), *rest]
+        historical[key] = budget.serialize(row["model"], messages, row["output_limit"])
+    for label, rows, wires, expected, unknown in (("release", calls, historical, 332, 396823),
+                                                  ("track", book.calls, book.seen, 69, 39005)):
+        margins = []
+        held = 0
+        for name, wire in wires.items():
+            row = rows[name]
+            if tx.sha(wire) != row["request_sha256"]:
+                raise tx.Halt("request_drift " + name)
+            prompt = (row.get("usage") or {}).get("prompt_tokens")
+            if prompt is None:
+                if row["billing"] != "unknown_billing" or tx.charge(row) != row["reserved"]:
+                    raise tx.Halt("unknown_billing_drift")
+                held += row["reserved"]
+                continue
+            bound = guard.calibrated_prompt_tokens(tx.strict(wire))
+            if row["billing"] != "known" or type(prompt) is not int or prompt <= 0 or 5 * bound < 6 * prompt:
+                raise tx.Halt("insufficient_production_margin " + name)
+            margins.append(bound / prompt - 1)
+        if len(margins) != expected or held != unknown:
+            raise tx.Halt("production_denominator")
+        print(f"{label}: {len(margins)} measured, 0 underestimates, min margin {min(margins):.4%}, held={held}")
+
+    gaps = {"trackb_0_9": 10852, "trackb_3_9": 8267, "trackb_4_9": 6257}
+    if book.blocked.keys() != gaps.keys():
+        raise tx.Halt("missing_revision")
+    for unit, (wire, review, cap) in book.blocked.items():
+        body = tx.strict(wire)
+        model = body["model"]
+        left = track.UNIT_LIMIT - tx.totals(book.unit(unit))["reserved_or_used"]
+        # Track B counted the serialized output field as input. Keep that measured
+        # overhead separate from the current prompt_frame estimate.
+        overhead = budget.prompt_bound(wire) - guard.calibrated_prompt_tokens(body)
+        def diagnose(delta):
+            return guard.check_revision_budget(
+                guard.TokenBudget(left), model, None if review else body, body if review else None,
+                write_cap=0 if review else cap + delta,
+                exit_floor=guard.EXIT_MIN_OUTPUT[model] + delta if review else 0,
+                prompt_reservation="calibrated")
+        old, now = diagnose(overhead), diagnose(0)
+        if (old["round_shortfall"] != gaps[unit] or old["status"] != now["status"] or
+                now["status"] != ("exit_shortfall" if review else "write_shortfall")):
+            raise tx.Halt("headroom_drift")
+        print(unit, old["status"], "historical", old["round_shortfall"], "current", now["round_shortfall"])
+
+    score = (sum(r["delivered"] for r, _ in core), round(sum(r["APS"] for r, _ in core) / 20, 6),
+             round(sum(s for _, s in core) / 20, 6))
+    if len(core) != 20 or score != (20, 0.932292, 0.969792):
+        raise tx.Halt("counterfactual_drift")
+    print("Counterfactual core delivered/20, APS, shadow APS:", score)
+
+
+def historical(*, v42):
     cases, calls, records, pools = budget.inherited()
     print(tx.canonical(pools), flush=True)
+    if v42:
+        verify_v42(cases, calls)
     result = budget.calibration(calls)
     print(tx.canonical(result), flush=True)
     gaps = {"unit_0_5_0": 33142, "unit_3_8_0": 14053, "unit_3_9_0": 18993, "unit_4_9_0": 19895}
@@ -289,7 +416,8 @@ def historical():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--historical"]:
         offline()
+        v42 = supports_v42()
         with frozen_p2_inputs():
-            budget.require_measured(historical())
+            budget.require_measured(historical(v42=v42))
     else:
         unittest.main(verbosity=2, failfast=True)
