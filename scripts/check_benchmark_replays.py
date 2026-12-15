@@ -1,11 +1,13 @@
 """Shadow scoring and optional read-only regression checks against local receipts."""
 from hashlib import sha256
 import json
+import os
 import re
 import unittest
 from unittest.mock import patch
 
 from toolkit_loader import EVALS_ROOT as ROOT
+from eval_controls import missing_replay
 import benchmark_metrics
 from benchmark_shadow import assess_shadow, SHADOW_SCORER_VERSION
 import reasoning_guard as guard
@@ -59,7 +61,7 @@ class ReplayTests(unittest.TestCase):
         import standard_review as standard
         root = release.p0.EVAL / "runs/v4-1-track-b"
         if not root.exists():
-            self.skipTest("Private Track B replay unavailable")
+            missing_replay(self, "Private Track B replay unavailable")
         cases = release.inputs()[1]
         model = "glm-5.4"
         profile = guard.PROVIDERS[model]
@@ -106,6 +108,8 @@ class ReplayTests(unittest.TestCase):
                     self.assertIn("scenario_or_counterfactual", report["counts"]["unsupported_reasons"])
                 path = ROOT / "evals/runs/p2-dev-slice/calls" / (name + ".json")
                 if not path.is_file():
+                    if os.environ.get("EVALS_REQUIRE_LOCAL_REPLAYS") == "1":
+                        self.fail(f"Missing P2 replay {name}")
                     continue
                 receipt = json.loads(path.read_bytes())
                 text = receipt["response"]["choices"][0]["message"]["content"]
@@ -114,12 +118,14 @@ class ReplayTests(unittest.TestCase):
                 self.check_clean(text)
                 replayed += 1
                 print(f"P2 {name} L{line}: blocked=False, tier_a=[]")
+        if os.environ.get("EVALS_REQUIRE_LOCAL_REPLAYS") == "1":
+            self.assertEqual(replayed, len(P2_DRAFTS))
         print(f"P2 direction: 3 minimal controls, {replayed}/3 local full drafts available and checked")
 
     def test_archived_list_intro(self):
         root = ROOT / "evals/runs/v4-1-track-b"
         if not root.exists():
-            self.skipTest("Private Track B replay unavailable")
+            missing_replay(self, "Private Track B replay unavailable")
         from run_phase_gate import checked
         record, _ = checked(root / "records/trackb_3_8.json")
         self.assertEqual(record["preflights"][0]["findings"], [

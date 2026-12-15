@@ -1,10 +1,17 @@
 name: Evaluation checks
+run-name: "Evaluation checks (${{ github.event_name == 'workflow_dispatch' && inputs.toolkit_ref != '' && inputs.toolkit_ref || 'pinned' }})"
 
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      toolkit_ref:
+        description: "Full toolkit commit SHA or stable vX.Y.Z tag. Leave blank for the pinned release."
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -19,16 +26,25 @@ jobs:
         with:
           path: research-toolkit-evals
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: rrrrrredy/research-toolkit
-          ref: b74bb4cb7c8dcbb764d3aec95eed67f88eb94e85 # v4.1.0
-          path: research-toolkit
-          fetch-depth: 0
-          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - name: Resolve toolkit target # Default v4.1.0 pinned in validate_toolkit_ref.py
+        id: target
+        env:
+          INPUT_REF: ${{ inputs.toolkit_ref }}
+        run: python research-toolkit-evals/scripts/validate_toolkit_ref.py --resolve --github-output "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rrrrrredy/research-toolkit
+          ref: ${{ steps.target.outputs.ref }}
+          path: research-toolkit
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify toolkit checkout
+        env:
+          EXPECTED: ${{ steps.target.outputs.ref }}
+        run: python research-toolkit-evals/scripts/validate_toolkit_ref.py --verify-checkout research-toolkit --expected "$EXPECTED" --step-summary "$GITHUB_STEP_SUMMARY"
       - name: Validate fixtures, protocols, scoring and simulated providers
         working-directory: research-toolkit-evals
         run: python scripts/check_evals.py

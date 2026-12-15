@@ -13,7 +13,7 @@ import benchmark_transport as tx
 from check_reasoning_guard import decode_review
 from check_research_workflow import SyntheticRunner
 from check_run_benchmark import clean_tie, exit_response, response
-from eval_controls import frozen_p2_inputs
+from eval_controls import frozen_p2_inputs, missing_replay
 import run_release_slice as r
 
 
@@ -307,7 +307,7 @@ class ReleaseTests(unittest.TestCase):
 class LedgerHistory(unittest.TestCase):
     def test_stage_d_only_from_judge_halt_if_present(self):
         if not (r.V2 / "status.json").is_file():
-            self.skipTest("Private release receipts are not distributed")
+            missing_replay(self, "Private release receipts are not distributed")
         old = r.read(r.V2 / "status.json")
         before = [r.snapshot_digest(root) for root in (r.V1, r.V2)]
         barrier = Barrier(2)
@@ -384,7 +384,7 @@ class LedgerHistory(unittest.TestCase):
 
     def test_readonly_halted_release_resume_if_present(self):
         if not (r.V1 / "status.json").is_file():
-            self.skipTest("Private release receipts are not distributed")
+            missing_replay(self, "Private release receipts are not distributed")
         before = {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in r.V1.rglob("*") if p.is_file()}
         old = r.read(r.V1 / "status.json")
         with frozen_p2_inputs(), tempfile.TemporaryDirectory() as tmp, \
@@ -417,7 +417,7 @@ class LedgerHistory(unittest.TestCase):
 
     def test_readonly_private_replay_if_present(self):
         if not (r.p2.P2_RUN / "status.json").is_file():
-            self.skipTest("Private paid ledgers are not distributed")
+            missing_replay(self, "Private paid ledgers are not distributed")
         with patch.object(tx, "post", side_effect=AssertionError("No replay network")):
             prior = r.history(r.inputs()[0])
         self.assertEqual(len(prior["p0_generations"]), 6)

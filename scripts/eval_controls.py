@@ -11,6 +11,12 @@ from unittest.mock import patch
 import uuid
 
 
+def missing_replay(test, message):
+    if os.environ.get("EVALS_REQUIRE_LOCAL_REPLAYS") == "1":
+        test.fail(message)
+    test.skipTest(message)
+
+
 def offline():
     os.environ.update(RESEARCH_TOOLKIT_REVIEW_CONFIG="",
                       RESEARCH_TOOLKIT_REVIEW_BACKEND="", PYTHONDONTWRITEBYTECODE="1")
