@@ -13,6 +13,7 @@ import benchmark_transport as tx
 from check_reasoning_guard import decode_review
 from check_research_workflow import SyntheticRunner
 from check_run_benchmark import clean_tie, exit_response, response
+from eval_controls import frozen_p2_inputs
 import run_release_slice as r
 
 
@@ -331,6 +332,7 @@ class LedgerHistory(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
             base = Path(tmp).resolve()
+            stack.enter_context(frozen_p2_inputs())
             stack.enter_context(patch.object(r, "RUN", base / "v3"))
             stack.enter_context(patch.object(r, "SUMMARY", base / "summary.json"))
             stack.enter_context(patch.object(r.p2, "source_commit", return_value=r.BASE))
@@ -385,7 +387,8 @@ class LedgerHistory(unittest.TestCase):
             self.skipTest("Private release receipts are not distributed")
         before = {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in r.V1.rglob("*") if p.is_file()}
         old = r.read(r.V1 / "status.json")
-        with tempfile.TemporaryDirectory() as tmp, patch.object(r, "RUN", Path(tmp).resolve() / "v2"), \
+        with frozen_p2_inputs(), tempfile.TemporaryDirectory() as tmp, \
+                patch.object(r, "RUN", Path(tmp).resolve() / "v2"), \
                 patch.object(r, "verified_v2", r.verified_v1), \
                 patch.object(r.p2, "source_commit", return_value=r.BASE), \
                 patch.object(r.p2, "route", return_value=("https://api.deepseek.com/v1/chat/completions", "max_tokens")), \

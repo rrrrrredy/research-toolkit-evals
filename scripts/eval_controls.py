@@ -1,15 +1,34 @@
 """Offline test inputs shared by saved-contract replay and budget measurements."""
 import toolkit_loader  # Resolve the tested checkout before any runtime imports.
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from itertools import count
 import json
 import os
+from pathlib import Path
+import tempfile
+from unittest.mock import patch
 import uuid
 
 
 def offline():
     os.environ.update(RESEARCH_TOOLKIT_REVIEW_CONFIG="",
                       RESEARCH_TOOLKIT_REVIEW_BACKEND="", PYTHONDONTWRITEBYTECODE="1")
+
+
+@contextmanager
+def frozen_p2_inputs():
+    """Read the release ledger's original prompt sources while replaying historical receipts."""
+    import run_release_slice as release
+
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        for name in ("SKILL.md", "references/writing-style.md", "references/quality-gates.md"):
+            path = root / name
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(release.p0.git("show", f"{release.BASE}:{name}"))
+        with patch.object(release.p0, "ROOT", root):
+            yield
 
 
 def fixed_inputs(sequence=0):

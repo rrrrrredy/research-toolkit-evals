@@ -12,7 +12,7 @@ from unittest.mock import patch
 import benchmark_transport as tx
 from check_reasoning_guard import decode_review
 from check_run_benchmark import exit_response, response
-from eval_controls import offline
+from eval_controls import frozen_p2_inputs, offline
 import run_release_slice as release
 import run_track_b_eval as track
 import track_b_budget as budget
@@ -64,7 +64,12 @@ class TrackTests(unittest.TestCase):
 
     def test_prompts(self):
         original = release.p2.p2_prompt()
-        self.assertEqual(len(original.encode()), 16947)
+        # P2 embeds the selected checkout's Skill. Pin both complete prompts, including whitespace.
+        self.assertIn((release.p0.ROOT / "SKILL.md").read_text(encoding="utf-8"), original)
+        self.assertIn((len(original.encode()), tx.sha(original)), {
+            (16_947, "47b5863ebe4fb390bb7e4ce581b805953db6e6ca95cfd174388c2205c3aa3279"),  # v4.0.2
+            (17_095, "f0beede3d4c6f84e04ec60f57fc6d07cbc32704508450b7bf62b87197597223c"),  # v4.1.0
+        })
         for lang, words in (("en", ("self-selected", "independent verification", "## Voice")),
                             ("zh", ("自招样本", "因果关系", "独立核查", "## 叙述立场"))):
             text = track.writer_prompt(lang)
@@ -284,6 +289,7 @@ def historical():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--historical"]:
         offline()
-        budget.require_measured(historical())
+        with frozen_p2_inputs():
+            budget.require_measured(historical())
     else:
         unittest.main(verbosity=2, failfast=True)
