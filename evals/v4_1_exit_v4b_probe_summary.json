@@ -1,0 +1,128 @@
+{
+  "instruction_version": 4,
+  "probe": "v4b",
+  "cap": 24576,
+  "limit": 110000,
+  "cost_ceilings": {
+    "trackb_4_2": 39557,
+    "trackb_1_2": 17524
+  },
+  "samples": [
+    {
+      "unit": "trackb_2_2",
+      "model": "glm-5.4",
+      "v3": [
+        {
+          "input_tokens": 6287,
+          "reasoning_tokens": 12045,
+          "total_tokens": 20003,
+          "seconds": 118.507439,
+          "verdict": "issues_found",
+          "error": null
+        }
+      ],
+      "passed": true,
+      "v4": {
+        "input_tokens": 6438,
+        "reasoning_tokens": 14865,
+        "total_tokens": 22626,
+        "seconds": 173.338021,
+        "verdict": "issues_found",
+        "error": null,
+        "complete": true,
+        "company_g_defect": true,
+        "reserved": 35812,
+        "charged": 22626
+      }
+    },
+    {
+      "unit": "trackb_4_2",
+      "model": "LongCat-2.5",
+      "v3": [
+        {
+          "input_tokens": 6016,
+          "reasoning_tokens": 24575,
+          "total_tokens": 30592,
+          "seconds": 329.489693,
+          "verdict": null,
+          "error": "reasoning_truncated"
+        },
+        {
+          "input_tokens": 6092,
+          "reasoning_tokens": 11902,
+          "total_tokens": 18855,
+          "seconds": 182.275147,
+          "verdict": "pass",
+          "error": null
+        }
+      ],
+      "passed": false,
+      "v4": {
+        "input_tokens": 6160,
+        "reasoning_tokens": 24576,
+        "total_tokens": 30736,
+        "seconds": 171.899352,
+        "verdict": null,
+        "error": "reasoning_truncated",
+        "complete": false,
+        "company_g_defect": null,
+        "reserved": 35436,
+        "charged": 30736
+      }
+    },
+    {
+      "unit": "trackb_1_2",
+      "model": "kimi-k3.1-pro",
+      "v3": [
+        {
+          "input_tokens": 6281,
+          "reasoning_tokens": 10195,
+          "total_tokens": 17524,
+          "seconds": 210.842464,
+          "verdict": "pass",
+          "error": null
+        }
+      ],
+      "passed": true,
+      "v4": {
+        "input_tokens": 6431,
+        "reasoning_tokens": 9058,
+        "total_tokens": 16777,
+        "seconds": 201.052537,
+        "verdict": "pass",
+        "error": null,
+        "complete": true,
+        "company_g_defect": null,
+        "reserved": 36448,
+        "charged": 16777
+      }
+    }
+  ],
+  "budget": {
+    "author": {
+      "known_tokens": 6173800,
+      "reserved_unknown": 908311,
+      "reserved_or_used": 7082111,
+      "remaining": 417889
+    },
+    "judge": {
+      "known_tokens": 1453327,
+      "reserved_unknown": 17661,
+      "reserved_or_used": 1470988,
+      "remaining": 29012
+    },
+    "new_judge": {
+      "attempts": 0,
+      "tokens": 0
+    },
+    "new_author": {
+      "attempts": 3,
+      "known_tokens": 70139,
+      "reserved_or_used": 70139,
+      "reserved_unknown": 0,
+      "unknown_billing": 0,
+      "reservation_exceeded": 0
+    }
+  },
+  "v4_directive_passed": false
+}

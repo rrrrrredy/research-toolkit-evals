@@ -1,0 +1,1434 @@
+{
+  "version": "v4.1-track-b",
+  "baseline": "91a617eb14a34e9d838753f30cdcf7e4c3e7e205",
+  "models": [
+    "deepseek-v4-pro",
+    "kimi-k3.1-pro",
+    "glm-5.4",
+    "gpt-6.3-astra",
+    "LongCat-2.5"
+  ],
+  "scorer": "v4.1-header-units",
+  "unit_limit": 120000,
+  "author_cap": 1450000,
+  "judge_cap": 0,
+  "calibration": {
+    "reconstructed": 340,
+    "measured": 332,
+    "measured_underestimates": 0,
+    "missing_usage": 8,
+    "unknown_reservations": 396823,
+    "max_ratios": {
+      "deepseek-v4-pro": 0.2863793103448276,
+      "gpt-6.3-astra": 0.30991401484530023,
+      "kimi-k3.1-pro": 0.26738058813530513,
+      "glm-5.4": 0.26655616665410986,
+      "LongCat-2.5": 0.280419252839911
+    },
+    "observed_prompt": 1484050,
+    "previous_prompt_bound": 6486414,
+    "calibrated_prompt_bound": 2539066,
+    "exit_maxima": {
+      "deepseek-v4-pro": 17467,
+      "kimi-k3.1-pro": 8608,
+      "glm-5.4": 14773,
+      "gpt-6.3-astra": 1104,
+      "LongCat-2.5": 20388
+    },
+    "exit_floors": {
+      "deepseek-v4-pro": 19456,
+      "kimi-k3.1-pro": 10240,
+      "glm-5.4": 16384,
+      "LongCat-2.5": 22528,
+      "gpt-6.3-astra": 4096
+    }
+  },
+  "completed": 30,
+  "stop": "below_batch3_minimum",
+  "groups": {
+    "long": {
+      "V4-TrackB": {
+        "planned": 10,
+        "delivered": 4,
+        "failures": {
+          "unit_budget": 3,
+          "truncated": 1,
+          "exit_not_passed": 1,
+          "timeout": 1
+        },
+        "core": 0,
+        "APS": null,
+        "shadow_APS": null,
+        "mechanical_fatal": null,
+        "P50_sec": 623.2233068943024,
+        "P95_sec": 900.0652389526367,
+        "usage": {
+          "attempts": 25,
+          "known_tokens": 626828,
+          "reserved_or_used": 665833,
+          "unknown_billing": 1,
+          "prompt_tokens": 227061,
+          "reasoning_tokens": 265990,
+          "reasoning_reporting_calls": 24
+        },
+        "review_usage": {
+          "attempts": 11,
+          "known_tokens": 233915,
+          "reserved_or_used": 272920,
+          "unknown_billing": 1,
+          "prompt_tokens": 130794,
+          "reasoning_tokens": 91621,
+          "reasoning_reporting_calls": 10
+        }
+      },
+      "V4": {
+        "planned": 10,
+        "delivered": 2,
+        "failures": {
+          "truncated": 4,
+          "unit_budget": 3,
+          "disconnected": 1
+        },
+        "core": 0,
+        "APS": null,
+        "shadow_APS": null,
+        "mechanical_fatal": null,
+        "P50_sec": 388.8440845012665,
+        "P95_sec": 778.2928738594055,
+        "usage": {
+          "attempts": 14,
+          "known_tokens": 360569,
+          "reserved_or_used": 424599,
+          "unknown_billing": 1,
+          "prompt_tokens": 94209,
+          "reasoning_tokens": 188128,
+          "reasoning_reporting_calls": 13
+        },
+        "review_usage": {
+          "attempts": 3,
+          "known_tokens": 50542,
+          "reserved_or_used": 50542,
+          "unknown_billing": 0,
+          "prompt_tokens": 25103,
+          "reasoning_tokens": 23019,
+          "reasoning_reporting_calls": 3
+        }
+      },
+      "by_model": {
+        "deepseek-v4-pro": {
+          "V4": {
+            "planned": 2,
+            "delivered": 1,
+            "failures": {
+              "truncated": 1
+            },
+            "core": 0,
+            "APS": null,
+            "shadow_APS": null,
+            "mechanical_fatal": null,
+            "P50_sec": 374.8920249938965,
+            "P95_sec": 415.4844129085541,
+            "usage": {
+              "attempts": 3,
+              "known_tokens": 81165,
+              "reserved_or_used": 81165,
+              "unknown_billing": 0,
+              "prompt_tokens": 23376,
+              "reasoning_tokens": 44344,
+              "reasoning_reporting_calls": 3
+            },
+            "review_usage": {
+              "attempts": 1,
+              "known_tokens": 12252,
+              "reserved_or_used": 12252,
+              "unknown_billing": 0,
+              "prompt_tokens": 9460,
+              "reasoning_tokens": 2209,
+              "reasoning_reporting_calls": 1
+            }
+          },
+          "V4-TrackB": {
+            "planned": 2,
+            "delivered": 1,
+            "failures": {
+              "unit_budget": 1
+            },
+            "core": 0,
+            "APS": null,
+            "shadow_APS": null,
+            "mechanical_fatal": null,
+            "P50_sec": 472.92867052555084,
+            "P95_sec": 641.7004280090332,
+            "usage": {
+              "attempts": 5,
+              "known_tokens": 123561,
+              "reserved_or_used": 123561,
+              "unknown_billing": 0,
+              "prompt_tokens": 49329,
+              "reasoning_tokens": 46152,
+              "reasoning_reporting_calls": 5
+            },
+            "review_usage": {
+              "attempts": 2,
+              "known_tokens": 41573,
+              "reserved_or_used": 41573,
+              "unknown_billing": 0,
+              "prompt_tokens": 24444,
+              "reasoning_tokens": 14861,
+              "reasoning_reporting_calls": 2
+            }
+          }
+        },
+        "kimi-k3.1-pro": {
+          "V4": {
+            "planned": 2,
+            "delivered": 1,
+            "failures": {
+              "truncated": 1
+            },
+            "core": 0,
+            "APS": null,
+            "shadow_APS": null,
+            "mechanical_fatal": null,
+            "P50_sec": 750.3094087839127,
+            "P95_sec": 778.2928738594055,
+            "usage": {
+              "attempts": 3,
+              "known_tokens": 91904,
+              "reserved_or_used": 91904,
+              "unknown_billing": 0,
+              "prompt_tokens": 23902,
+              "reasoning_tokens": 52126,
+              "reasoning_reporting_calls": 3
+            },
+            "review_usage": {
+              "attempts": 1,
+              "known_tokens": 19204,
+              "reserved_or_used": 19204,
+              "unknown_billing": 0,
+              "prompt_tokens": 10854,
+              "reasoning_tokens": 7402,
+              "reasoning_reporting_calls": 1
+            }
+          },
+          "V4-TrackB": {
+            "planned": 2,
+            "delivered": 1,
+            "failures": {
+              "truncated": 1
+            },
+            "core": 0,
+            "APS": null,
+            "shadow_APS": null,
+            "mechanical_fatal": null,
+            "P50_sec": 733.1561319828033,
+            "P95_sec": 733.9056808948517,
+            "usage": {
+              "attempts": 3,
+              "known_tokens": 86518,
+              "reserved_or_used": 86518,
+              "unknown_billing": 0,
+              "prompt_tokens": 17657,
+              "reasoning_tokens": 54482,
+              "reasoning_reporting_calls": 3
+            },
+            "review_usage": {
+              "attempts": 1,
+              "known_tokens": 17075,
+              "reserved_or_used": 17075,
+              "unknown_billing": 0,
+              "prompt_tokens": 10192,
+              "reasoning_tokens": 5983,
+              "reasoning_reporting_calls": 1
+            }
+          }
+        },
+        "glm-5.4": {
+          "V4": {
+            "planned": 2,
+            "delivered": 0,
+            "failures": {
+              "truncated": 2
+            },
+            "core": 0,
+            "APS": null,
+            "shadow_APS": null,
+            "mechanical_fatal": null,
+            "P50_sec": 379.3598607778549,
+            "P95_sec": 423.0883557796478,
+            "usage": {
+              "attempts": 2,
+              "known_tokens": 78905,
+              "reserved_or_used": 78905,
+              "unknown_billing": 0,
+              "prompt_tokens": 13369,
+              "reasoning_tokens": 59750,
+              "reasoning_reporting_calls": 2
+            },
+            "review_usage": {
+              "attempts": 0,
+              "known_tokens": 0,
+              "reserved_or_used": 0,
+              "unknown_billing": 0,
+              "prompt_tokens": 0,
+              "reasoning_tokens": null,
+              "reasoning_reporting_calls": 0
+            }
+          },
+          "V4-TrackB": {
+            "planned": 2,
+            "delivered": 2,
+            "failures": {},
+            "core": 0,
+            "APS": null,
+            "shadow_APS": null,
+            "mechanical_fatal": null,
+            "P50_sec": 603.3523288965225,
+            "P95_sec": 604.7461857795715,
+            "usage": {
+              "attempts": 6,
+              "known_tokens": 156207,
+              "reserved_or_used": 156207,
+              "unknown_billing": 0,
+              "prompt_tokens": 48854,
+              "reasoning_tokens": 85302,
+              "reasoning_reporting_calls": 6
+            },
+            "review_usage": {
+              "attempts": 3,
+              "known_tokens": 66713,
+              "reserved_or_used": 66713,
+              "unknown_billing": 0,
+              "prompt_tokens": 31598,
+              "reasoning_tokens": 31869,
+              "reasoning_reporting_calls": 3
+            }
+          }
+        },
+        "gpt-6.3-astra": {
+          "V4": {
+            "planned": 2,
+            "delivered": 0,
+            "failures": {
+              "unit_budget": 2
+            },
+            "core": 0,
+            "APS": null,
+            "shadow_APS": null,
+            "mechanical_fatal": null,
+            "P50_sec": 318.86634349823,
+            "P95_sec": 362.2037560939789,
+            "usage": {
+              "attempts": 2,
+              "known_tokens": 45204,
+              "reserved_or_used": 45204,
+              "unknown_billing": 0,
+              "prompt_tokens": 13268,
+              "reasoning_tokens": 271,
+              "reasoning_reporting_calls": 2
+            },
+            "review_usage": {
+              "attempts": 0,
+              "known_tokens": 0,
+              "reserved_or_used": 0,
+              "unknown_billing": 0,
+              "prompt_tokens": 0,
+              "reasoning_tokens": null,
+              "reasoning_reporting_calls": 0
+            }
+          },
+          "V4-TrackB": {
+            "planned": 2,
+            "delivered": 0,
+            "failures": {
+              "exit_not_passed": 1,
+              "unit_budget": 1
+            },
+            "core": 0,
+            "APS": null,
+            "shadow_APS": null,
+            "mechanical_fatal": null,
+            "P50_sec": 442.63203740119934,
+            "P95_sec": 472.4283628463745,
+            "usage": {
+              "attempts": 5,
+              "known_tokens": 117789,
+              "reserved_or_used": 117789,
+              "unknown_billing": 0,
+              "prompt_tokens": 68413,
+              "reasoning_tokens": 864,
+              "reasoning_reporting_calls": 5
+            },
+            "review_usage": {
+              "attempts": 2,
+              "known_tokens": 47288,
+              "reserved_or_used": 47288,
+              "unknown_billing": 0,
+              "prompt_tokens": 43835,
+              "reasoning_tokens": 304,
+              "reasoning_reporting_calls": 2
+            }
+          }
+        },
+        "LongCat-2.5": {
+          "V4": {
+            "planned": 2,
+            "delivered": 0,
+            "failures": {
+              "disconnected": 1,
+              "unit_budget": 1
+            },
+            "core": 0,
+            "APS": null,
+            "shadow_APS": null,
+            "mechanical_fatal": null,
+            "P50_sec": 361.08719849586487,
+            "P95_sec": 703.8929920196533,
+            "usage": {
+              "attempts": 4,
+              "known_tokens": 63391,
+              "reserved_or_used": 127421,
+              "unknown_billing": 1,
+              "prompt_tokens": 20294,
+              "reasoning_tokens": 31637,
+              "reasoning_reporting_calls": 3
+            },
+            "review_usage": {
+              "attempts": 1,
+              "known_tokens": 19086,
+              "reserved_or_used": 19086,
+              "unknown_billing": 0,
+              "prompt_tokens": 4789,
+              "reasoning_tokens": 13408,
+              "reasoning_reporting_calls": 1
+            }
+          },
+          "V4-TrackB": {
+            "planned": 2,
+            "delivered": 0,
+            "failures": {
+              "timeout": 1,
+              "unit_budget": 1
+            },
+            "core": 0,
+            "APS": null,
+            "shadow_APS": null,
+            "mechanical_fatal": null,
+            "P50_sec": 878.9883905649185,
+            "P95_sec": 900.0652389526367,
+            "usage": {
+              "attempts": 6,
+              "known_tokens": 142753,
+              "reserved_or_used": 181758,
+              "unknown_billing": 1,
+              "prompt_tokens": 42808,
+              "reasoning_tokens": 79190,
+              "reasoning_reporting_calls": 5
+            },
+            "review_usage": {
+              "attempts": 3,
+              "known_tokens": 61266,
+              "reserved_or_used": 100271,
+              "unknown_billing": 1,
+              "prompt_tokens": 20725,
+              "reasoning_tokens": 38604,
+              "reasoning_reporting_calls": 2
+            }
+          }
+        }
+      },
+      "lost_deliveries": 0,
+      "new_deliveries": 2,
+      "Native": {
+        "planned": 10,
+        "delivered": 10,
+        "failures": {},
+        "core": 0,
+        "APS": null,
+        "shadow_APS": null,
+        "mechanical_fatal": null,
+        "P50_sec": 288.88562750816345,
+        "P95_sec": 619.3516421318054,
+        "usage": {
+          "attempts": 10,
+          "known_tokens": 235056,
+          "reserved_or_used": 235056,
+          "unknown_billing": 0,
+          "prompt_tokens": 34207,
+          "reasoning_tokens": 106685,
+          "reasoning_reporting_calls": 10
+        },
+        "review_usage": {
+          "attempts": 0,
+          "known_tokens": 0,
+          "reserved_or_used": 0,
+          "unknown_billing": 0,
+          "prompt_tokens": 0,
+          "reasoning_tokens": null,
+          "reasoning_reporting_calls": 0
+        }
+      },
+      "Google Method": {
+        "planned": 10,
+        "delivered": 9,
+        "failures": {
+          "truncated": 1
+        },
+        "core": 0,
+        "APS": null,
+        "shadow_APS": null,
+        "mechanical_fatal": null,
+        "P50_sec": 335.20552253723145,
+        "P95_sec": 762.0540211200714,
+        "usage": {
+          "attempts": 10,
+          "known_tokens": 274395,
+          "reserved_or_used": 274395,
+          "unknown_billing": 0,
+          "prompt_tokens": 34653,
+          "reasoning_tokens": 152836,
+          "reasoning_reporting_calls": 10
+        },
+        "review_usage": {
+          "attempts": 0,
+          "known_tokens": 0,
+          "reserved_or_used": 0,
+          "unknown_billing": 0,
+          "prompt_tokens": 0,
+          "reasoning_tokens": null,
+          "reasoning_reporting_calls": 0
+        }
+      }
+    },
+    "core": {
+      "V4-TrackB": {
+        "planned": 20,
+        "delivered": 19,
+        "failures": {
+          "format_error": 1
+        },
+        "core": 20,
+        "APS": 0.8822916666666667,
+        "shadow_APS": 0.9197916666666667,
+        "mechanical_fatal": 0,
+        "P50_sec": 167.76121318340302,
+        "P95_sec": 570.7548198699951,
+        "usage": {
+          "attempts": 45,
+          "known_tokens": 460914,
+          "reserved_or_used": 460914,
+          "unknown_billing": 0,
+          "prompt_tokens": 148402,
+          "reasoning_tokens": 252184,
+          "reasoning_reporting_calls": 45
+        },
+        "review_usage": {
+          "attempts": 24,
+          "known_tokens": 258772,
+          "reserved_or_used": 258772,
+          "unknown_billing": 0,
+          "prompt_tokens": 107875,
+          "reasoning_tokens": 130816,
+          "reasoning_reporting_calls": 24
+        }
+      },
+      "V4": {
+        "planned": 20,
+        "delivered": 19,
+        "failures": {
+          "disconnected": 1
+        },
+        "core": 20,
+        "APS": 0.8885416666666667,
+        "shadow_APS": 0.9260416666666667,
+        "mechanical_fatal": 0,
+        "P50_sec": 150.12765395641327,
+        "P95_sec": 425.6157257556915,
+        "usage": {
+          "attempts": 42,
+          "known_tokens": 422701,
+          "reserved_or_used": 459354,
+          "unknown_billing": 1,
+          "prompt_tokens": 178888,
+          "reasoning_tokens": 185487,
+          "reasoning_reporting_calls": 41
+        },
+        "review_usage": {
+          "attempts": 21,
+          "known_tokens": 178379,
+          "reserved_or_used": 215032,
+          "unknown_billing": 1,
+          "prompt_tokens": 79251,
+          "reasoning_tokens": 83025,
+          "reasoning_reporting_calls": 20
+        }
+      },
+      "by_model": {
+        "deepseek-v4-pro": {
+          "V4": {
+            "planned": 4,
+            "delivered": 4,
+            "failures": {},
+            "core": 4,
+            "APS": 0.953125,
+            "shadow_APS": 1,
+            "mechanical_fatal": 0,
+            "P50_sec": 138.73363053798676,
+            "P95_sec": 211.41838598251343,
+            "usage": {
+              "attempts": 8,
+              "known_tokens": 77353,
+              "reserved_or_used": 77353,
+              "unknown_billing": 0,
+              "prompt_tokens": 32158,
+              "reasoning_tokens": 36086,
+              "reasoning_reporting_calls": 8
+            },
+            "review_usage": {
+              "attempts": 4,
+              "known_tokens": 34762,
+              "reserved_or_used": 34762,
+              "unknown_billing": 0,
+              "prompt_tokens": 13904,
+              "reasoning_tokens": 17746,
+              "reasoning_reporting_calls": 4
+            }
+          },
+          "V4-TrackB": {
+            "planned": 4,
+            "delivered": 4,
+            "failures": {},
+            "core": 4,
+            "APS": 0.9375,
+            "shadow_APS": 0.984375,
+            "mechanical_fatal": 0,
+            "P50_sec": 154.2280740737915,
+            "P95_sec": 232.31964778900146,
+            "usage": {
+              "attempts": 8,
+              "known_tokens": 80391,
+              "reserved_or_used": 80391,
+              "unknown_billing": 0,
+              "prompt_tokens": 22033,
+              "reasoning_tokens": 48367,
+              "reasoning_reporting_calls": 8
+            },
+            "review_usage": {
+              "attempts": 4,
+              "known_tokens": 35158,
+              "reserved_or_used": 35158,
+              "unknown_billing": 0,
+              "prompt_tokens": 15219,
+              "reasoning_tokens": 17166,
+              "reasoning_reporting_calls": 4
+            }
+          }
+        },
+        "kimi-k3.1-pro": {
+          "V4": {
+            "planned": 4,
+            "delivered": 4,
+            "failures": {},
+            "core": 4,
+            "APS": 0.875,
+            "shadow_APS": 0.921875,
+            "mechanical_fatal": 0,
+            "P50_sec": 271.01080095767975,
+            "P95_sec": 652.8476619720459,
+            "usage": {
+              "attempts": 8,
+              "known_tokens": 75796,
+              "reserved_or_used": 75796,
+              "unknown_billing": 0,
+              "prompt_tokens": 31204,
+              "reasoning_tokens": 35478,
+              "reasoning_reporting_calls": 8
+            },
+            "review_usage": {
+              "attempts": 4,
+              "known_tokens": 30342,
+              "reserved_or_used": 30342,
+              "unknown_billing": 0,
+              "prompt_tokens": 13681,
+              "reasoning_tokens": 14020,
+              "reasoning_reporting_calls": 4
+            }
+          },
+          "V4-TrackB": {
+            "planned": 4,
+            "delivered": 4,
+            "failures": {},
+            "core": 4,
+            "APS": 0.8958333333333334,
+            "shadow_APS": 0.9427083333333334,
+            "mechanical_fatal": 0,
+            "P50_sec": 400.0877103805542,
+            "P95_sec": 570.7548198699951,
+            "usage": {
+              "attempts": 8,
+              "known_tokens": 80855,
+              "reserved_or_used": 80855,
+              "unknown_billing": 0,
+              "prompt_tokens": 20176,
+              "reasoning_tokens": 50935,
+              "reasoning_reporting_calls": 8
+            },
+            "review_usage": {
+              "attempts": 4,
+              "known_tokens": 36503,
+              "reserved_or_used": 36503,
+              "unknown_billing": 0,
+              "prompt_tokens": 13828,
+              "reasoning_tokens": 19624,
+              "reasoning_reporting_calls": 4
+            }
+          }
+        },
+        "glm-5.4": {
+          "V4": {
+            "planned": 4,
+            "delivered": 4,
+            "failures": {},
+            "core": 4,
+            "APS": 0.9114583333333334,
+            "shadow_APS": 0.9583333333333334,
+            "mechanical_fatal": 0,
+            "P50_sec": 97.34392070770264,
+            "P95_sec": 376.53643894195557,
+            "usage": {
+              "attempts": 10,
+              "known_tokens": 123617,
+              "reserved_or_used": 123617,
+              "unknown_billing": 0,
+              "prompt_tokens": 49272,
+              "reasoning_tokens": 58559,
+              "reasoning_reporting_calls": 10
+            },
+            "review_usage": {
+              "attempts": 5,
+              "known_tokens": 54453,
+              "reserved_or_used": 54453,
+              "unknown_billing": 0,
+              "prompt_tokens": 21088,
+              "reasoning_tokens": 28437,
+              "reasoning_reporting_calls": 5
+            }
+          },
+          "V4-TrackB": {
+            "planned": 4,
+            "delivered": 3,
+            "failures": {
+              "format_error": 1
+            },
+            "core": 4,
+            "APS": 0.6875,
+            "shadow_APS": 0.6875,
+            "mechanical_fatal": 0,
+            "P50_sec": 95.85671889781952,
+            "P95_sec": 352.6497371196747,
+            "usage": {
+              "attempts": 12,
+              "known_tokens": 127185,
+              "reserved_or_used": 127185,
+              "unknown_billing": 0,
+              "prompt_tokens": 55759,
+              "reasoning_tokens": 53868,
+              "reasoning_reporting_calls": 12
+            },
+            "review_usage": {
+              "attempts": 7,
+              "known_tokens": 78455,
+              "reserved_or_used": 78455,
+              "unknown_billing": 0,
+              "prompt_tokens": 41645,
+              "reasoning_tokens": 29373,
+              "reasoning_reporting_calls": 7
+            }
+          }
+        },
+        "gpt-6.3-astra": {
+          "V4": {
+            "planned": 4,
+            "delivered": 4,
+            "failures": {},
+            "core": 4,
+            "APS": 0.953125,
+            "shadow_APS": 1,
+            "mechanical_fatal": 0,
+            "P50_sec": 45.34038960933685,
+            "P95_sec": 115.22182822227478,
+            "usage": {
+              "attempts": 8,
+              "known_tokens": 48609,
+              "reserved_or_used": 48609,
+              "unknown_billing": 0,
+              "prompt_tokens": 35305,
+              "reasoning_tokens": 22,
+              "reasoning_reporting_calls": 8
+            },
+            "review_usage": {
+              "attempts": 4,
+              "known_tokens": 20930,
+              "reserved_or_used": 20930,
+              "unknown_billing": 0,
+              "prompt_tokens": 17542,
+              "reasoning_tokens": 10,
+              "reasoning_reporting_calls": 4
+            }
+          },
+          "V4-TrackB": {
+            "planned": 4,
+            "delivered": 4,
+            "failures": {},
+            "core": 4,
+            "APS": 0.9375,
+            "shadow_APS": 0.984375,
+            "mechanical_fatal": 0,
+            "P50_sec": 39.94012653827667,
+            "P95_sec": 105.98626518249512,
+            "usage": {
+              "attempts": 8,
+              "known_tokens": 35701,
+              "reserved_or_used": 35701,
+              "unknown_billing": 0,
+              "prompt_tokens": 23408,
+              "reasoning_tokens": 80,
+              "reasoning_reporting_calls": 8
+            },
+            "review_usage": {
+              "attempts": 4,
+              "known_tokens": 19839,
+              "reserved_or_used": 19839,
+              "unknown_billing": 0,
+              "prompt_tokens": 16444,
+              "reasoning_tokens": 47,
+              "reasoning_reporting_calls": 4
+            }
+          }
+        },
+        "LongCat-2.5": {
+          "V4": {
+            "planned": 4,
+            "delivered": 3,
+            "failures": {
+              "disconnected": 1
+            },
+            "core": 4,
+            "APS": 0.75,
+            "shadow_APS": 0.75,
+            "mechanical_fatal": 0,
+            "P50_sec": 192.99921691417694,
+            "P95_sec": 425.6157257556915,
+            "usage": {
+              "attempts": 8,
+              "known_tokens": 97326,
+              "reserved_or_used": 133979,
+              "unknown_billing": 1,
+              "prompt_tokens": 30949,
+              "reasoning_tokens": 55342,
+              "reasoning_reporting_calls": 7
+            },
+            "review_usage": {
+              "attempts": 4,
+              "known_tokens": 37892,
+              "reserved_or_used": 74545,
+              "unknown_billing": 1,
+              "prompt_tokens": 13036,
+              "reasoning_tokens": 22812,
+              "reasoning_reporting_calls": 3
+            }
+          },
+          "V4-TrackB": {
+            "planned": 4,
+            "delivered": 4,
+            "failures": {},
+            "core": 4,
+            "APS": 0.953125,
+            "shadow_APS": 1,
+            "mechanical_fatal": 0,
+            "P50_sec": 300.36295783519745,
+            "P95_sec": 719.1703288555145,
+            "usage": {
+              "attempts": 9,
+              "known_tokens": 136782,
+              "reserved_or_used": 136782,
+              "unknown_billing": 0,
+              "prompt_tokens": 27026,
+              "reasoning_tokens": 98934,
+              "reasoning_reporting_calls": 9
+            },
+            "review_usage": {
+              "attempts": 5,
+              "known_tokens": 88817,
+              "reserved_or_used": 88817,
+              "unknown_billing": 0,
+              "prompt_tokens": 20739,
+              "reasoning_tokens": 64606,
+              "reasoning_reporting_calls": 5
+            }
+          }
+        }
+      },
+      "lost_deliveries": 1,
+      "new_deliveries": 1,
+      "Native": {
+        "planned": 20,
+        "delivered": 18,
+        "failures": {
+          "disconnected": 2
+        },
+        "core": 20,
+        "APS": 0.8395833333333333,
+        "shadow_APS": 0.8864583333333333,
+        "mechanical_fatal": 0,
+        "P50_sec": 58.18444645404816,
+        "P95_sec": 263.5800681114197,
+        "usage": {
+          "attempts": 20,
+          "known_tokens": 102820,
+          "reserved_or_used": 192532,
+          "unknown_billing": 2,
+          "prompt_tokens": 16954,
+          "reasoning_tokens": 58092,
+          "reasoning_reporting_calls": 18
+        },
+        "review_usage": {
+          "attempts": 0,
+          "known_tokens": 0,
+          "reserved_or_used": 0,
+          "unknown_billing": 0,
+          "prompt_tokens": 0,
+          "reasoning_tokens": null,
+          "reasoning_reporting_calls": 0
+        }
+      },
+      "Google Method": {
+        "planned": 20,
+        "delivered": 19,
+        "failures": {
+          "empty_or_incomplete": 1
+        },
+        "core": 20,
+        "APS": 0.8989583333333333,
+        "shadow_APS": 0.9270833333333334,
+        "mechanical_fatal": 0,
+        "P50_sec": 98.75540101528168,
+        "P95_sec": 243.2027440071106,
+        "usage": {
+          "attempts": 20,
+          "known_tokens": 148542,
+          "reserved_or_used": 148542,
+          "unknown_billing": 0,
+          "prompt_tokens": 22635,
+          "reasoning_tokens": 92367,
+          "reasoning_reporting_calls": 20
+        },
+        "review_usage": {
+          "attempts": 0,
+          "known_tokens": 0,
+          "reserved_or_used": 0,
+          "unknown_billing": 0,
+          "prompt_tokens": 0,
+          "reasoning_tokens": null,
+          "reasoning_reporting_calls": 0
+        }
+      }
+    },
+    "all": {
+      "V4-TrackB": {
+        "planned": 30,
+        "delivered": 23,
+        "failures": {
+          "unit_budget": 3,
+          "truncated": 1,
+          "exit_not_passed": 1,
+          "timeout": 1,
+          "format_error": 1
+        },
+        "core": 20,
+        "APS": 0.8822916666666667,
+        "shadow_APS": 0.9197916666666667,
+        "mechanical_fatal": 0,
+        "P50_sec": 328.4033250808716,
+        "P95_sec": 857.9115421772003,
+        "usage": {
+          "attempts": 70,
+          "known_tokens": 1087742,
+          "reserved_or_used": 1126747,
+          "unknown_billing": 1,
+          "prompt_tokens": 375463,
+          "reasoning_tokens": 518174,
+          "reasoning_reporting_calls": 69
+        },
+        "review_usage": {
+          "attempts": 35,
+          "known_tokens": 492687,
+          "reserved_or_used": 531692,
+          "unknown_billing": 1,
+          "prompt_tokens": 238669,
+          "reasoning_tokens": 222437,
+          "reasoning_reporting_calls": 34
+        }
+      },
+      "V4": {
+        "planned": 30,
+        "delivered": 21,
+        "failures": {
+          "truncated": 4,
+          "unit_budget": 3,
+          "disconnected": 2
+        },
+        "core": 20,
+        "APS": 0.8885416666666667,
+        "shadow_APS": 0.9260416666666667,
+        "mechanical_fatal": 0,
+        "P50_sec": 222.6057734489441,
+        "P95_sec": 722.3259437084198,
+        "usage": {
+          "attempts": 56,
+          "known_tokens": 783270,
+          "reserved_or_used": 883953,
+          "unknown_billing": 2,
+          "prompt_tokens": 273097,
+          "reasoning_tokens": 373615,
+          "reasoning_reporting_calls": 54
+        },
+        "review_usage": {
+          "attempts": 24,
+          "known_tokens": 228921,
+          "reserved_or_used": 265574,
+          "unknown_billing": 1,
+          "prompt_tokens": 104354,
+          "reasoning_tokens": 106044,
+          "reasoning_reporting_calls": 23
+        }
+      },
+      "by_model": {
+        "deepseek-v4-pro": {
+          "V4": {
+            "planned": 6,
+            "delivered": 5,
+            "failures": {
+              "truncated": 1
+            },
+            "core": 4,
+            "APS": 0.953125,
+            "shadow_APS": 1,
+            "mechanical_fatal": 0,
+            "P50_sec": 195.0294805765152,
+            "P95_sec": 415.4844129085541,
+            "usage": {
+              "attempts": 11,
+              "known_tokens": 158518,
+              "reserved_or_used": 158518,
+              "unknown_billing": 0,
+              "prompt_tokens": 55534,
+              "reasoning_tokens": 80430,
+              "reasoning_reporting_calls": 11
+            },
+            "review_usage": {
+              "attempts": 5,
+              "known_tokens": 47014,
+              "reserved_or_used": 47014,
+              "unknown_billing": 0,
+              "prompt_tokens": 23364,
+              "reasoning_tokens": 19955,
+              "reasoning_reporting_calls": 5
+            }
+          },
+          "V4-TrackB": {
+            "planned": 6,
+            "delivered": 5,
+            "failures": {
+              "unit_budget": 1
+            },
+            "core": 4,
+            "APS": 0.9375,
+            "shadow_APS": 0.984375,
+            "mechanical_fatal": 0,
+            "P50_sec": 200.25988447666168,
+            "P95_sec": 641.7004280090332,
+            "usage": {
+              "attempts": 13,
+              "known_tokens": 203952,
+              "reserved_or_used": 203952,
+              "unknown_billing": 0,
+              "prompt_tokens": 71362,
+              "reasoning_tokens": 94519,
+              "reasoning_reporting_calls": 13
+            },
+            "review_usage": {
+              "attempts": 6,
+              "known_tokens": 76731,
+              "reserved_or_used": 76731,
+              "unknown_billing": 0,
+              "prompt_tokens": 39663,
+              "reasoning_tokens": 32027,
+              "reasoning_reporting_calls": 6
+            }
+          }
+        },
+        "kimi-k3.1-pro": {
+          "V4": {
+            "planned": 6,
+            "delivered": 5,
+            "failures": {
+              "truncated": 1
+            },
+            "core": 4,
+            "APS": 0.875,
+            "shadow_APS": 0.921875,
+            "mechanical_fatal": 0,
+            "P50_sec": 474.01067900657654,
+            "P95_sec": 778.2928738594055,
+            "usage": {
+              "attempts": 11,
+              "known_tokens": 167700,
+              "reserved_or_used": 167700,
+              "unknown_billing": 0,
+              "prompt_tokens": 55106,
+              "reasoning_tokens": 87604,
+              "reasoning_reporting_calls": 11
+            },
+            "review_usage": {
+              "attempts": 5,
+              "known_tokens": 49546,
+              "reserved_or_used": 49546,
+              "unknown_billing": 0,
+              "prompt_tokens": 24535,
+              "reasoning_tokens": 21422,
+              "reasoning_reporting_calls": 5
+            }
+          },
+          "V4-TrackB": {
+            "planned": 6,
+            "delivered": 5,
+            "failures": {
+              "truncated": 1
+            },
+            "core": 4,
+            "APS": 0.8958333333333334,
+            "shadow_APS": 0.9427083333333334,
+            "mechanical_fatal": 0,
+            "P50_sec": 498.6412924528122,
+            "P95_sec": 733.9056808948517,
+            "usage": {
+              "attempts": 11,
+              "known_tokens": 167373,
+              "reserved_or_used": 167373,
+              "unknown_billing": 0,
+              "prompt_tokens": 37833,
+              "reasoning_tokens": 105417,
+              "reasoning_reporting_calls": 11
+            },
+            "review_usage": {
+              "attempts": 5,
+              "known_tokens": 53578,
+              "reserved_or_used": 53578,
+              "unknown_billing": 0,
+              "prompt_tokens": 24020,
+              "reasoning_tokens": 25607,
+              "reasoning_reporting_calls": 5
+            }
+          }
+        },
+        "glm-5.4": {
+          "V4": {
+            "planned": 6,
+            "delivered": 4,
+            "failures": {
+              "truncated": 2
+            },
+            "core": 4,
+            "APS": 0.9114583333333334,
+            "shadow_APS": 0.9583333333333334,
+            "mechanical_fatal": 0,
+            "P50_sec": 232.98986494541168,
+            "P95_sec": 423.0883557796478,
+            "usage": {
+              "attempts": 12,
+              "known_tokens": 202522,
+              "reserved_or_used": 202522,
+              "unknown_billing": 0,
+              "prompt_tokens": 62641,
+              "reasoning_tokens": 118309,
+              "reasoning_reporting_calls": 12
+            },
+            "review_usage": {
+              "attempts": 5,
+              "known_tokens": 54453,
+              "reserved_or_used": 54453,
+              "unknown_billing": 0,
+              "prompt_tokens": 21088,
+              "reasoning_tokens": 28437,
+              "reasoning_reporting_calls": 5
+            }
+          },
+          "V4-TrackB": {
+            "planned": 6,
+            "delivered": 5,
+            "failures": {
+              "format_error": 1
+            },
+            "core": 4,
+            "APS": 0.6875,
+            "shadow_APS": 0.6875,
+            "mechanical_fatal": 0,
+            "P50_sec": 226.97513139247894,
+            "P95_sec": 604.7461857795715,
+            "usage": {
+              "attempts": 18,
+              "known_tokens": 283392,
+              "reserved_or_used": 283392,
+              "unknown_billing": 0,
+              "prompt_tokens": 104613,
+              "reasoning_tokens": 139170,
+              "reasoning_reporting_calls": 18
+            },
+            "review_usage": {
+              "attempts": 10,
+              "known_tokens": 145168,
+              "reserved_or_used": 145168,
+              "unknown_billing": 0,
+              "prompt_tokens": 73243,
+              "reasoning_tokens": 61242,
+              "reasoning_reporting_calls": 10
+            }
+          }
+        },
+        "gpt-6.3-astra": {
+          "V4": {
+            "planned": 6,
+            "delivered": 4,
+            "failures": {
+              "unit_budget": 2
+            },
+            "core": 4,
+            "APS": 0.953125,
+            "shadow_APS": 1,
+            "mechanical_fatal": 0,
+            "P50_sec": 84.85430419445038,
+            "P95_sec": 362.2037560939789,
+            "usage": {
+              "attempts": 10,
+              "known_tokens": 93813,
+              "reserved_or_used": 93813,
+              "unknown_billing": 0,
+              "prompt_tokens": 48573,
+              "reasoning_tokens": 293,
+              "reasoning_reporting_calls": 10
+            },
+            "review_usage": {
+              "attempts": 4,
+              "known_tokens": 20930,
+              "reserved_or_used": 20930,
+              "unknown_billing": 0,
+              "prompt_tokens": 17542,
+              "reasoning_tokens": 10,
+              "reasoning_reporting_calls": 4
+            }
+          },
+          "V4-TrackB": {
+            "planned": 6,
+            "delivered": 4,
+            "failures": {
+              "exit_not_passed": 1,
+              "unit_budget": 1
+            },
+            "core": 4,
+            "APS": 0.9375,
+            "shadow_APS": 0.984375,
+            "mechanical_fatal": 0,
+            "P50_sec": 76.13222658634186,
+            "P95_sec": 472.4283628463745,
+            "usage": {
+              "attempts": 13,
+              "known_tokens": 153490,
+              "reserved_or_used": 153490,
+              "unknown_billing": 0,
+              "prompt_tokens": 91821,
+              "reasoning_tokens": 944,
+              "reasoning_reporting_calls": 13
+            },
+            "review_usage": {
+              "attempts": 6,
+              "known_tokens": 67127,
+              "reserved_or_used": 67127,
+              "unknown_billing": 0,
+              "prompt_tokens": 60279,
+              "reasoning_tokens": 351,
+              "reasoning_reporting_calls": 6
+            }
+          }
+        },
+        "LongCat-2.5": {
+          "V4": {
+            "planned": 6,
+            "delivered": 3,
+            "failures": {
+              "disconnected": 2,
+              "unit_budget": 1
+            },
+            "core": 4,
+            "APS": 0.75,
+            "shadow_APS": 0.75,
+            "mechanical_fatal": 0,
+            "P50_sec": 192.99921691417694,
+            "P95_sec": 703.8929920196533,
+            "usage": {
+              "attempts": 12,
+              "known_tokens": 160717,
+              "reserved_or_used": 261400,
+              "unknown_billing": 2,
+              "prompt_tokens": 51243,
+              "reasoning_tokens": 86979,
+              "reasoning_reporting_calls": 10
+            },
+            "review_usage": {
+              "attempts": 5,
+              "known_tokens": 56978,
+              "reserved_or_used": 93631,
+              "unknown_billing": 1,
+              "prompt_tokens": 17825,
+              "reasoning_tokens": 36220,
+              "reasoning_reporting_calls": 4
+            }
+          },
+          "V4-TrackB": {
+            "planned": 6,
+            "delivered": 4,
+            "failures": {
+              "timeout": 1,
+              "unit_budget": 1
+            },
+            "core": 4,
+            "APS": 0.953125,
+            "shadow_APS": 1,
+            "mechanical_fatal": 0,
+            "P50_sec": 545.849583864212,
+            "P95_sec": 900.0652389526367,
+            "usage": {
+              "attempts": 15,
+              "known_tokens": 279535,
+              "reserved_or_used": 318540,
+              "unknown_billing": 1,
+              "prompt_tokens": 69834,
+              "reasoning_tokens": 178124,
+              "reasoning_reporting_calls": 14
+            },
+            "review_usage": {
+              "attempts": 8,
+              "known_tokens": 150083,
+              "reserved_or_used": 189088,
+              "unknown_billing": 1,
+              "prompt_tokens": 41464,
+              "reasoning_tokens": 103210,
+              "reasoning_reporting_calls": 7
+            }
+          }
+        }
+      },
+      "lost_deliveries": 1,
+      "new_deliveries": 3,
+      "Native": {
+        "planned": 30,
+        "delivered": 28,
+        "failures": {
+          "disconnected": 2
+        },
+        "core": 20,
+        "APS": 0.8395833333333333,
+        "shadow_APS": 0.8864583333333333,
+        "mechanical_fatal": 0,
+        "P50_sec": 92.98692619800568,
+        "P95_sec": 584.6832180023193,
+        "usage": {
+          "attempts": 30,
+          "known_tokens": 337876,
+          "reserved_or_used": 427588,
+          "unknown_billing": 2,
+          "prompt_tokens": 51161,
+          "reasoning_tokens": 164777,
+          "reasoning_reporting_calls": 28
+        },
+        "review_usage": {
+          "attempts": 0,
+          "known_tokens": 0,
+          "reserved_or_used": 0,
+          "unknown_billing": 0,
+          "prompt_tokens": 0,
+          "reasoning_tokens": null,
+          "reasoning_reporting_calls": 0
+        }
+      },
+      "Google Method": {
+        "planned": 30,
+        "delivered": 28,
+        "failures": {
+          "truncated": 1,
+          "empty_or_incomplete": 1
+        },
+        "core": 20,
+        "APS": 0.8989583333333333,
+        "shadow_APS": 0.9270833333333334,
+        "mechanical_fatal": 0,
+        "P50_sec": 135.34687757492065,
+        "P95_sec": 680.6838731765747,
+        "usage": {
+          "attempts": 30,
+          "known_tokens": 422937,
+          "reserved_or_used": 422937,
+          "unknown_billing": 0,
+          "prompt_tokens": 57288,
+          "reasoning_tokens": 245203,
+          "reasoning_reporting_calls": 30
+        },
+        "review_usage": {
+          "attempts": 0,
+          "known_tokens": 0,
+          "reserved_or_used": 0,
+          "unknown_billing": 0,
+          "prompt_tokens": 0,
+          "reasoning_tokens": null,
+          "reasoning_reporting_calls": 0
+        }
+      }
+    }
+  },
+  "core_checks": {
+    "retained": false,
+    "APS": false,
+    "shadow_APS": false,
+    "mechanical_fatal": true
+  },
+  "budget": {
+    "new_author": {
+      "attempts": 70,
+      "known_tokens": 1087742,
+      "unknown_billing": 1,
+      "reserved_or_used": 1126747,
+      "missing_usage": 1,
+      "failures": 2,
+      "timeouts": 1,
+      "remaining": 323253,
+      "reservation_exceeded": 0,
+      "reserved_unknown": 39005
+    },
+    "new_judge": {
+      "attempts": 0,
+      "tokens": 0
+    },
+    "author": {
+      "known_tokens": 6065647,
+      "reserved_unknown": 908311,
+      "reserved_or_used": 6973958,
+      "remaining": 526042
+    },
+    "judge": {
+      "known_tokens": 1453327,
+      "reserved_unknown": 17661,
+      "reserved_or_used": 1470988,
+      "remaining": 29012
+    }
+  }
+}

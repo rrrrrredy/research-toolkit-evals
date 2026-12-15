@@ -1,0 +1,4 @@
+# Preserve byte-for-byte study inputs, including original CRLF records.
+evals/contract_fixtures/** -text whitespace=cr-at-eol
+evals/source_packs/** -text whitespace=cr-at-eol
+scripts/*.py text eol=lf
