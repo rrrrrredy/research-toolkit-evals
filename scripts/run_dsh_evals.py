@@ -154,8 +154,10 @@ def validate_adapter(case_id: str) -> dict[str, Any]:
         descriptions[name] = len(meta.get("description", "").strip('"').strip())
         if not 0 < descriptions[name] <= 500:
             failures.append(f"{name} description must have 1 to 500 characters")
-        for code in re.findall(r"`([^`]+)`", entry.read_text(encoding="utf-8")):
-            resources.update(re.findall(r"\b(?:references|scripts)/[\w./-]+\.(?:md|py)\b", code))
+        # Paths occur in commands, fenced stdin examples and Markdown links.
+        # Pairing individual backticks loses commands after a triple fence.
+        resources.update(re.findall(r"\b(?:references|scripts)/[\w./-]+\.[\w-]+\b",
+                                    entry.read_text(encoding="utf-8")))
     resource_paths = sorted(resources)
     missing_resources = [relative for relative in resource_paths if not (TOOLKIT_ROOT / relative).is_file()]
     if missing_resources:
