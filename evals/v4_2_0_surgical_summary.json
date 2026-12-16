@@ -1,0 +1,197 @@
+{
+  "toolkit_sha": "9d33e62b1d3db621f596b8deab73d5ad17981081",
+  "rule_version": "p2-v2",
+  "standard_review": 3,
+  "limits": {
+    "author": 240000,
+    "judge": 0,
+    "unit": 120000
+  },
+  "budget": {
+    "new_author": {
+      "attempts": 7,
+      "known_tokens": 48354,
+      "unknown_billing": 1,
+      "reserved_or_used": 87749,
+      "missing_usage": 1,
+      "failures": 1,
+      "timeouts": 0,
+      "remaining": 152251,
+      "reservation_exceeded": 0,
+      "reserved_unknown": 39395
+    },
+    "new_judge": {
+      "attempts": 0,
+      "tokens": 0
+    },
+    "author": {
+      "known_tokens": 6222154,
+      "reserved_unknown": 947706,
+      "reserved_or_used": 7169860,
+      "remaining": 330140
+    },
+    "judge": {
+      "known_tokens": 1453327,
+      "reserved_unknown": 17661,
+      "reserved_or_used": 1470988,
+      "remaining": 29012
+    }
+  },
+  "track_b": {
+    "v42_3_1": {
+      "APS": 0.75,
+      "shadow_APS": 0.9375,
+      "delivered": true,
+      "known_tokens": 8657,
+      "mix": false
+    },
+    "v42_0_1": {
+      "APS": 0.75,
+      "shadow_APS": 0.9375,
+      "delivered": true,
+      "known_tokens": 20320,
+      "mix": false
+    },
+    "v42_2_1": {
+      "APS": 0.75,
+      "shadow_APS": 0.75,
+      "delivered": true,
+      "known_tokens": 24535,
+      "mix": false
+    },
+    "v42_4_9": {
+      "APS": null,
+      "shadow_APS": null,
+      "delivered": false,
+      "known_tokens": 87772,
+      "mix": null
+    }
+  },
+  "units": {
+    "v42_3_1": {
+      "model": "gpt-6.3-astra",
+      "case": "metric_polarity_audit_zh",
+      "delivered": true,
+      "APS": 0.8125,
+      "shadow_APS": 1,
+      "mix": true,
+      "mechanical_fatal": 0,
+      "preflight": [
+        {
+          "blocked": false,
+          "rules": {},
+          "confirmed": false
+        }
+      ],
+      "revision": null,
+      "reviews": [
+        "pass"
+      ],
+      "seconds": 59.725,
+      "error": null,
+      "usage": {
+        "attempts": 2,
+        "known_tokens": 9627,
+        "prompt_tokens": 5887,
+        "completion_tokens": 3740,
+        "reasoning_tokens": 0,
+        "reasoning_reporting_calls": 2,
+        "reserved_or_used": 9627,
+        "unknown_billing": 0
+      },
+      "reservation_exceeded": 0
+    },
+    "v42_0_1": {
+      "model": "deepseek-v4-pro",
+      "case": "metric_polarity_audit_zh",
+      "delivered": true,
+      "APS": 0.75,
+      "shadow_APS": 0.9375,
+      "mix": false,
+      "mechanical_fatal": 0,
+      "preflight": [
+        {
+          "blocked": false,
+          "rules": {},
+          "confirmed": false
+        }
+      ],
+      "revision": null,
+      "reviews": [
+        "pass"
+      ],
+      "seconds": 129.033,
+      "error": null,
+      "usage": {
+        "attempts": 2,
+        "known_tokens": 20693,
+        "prompt_tokens": 4423,
+        "completion_tokens": 16270,
+        "reasoning_tokens": 14051,
+        "reasoning_reporting_calls": 2,
+        "reserved_or_used": 20693,
+        "unknown_billing": 0
+      },
+      "reservation_exceeded": 0
+    },
+    "v42_2_1": {
+      "model": "glm-5.4",
+      "case": "metric_polarity_audit_zh",
+      "delivered": true,
+      "APS": 0.8125,
+      "shadow_APS": 1,
+      "mix": true,
+      "mechanical_fatal": 0,
+      "preflight": [
+        {
+          "blocked": false,
+          "rules": {},
+          "confirmed": false
+        }
+      ],
+      "revision": null,
+      "reviews": [
+        "pass"
+      ],
+      "seconds": 139.602,
+      "error": null,
+      "usage": {
+        "attempts": 2,
+        "known_tokens": 18034,
+        "prompt_tokens": 4579,
+        "completion_tokens": 13455,
+        "reasoning_tokens": 10356,
+        "reasoning_reporting_calls": 2,
+        "reserved_or_used": 18034,
+        "unknown_billing": 0
+      },
+      "reservation_exceeded": 0
+    },
+    "v42_4_9": {
+      "model": "LongCat-2.5",
+      "case": "instant_retail_warehouses_zh",
+      "delivered": false,
+      "APS": null,
+      "shadow_APS": null,
+      "mix": null,
+      "mechanical_fatal": null,
+      "preflight": [],
+      "revision": null,
+      "reviews": [],
+      "usage": {
+        "attempts": 1,
+        "known_tokens": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": null,
+        "reasoning_reporting_calls": 0,
+        "reserved_or_used": 39395,
+        "unknown_billing": 1
+      },
+      "reservation_exceeded": 0
+    }
+  },
+  "halt": "disconnected",
+  "core_shadow_APS": 0.9791666666666666,
+  "passed": false
+}
