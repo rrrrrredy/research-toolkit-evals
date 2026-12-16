@@ -70,7 +70,11 @@ class ReplayTests(unittest.TestCase):
         for path in sorted((track.RUN / "records").glob("*.json")):
             row = release.p2.checked(path)[0]
             if row["delivered"]:
-                self.check_clean(row["report"])
+                result = self.check_clean(row["report"])
+                self.assertEqual(result["rule_version"], release.RULE_VERSION)
+                if release.RULE_VERSION == "p2-v3":
+                    old = verify_draft(row["report"], rule_version="p2-v2")
+                    self.assertEqual(result["counts"]["unsupported_reasons"], old["counts"]["unsupported_reasons"])
                 delivered.append(row["core"])
             if path.stem not in {"trackb_0_9", "trackb_3_9", "trackb_4_9"}:
                 continue
@@ -83,6 +87,7 @@ class ReplayTests(unittest.TestCase):
                 continue
             self.assertIn("187,000 ÷ 10.58 = 17,675 单/月 ≈ 589 单/日", draft.splitlines()[138].replace("**", ""))
             self.assertTrue(check["blocked"])
+            self.assertFalse(any(f.get("line") == 139 for f in check["tier_a"]))
             finding, = inline
             self.assertEqual((finding["line"], finding["expression"], finding["observed"]),
                              (183, "500×7.64×30 − 187,000 = −28,300", "-28300"))
@@ -93,7 +98,13 @@ class ReplayTests(unittest.TestCase):
         historical, _ = release.p2.checked(release.V2 / "records/unit_4_9_0.json")
         live = verify_draft(historical["report"], mode="enforce")
         self.assertEqual([(f["line"], f["rule"]) for f in live["tier_a"]], [(158, "inline_arithmetic")])
-        print("p2-v2: L183 caught (-72400), L139 clean, 0/23 false blocks (19 core, 4 long), v2 L158 caught")
+        lo, hi = map(Decimal, live["tier_a"][0]["expected_interval"])
+        exact = Decimal(230000) / Decimal("359.04")
+        self.assertTrue(lo <= exact <= hi)
+        self.assertEqual(exact.quantize(Decimal("0.01")), Decimal("640.60"))
+        self.assertEqual(live["tier_a"][0]["observed"], "724.2")
+        print(f"{release.RULE_VERSION}: L183 caught (-72400), L139 clean, 0/23 false blocks "
+              "(19 core, 4 long), v2 L158 caught (640.60)")
 
     def test_archived_standard_repairs(self):
         import run_release_slice as release

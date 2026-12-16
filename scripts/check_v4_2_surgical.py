@@ -1,5 +1,6 @@
 """Offline surgical controls, including the real sealed ledger in strict replay mode."""
 from contextlib import ExitStack, nullcontext
+from hashlib import sha256
 import os
 from pathlib import Path
 import tempfile
@@ -11,7 +12,7 @@ import toolkit_loader  # Resolve the tested checkout before runtime imports.
 import benchmark_transport as tx
 from check_benchmark_replays import STATIONS
 from check_track_b_eval import decode_review, exit_response, response, route
-from eval_controls import offline, supports_v42
+from eval_controls import frozen_rule, offline, supports_v42
 import run_v4_2_surgical as run
 
 PRIOR = dict(author=dict(remaining=417889, reserved_or_used=7082111, reserved_unknown=908311, known_tokens=6173800),
@@ -22,6 +23,8 @@ class Controls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         offline()
+        if sha256(run.SUMMARY.read_bytes()).hexdigest() != "b5c1d030fb6cfa6fc7b37e38c152fa36ad44a3d2c36a6d5ade93974dfae6749f":
+            raise AssertionError("Sealed v4.2.0 summary changed")
         cls.cases = run.release.inputs()[1]
         case = cls.cases[1][0]
         lines = ["|".join(case["required_table_headers"])]
@@ -33,6 +36,12 @@ class Controls(unittest.TestCase):
     def setUp(self):
         stack = ExitStack()
         self.addCleanup(stack.close)
+        if supports_v42():
+            # Simulate this sealed experiment with its original checker. The live
+            # candidate is exercised separately by check_benchmark_replays.
+            stack.enter_context(frozen_rule("p2-v2"))
+            check = run.verify_draft.verify_draft("**14+28=72**", mode="enforce")
+            self.assertEqual((check["rule_version"], check["blocked"]), ("p2-v2", False))
         self.root = Path(stack.enter_context(tempfile.TemporaryDirectory())).resolve()
         def swap(module, key, *args, **kwargs):
             return stack.enter_context(patch.object(module, key, *args, **kwargs))

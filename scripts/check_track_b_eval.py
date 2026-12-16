@@ -62,6 +62,20 @@ class TrackTests(unittest.TestCase):
         return book.call("trackb_0_8_0_write", release.DEEP, messages or self.messages, 32768,
                          unit="trackb_0_8", until=time.time()+30)
 
+    def test_historical_rule_is_scoped(self):
+        import verify_draft
+        current = verify_draft.RULE_VERSION
+        with frozen_p2_inputs():
+            self.assertEqual((release.RULE_VERSION, release.p2.RULE_VERSION), ("p2-v1", "p2-v1"))
+            result = release.verify_draft("14+28=72", mode="enforce")
+            self.assertEqual((result["rule_version"], result["blocked"]), ("p2-v1", False))
+        self.assertEqual((verify_draft.RULE_VERSION, release.RULE_VERSION), (current, current))
+        with patch.object(verify_draft, "RULE_VERSION", "unknown"), self.assertRaises(AssertionError):
+            supports_v42()
+        if supports_v42():
+            with patch.object(release.reasoning_guard, "check_revision_budget", None), self.assertRaises(AssertionError):
+                supports_v42()
+
     def test_prompts(self):
         original = release.p2.p2_prompt()
         # P2 embeds the selected checkout's Skill. Pin both complete prompts, including whitespace.

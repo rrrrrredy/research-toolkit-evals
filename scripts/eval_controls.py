@@ -22,12 +22,21 @@ def supports_v42():
     import reasoning_guard as guard
     import research_guidance
     version = tuple(map(int, (toolkit_loader.TOOLKIT_ROOT / "VERSION").read_text().strip().split(".")))
-    features = (hasattr(guard, "calibrated_prompt_tokens"), hasattr(guard, "check_revision_budget"),
-                hasattr(research_guidance, "writer_guidance"), verify_draft.RULE_VERSION == "p2-v2")
+    rule = verify_draft.RULE_VERSION
+    features = (callable(getattr(guard, "calibrated_prompt_tokens", None)),
+                callable(getattr(guard, "check_revision_budget", None)),
+                callable(getattr(research_guidance, "writer_guidance", None)), rule in ("p2-v2", "p2-v3"))
     if version < (4, 2, 0) and not any(features) and verify_draft.RULE_VERSION == "p2-v1":
         return False
-    if not all(features):
+    if version < (4, 2, 0) or not all(features):
         raise AssertionError("Incomplete v4.2 runtime")
+    if rule == "p2-v3":
+        if getattr(verify_draft, "SUPPORTED_RULE_VERSIONS", ()) != ("p2-v1", "p2-v2", "p2-v3"):
+            raise AssertionError("Incomplete preflight history")
+        for legacy in ("p2-v1", "p2-v2"):
+            result = verify_draft.verify_draft("14+28=72", rule_version=legacy)
+            if result["rule_version"] != legacy or result["would_block"] != (legacy == "p2-v2"):
+                raise AssertionError("Historical preflight semantics changed")
     return True
 
 
@@ -37,10 +46,26 @@ def offline():
 
 
 @contextmanager
+def frozen_rule(rule):
+    """Select the original default for imported constants and workflow-local imports."""
+    import run_release_slice as release
+    import verify_draft
+    current = verify_draft.RULE_VERSION
+    if rule not in ("p2-v1", "p2-v2") or (current != rule and not supports_v42()):
+        raise AssertionError("Unavailable preflight version")
+    with ExitStack() as stack:
+        if current == "p2-v2" and rule == "p2-v1":
+            # Before v3 the checker had no dispatcher. Only inline arithmetic differed.
+            stack.enter_context(patch.object(verify_draft, "inline_arithmetic_checks", lambda *_: None))
+        for module in (release, release.p2, verify_draft):
+            stack.enter_context(patch.object(module, "RULE_VERSION", rule))
+        yield
+
+
+@contextmanager
 def frozen_p2_inputs():
     """Read the release ledger's original prompt sources while replaying historical receipts."""
     import run_release_slice as release
-    import verify_draft
 
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
@@ -48,14 +73,7 @@ def frozen_p2_inputs():
             path = root / name
             path.parent.mkdir(exist_ok=True)
             path.write_bytes(release.p0.git("show", f"{release.BASE}:{name}"))
-        with ExitStack() as stack:
-            stack.enter_context(patch.object(release.p0, "ROOT", root))
-            # p2-v1 had no inline arithmetic. The new check would divert a
-            # historical exit into a rewrite, changing both request and budget.
-            if verify_draft.RULE_VERSION == "p2-v2":
-                stack.enter_context(patch.object(verify_draft, "inline_arithmetic_checks", lambda *_: None))
-            for module in (release, release.p2, verify_draft):
-                stack.enter_context(patch.object(module, "RULE_VERSION", "p2-v1"))
+        with patch.object(release.p0, "ROOT", root), frozen_rule("p2-v1"):
             yield
 
 
