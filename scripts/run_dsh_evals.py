@@ -90,11 +90,13 @@ def stage_skill(workspace: Path) -> Path:
     shutil.copytree(TOOLKIT_ROOT / "references", destination / "references")
     scripts_dir = destination / "scripts"
     scripts_dir.mkdir()
-    for name in ("check_delivery.py", "check_review_completion.py"):
-        shutil.copy2(TOOLKIT_ROOT / "scripts" / name, scripts_dir / name)
+    # Use the bundle's runtime inventory, with source bytes from the tested checkout.
+    for module in (TOOLKIT_ROOT / "plugins/research-toolkit/scripts").glob("*.py"):
+        shutil.copy2(TOOLKIT_ROOT / "scripts" / module.name, scripts_dir / module.name)
+    shutil.copy2(TOOLKIT_ROOT / "VERSION", destination / "VERSION")
     docs_dir = destination / "docs"
     docs_dir.mkdir()
-    for name in ("review-completion.md", "delivery-verification.md",
+    for name in ("usage-modes.md", "usage-modes.zh-CN.md", "review-completion.md", "delivery-verification.md",
                  "review-completion.zh-CN.md", "delivery-verification.zh-CN.md"):
         shutil.copy2(TOOLKIT_ROOT / "docs" / name, docs_dir / name)
     return destination
@@ -141,20 +143,20 @@ def stage_case_inputs(workspace: Path, case: dict[str, Any]) -> None:
 
 
 def validate_adapter(case_id: str) -> dict[str, Any]:
-    frontmatter = read_frontmatter(TOOLKIT_ROOT / "SKILL.md")
     failures: list[str] = []
-    if frontmatter.get("name") != SKILL_NAME:
-        failures.append(f"frontmatter name must be {SKILL_NAME!r}")
-    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", frontmatter.get("name", "")):
-        failures.append("frontmatter name is not DSH-compatible kebab-case")
-    description = frontmatter.get("description", "")
-    if not description:
-        failures.append("frontmatter description is empty")
-    if len(description) > 500:
-        failures.append(f"frontmatter description has {len(description)} characters; DSH catalog default is 500")
-
-    skill_text = (TOOLKIT_ROOT / "SKILL.md").read_text(encoding="utf-8")
-    resource_paths = sorted(set(re.findall(r"`((?:references|scripts)/[^`\s]+)`", skill_text)))
+    descriptions = {}
+    resources = set()
+    for name in ("SKILL.md", "SKILL.zh-CN.md"):
+        entry = TOOLKIT_ROOT / name
+        meta = read_frontmatter(entry)
+        if meta.get("name") != SKILL_NAME or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", SKILL_NAME):
+            failures.append(f"{name} requires the DSH-compatible name {SKILL_NAME!r}")
+        descriptions[name] = len(meta.get("description", "").strip('"').strip())
+        if not 0 < descriptions[name] <= 500:
+            failures.append(f"{name} description must have 1 to 500 characters")
+        for code in re.findall(r"`([^`]+)`", entry.read_text(encoding="utf-8")):
+            resources.update(re.findall(r"\b(?:references|scripts)/[\w./-]+\.(?:md|py)\b", code))
+    resource_paths = sorted(resources)
     missing_resources = [relative for relative in resource_paths if not (TOOLKIT_ROOT / relative).is_file()]
     if missing_resources:
         failures.append("missing referenced resources: " + ", ".join(missing_resources))
@@ -167,6 +169,9 @@ def validate_adapter(case_id: str) -> dict[str, Any]:
         staged_skill = stage_skill(workspace)
         stage_case_inputs(workspace, case)
         expected_paths = [
+            *(staged_skill / path for path in resource_paths),
+            staged_skill / "scripts" / "research_workflow.py",
+            staged_skill / "scripts" / "material_calculation.py",
             staged_skill / "SKILL.md",
             staged_skill / "references" / "research-workflow.md",
             staged_skill / "scripts" / "check_delivery.py",
@@ -185,7 +190,7 @@ def validate_adapter(case_id: str) -> dict[str, Any]:
     return {
         "status": "pass" if not failures else "fail",
         "skill": SKILL_NAME,
-        "descriptionCharacters": len(description),
+        "descriptionCharacters": descriptions["SKILL.md"],
         "referencedResources": resource_paths,
         "case": case_id,
         "failures": failures,

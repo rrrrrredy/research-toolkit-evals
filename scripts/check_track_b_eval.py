@@ -77,13 +77,21 @@ class TrackTests(unittest.TestCase):
                 supports_v42()
 
     def test_prompts(self):
+        self.assertEqual(release.BASE, "71d45f9f555bcfb0c2bbc688d597f9a306a2abef")
+        for source, size, checksum in (
+            (None, 16_947, "47b5863ebe4fb390bb7e4ce581b805953db6e6ca95cfd174388c2205c3aa3279"),
+            ("b74bb4cb7c8dcbb764d3aec95eed67f88eb94e85", 17_095,
+             "f0beede3d4c6f84e04ec60f57fc6d07cbc32704508450b7bf62b87197597223c"),
+        ):
+            with frozen_p2_inputs(source=source):
+                frozen = release.p2.p2_prompt()
+                self.assertEqual((len(frozen.encode()), tx.sha(frozen)), (size, checksum))
+        self.assertEqual(release.p0.ROOT, toolkit_loader.TOOLKIT_ROOT)
         original = release.p2.p2_prompt()
-        # P2 embeds the selected checkout's Skill. Pin both complete prompts, including whitespace.
-        self.assertIn((release.p0.ROOT / "SKILL.md").read_text(encoding="utf-8"), original)
-        self.assertIn((len(original.encode()), tx.sha(original)), {
-            (16_947, "47b5863ebe4fb390bb7e4ce581b805953db6e6ca95cfd174388c2205c3aa3279"),  # v4.0.2
-            (17_095, "f0beede3d4c6f84e04ec60f57fc6d07cbc32704508450b7bf62b87197597223c"),  # v4.1.0
-        })
+        for name in ("SKILL.md", "references/writing-style.md", "references/quality-gates.md"):
+            content = (release.p0.ROOT / name).read_text(encoding="utf-8")
+            self.assertTrue(content.strip())
+            self.assertIn(content, original)
         for lang, words in (("en", ("self-selected", "independent verification", "## Voice")),
                             ("zh", ("自招样本", "因果关系", "独立核查", "## 叙述立场"))):
             text = track.writer_prompt(lang)

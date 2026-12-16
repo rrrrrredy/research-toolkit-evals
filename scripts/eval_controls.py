@@ -63,7 +63,7 @@ def frozen_rule(rule):
 
 
 @contextmanager
-def frozen_p2_inputs():
+def frozen_p2_inputs(*, source=None):
     """Read the release ledger's original prompt sources while replaying historical receipts."""
     import run_release_slice as release
 
@@ -72,7 +72,7 @@ def frozen_p2_inputs():
         for name in ("SKILL.md", "references/writing-style.md", "references/quality-gates.md"):
             path = root / name
             path.parent.mkdir(exist_ok=True)
-            path.write_bytes(release.p0.git("show", f"{release.BASE}:{name}"))
+            path.write_bytes(release.p0.git("show", f"{source or release.BASE}:{name}"))
         with patch.object(release.p0, "ROOT", root), frozen_rule("p2-v1"):
             yield
 
