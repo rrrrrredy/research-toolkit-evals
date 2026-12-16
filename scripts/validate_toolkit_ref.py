@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 
-PINNED_REF = "403962b9141730a612d2356bd2010a56e8b33aff"
+PINNED_REF = "183ecebc2acad9e018bf7e26ee492a9d4bb440d8"
 SHA = re.compile(r"[0-9a-f]{40}")
 TAG = re.compile(r"v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)")
 ROOT = Path(__file__).resolve().parents[1]
