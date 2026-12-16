@@ -437,6 +437,8 @@ def guarded(book, unit, name, model, until, request=None, messages=None):
     url, field = p2.route(model)
     cap = p0.CAPS["exit" if request else "author"]
     config = dict(model=model, reasoning_guard=dict(max_steps=2 if request else 1, final_max_tokens=cap))
+    if getattr(book, "prompt_reservation", None) == "calibrated":
+        config["reasoning_guard"]["prompt_reservation"] = "calibrated"
     slot = host_review.result_key(request) if request else None
     step = 0
 
@@ -492,6 +494,8 @@ def standard(book, unit, name, model, until, packet, draft, language, checks):
         if pre["mode"] != "enforce" or pre["rule_version"] != RULE_VERSION:
             raise Halt("preflight_drift")
         checks.append(dict(blocked=pre["blocked"], count=pre["tier_a_count"], findings=pre["tier_a"]))
+        if callable(getattr(book, "observe_preflight", None)):
+            book.observe_preflight(name, pre, home, task)
         if not check["ok"]:
             if not pre["blocked"]:
                 raise UnitLimit("invalid_draft")

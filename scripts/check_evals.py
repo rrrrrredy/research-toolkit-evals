@@ -19,6 +19,7 @@ CHECKS = (
     "check_run_release_slice.py",
     "check_track_b_eval.py",
     "check_exit_v4_probe.py",
+    "check_v4_2_surgical.py",
     "check_blinded_evals.py",
     "check_blinded_protocol_v2.py",
     "check_judge_calibration.py --self-test",
