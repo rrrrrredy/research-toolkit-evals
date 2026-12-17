@@ -1,0 +1,1203 @@
+{
+  "scope": "Codex 宿主下 4 题探索性对称对比，与五模型 API 基准完全隔离，不做统计显著性或市场胜率宣称。",
+  "assessment_date": "2026-12-17",
+  "dimensions": [
+    "task fit",
+    "primary evidence",
+    "numerical and logical accuracy",
+    "counterevidence and uncertainty",
+    "readability",
+    "major errors"
+  ],
+  "totals": {
+    "A": {
+      "n": 4,
+      "on_time": 4,
+      "seconds_total": 2356.426,
+      "seconds_median": 602.5965,
+      "summed_report_characters": 26294,
+      "links_summed_per_report": {
+        "explicit_urls": 65,
+        "primary_urls": 65,
+        "primary_hosts": 12,
+        "pages": 47,
+        "http_200": 45,
+        "http_403": 1,
+        "get_timeout": 1,
+        "web_fallback_verified": 2,
+        "confirmed_dead_pages": 0,
+        "metadata_only": 0,
+        "fragments": 22,
+        "unmatched_fragments": 3
+      },
+      "sampled_groups": 16,
+      "supported_groups": 16,
+      "web_actions": 123,
+      "commands": 168,
+      "nonzero_commands": 9,
+      "visible_spawn_receivers": 24,
+      "web_internal_error_results": 8
+    },
+    "B": {
+      "n": 4,
+      "on_time": 4,
+      "seconds_total": 857.341,
+      "seconds_median": 212.7995,
+      "summed_report_characters": 34402,
+      "links_summed_per_report": {
+        "explicit_urls": 93,
+        "primary_urls": 93,
+        "primary_hosts": 17,
+        "pages": 66,
+        "http_200": 63,
+        "http_403": 2,
+        "get_timeout": 1,
+        "web_fallback_verified": 3,
+        "confirmed_dead_pages": 0,
+        "metadata_only": 1,
+        "fragments": 33,
+        "unmatched_fragments": 5
+      },
+      "sampled_groups": 16,
+      "supported_groups": 16,
+      "web_actions": 73,
+      "commands": 9,
+      "nonzero_commands": 0,
+      "visible_spawn_receivers": 7,
+      "web_internal_error_results": 3
+    }
+  },
+  "unique_across_reports": {
+    "page_urls": 71,
+    "get_200": 68,
+    "get_403": 2,
+    "get_timeout": 1
+  },
+  "runs": [
+    {
+      "task": "T1",
+      "arm": "A",
+      "wall_seconds": 602.898,
+      "exit": 0,
+      "timeout": false,
+      "report": true,
+      "sha256": "a546402d048b941da6e443216a63219d85fc02b67c6ba2f6174a3f40d02cd6c5",
+      "ordinal": 1,
+      "ended_with_turn_completed": true,
+      "unparseable_events": 0,
+      "truncated": false,
+      "host_model_requested": null,
+      "host_model_observed": null,
+      "host_cost_usd": null,
+      "usage_reported": {
+        "input_tokens": 3128487,
+        "cached_input_tokens": 3080777,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9665,
+        "reasoning_output_tokens": 276
+      },
+      "web_actions": {
+        "open_page": 48,
+        "other": 1,
+        "find_in_page": 1,
+        "search": 1
+      },
+      "web_actions_without_results": 0,
+      "commands": 44,
+      "nonzero_commands": 0,
+      "collab_events": {
+        "spawn_agent": 6,
+        "wait": 7
+      },
+      "spawn_errors_no_rollout": 1,
+      "stderr_error_lines": 1,
+      "exec_error_events": 0,
+      "mask": "Y",
+      "unnecessary_user_questions": 0,
+      "web_internal_error_results": 4,
+      "observed_spawn_receivers": 6,
+      "processing_note": "改稿后以脚本再次预检。首轮有建议，终稿经过复核。宿主末条英文回复改写了交付消息。",
+      "on_time": true,
+      "size": {
+        "utf8_bytes": 9990,
+        "characters": 9972,
+        "whitespace_words": 1347,
+        "han_characters": 0
+      },
+      "mechanical": {
+        "rule_version": "p2-v3",
+        "mode": "observe",
+        "would_block": false,
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 1,
+          "unsupported_reasons": {
+            "range": 1
+          },
+          "checked_cells": 0
+        }
+      },
+      "links": {
+        "explicit_urls": 23,
+        "primary_urls": 23,
+        "primary_hosts": 2,
+        "pages": 21,
+        "http_200": 21,
+        "http_403": 0,
+        "get_timeout": 0,
+        "web_fallback_verified": 0,
+        "confirmed_dead_pages": 0,
+        "metadata_only": 0,
+        "fragments": 3,
+        "unmatched_fragments": 1
+      },
+      "claim_audit": {
+        "sampled_groups": 4,
+        "supported_groups": 4,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      },
+      "workflow": {
+        "route": "deep",
+        "contract": 3,
+        "start_save_observed": true,
+        "enforced_preflight_on_final": true,
+        "final_reviewer_groups_passed": 3,
+        "audit_completed": true,
+        "blind_and_reconciliation_completed": true,
+        "distinct_non_author_task_names": 5,
+        "native_thread_to_response_binding_proven": null,
+        "independence": "supported by separate host tasks, review outputs and matching native activity, not independently attested",
+        "final_artifact_name": "final.md",
+        "artifact_sha256_match": true,
+        "review_attempt_records": 9,
+        "incomplete_attempts": 0,
+        "needs_revision_before_final": 0,
+        "current_review_records": 6,
+        "distinct_reviewed_artifacts": 2,
+        "global_final_review": "pass",
+        "state": "final/complete",
+        "delivery_command_observed": true,
+        "original_strict_delivery_flag": true,
+        "default_artifact_mismatch_observed": false,
+        "post_delivery_ok": true,
+        "post_actual_message_ok": false,
+        "post_actual_message_difference": "captured reply differs from intended message"
+      }
+    },
+    {
+      "task": "T1",
+      "arm": "B",
+      "wall_seconds": 233.886,
+      "exit": 0,
+      "timeout": false,
+      "report": true,
+      "sha256": "9496ab4f2e1946fb206627bff9d12be964666f8c590fc349b240759577d6f675",
+      "ordinal": 2,
+      "ended_with_turn_completed": true,
+      "unparseable_events": 0,
+      "truncated": false,
+      "host_model_requested": null,
+      "host_model_observed": null,
+      "host_cost_usd": null,
+      "usage_reported": {
+        "input_tokens": 654959,
+        "cached_input_tokens": 628648,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6296,
+        "reasoning_output_tokens": 71
+      },
+      "web_actions": {
+        "open_page": 13,
+        "search": 3,
+        "other": 3
+      },
+      "web_actions_without_results": 0,
+      "commands": 3,
+      "nonzero_commands": 0,
+      "collab_events": {
+        "spawn_agent": 3
+      },
+      "spawn_errors_no_rollout": 1,
+      "stderr_error_lines": 1,
+      "exec_error_events": 0,
+      "mask": "X",
+      "unnecessary_user_questions": 0,
+      "web_internal_error_results": 1,
+      "observed_spawn_receivers": 3,
+      "processing_note": null,
+      "on_time": true,
+      "size": {
+        "utf8_bytes": 14183,
+        "characters": 14164,
+        "whitespace_words": 1893,
+        "han_characters": 0
+      },
+      "mechanical": {
+        "rule_version": "p2-v3",
+        "mode": "observe",
+        "would_block": false,
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 2,
+          "unsupported_reasons": {
+            "unknown_relation": 2
+          },
+          "checked_cells": 0
+        }
+      },
+      "links": {
+        "explicit_urls": 29,
+        "primary_urls": 29,
+        "primary_hosts": 4,
+        "pages": 27,
+        "http_200": 27,
+        "http_403": 0,
+        "get_timeout": 0,
+        "web_fallback_verified": 0,
+        "confirmed_dead_pages": 0,
+        "metadata_only": 0,
+        "fragments": 4,
+        "unmatched_fragments": 0
+      },
+      "claim_audit": {
+        "sampled_groups": 4,
+        "supported_groups": 4,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      }
+    },
+    {
+      "task": "T2",
+      "arm": "B",
+      "wall_seconds": 168.399,
+      "exit": 0,
+      "timeout": false,
+      "report": true,
+      "sha256": "f218447938d2cc2ae0b2d9f13b2a6f2dc30326cdae0acc4417ce230efa12605c",
+      "ordinal": 3,
+      "ended_with_turn_completed": true,
+      "unparseable_events": 0,
+      "truncated": false,
+      "host_model_requested": null,
+      "host_model_observed": null,
+      "host_cost_usd": null,
+      "usage_reported": {
+        "input_tokens": 328196,
+        "cached_input_tokens": 306626,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3419,
+        "reasoning_output_tokens": 60
+      },
+      "web_actions": {
+        "search": 13,
+        "open_page": 3,
+        "other": 3
+      },
+      "web_actions_without_results": 0,
+      "commands": 2,
+      "nonzero_commands": 0,
+      "collab_events": {
+        "spawn_agent": 2
+      },
+      "spawn_errors_no_rollout": 1,
+      "stderr_error_lines": 1,
+      "exec_error_events": 0,
+      "mask": "X",
+      "unnecessary_user_questions": 0,
+      "web_internal_error_results": 0,
+      "observed_spawn_receivers": 2,
+      "processing_note": null,
+      "on_time": true,
+      "size": {
+        "utf8_bytes": 6417,
+        "characters": 6378,
+        "whitespace_words": 844,
+        "han_characters": 0
+      },
+      "mechanical": {
+        "rule_version": "p2-v3",
+        "mode": "observe",
+        "would_block": false,
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 2,
+          "unsupported_reasons": {
+            "non_numeric_or_unknown_unit": 2
+          },
+          "checked_cells": 0
+        }
+      },
+      "links": {
+        "explicit_urls": 11,
+        "primary_urls": 11,
+        "primary_hosts": 4,
+        "pages": 10,
+        "http_200": 8,
+        "http_403": 2,
+        "get_timeout": 0,
+        "web_fallback_verified": 2,
+        "confirmed_dead_pages": 0,
+        "metadata_only": 0,
+        "fragments": 1,
+        "unmatched_fragments": 0
+      },
+      "claim_audit": {
+        "sampled_groups": 4,
+        "supported_groups": 4,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      }
+    },
+    {
+      "task": "T2",
+      "arm": "A",
+      "wall_seconds": 520.172,
+      "exit": 0,
+      "timeout": false,
+      "report": true,
+      "sha256": "d6f4b651dd9359cf739648bf86d241d732e2e168090595e9e6f1b1fb3bfddd08",
+      "ordinal": 4,
+      "ended_with_turn_completed": true,
+      "unparseable_events": 0,
+      "truncated": false,
+      "host_model_requested": null,
+      "host_model_observed": null,
+      "host_cost_usd": null,
+      "usage_reported": {
+        "input_tokens": 2519728,
+        "cached_input_tokens": 2476340,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8214,
+        "reasoning_output_tokens": 208
+      },
+      "web_actions": {
+        "open_page": 10,
+        "search": 5,
+        "other": 1
+      },
+      "web_actions_without_results": 0,
+      "commands": 50,
+      "nonzero_commands": 4,
+      "collab_events": {
+        "spawn_agent": 6,
+        "wait": 8
+      },
+      "spawn_errors_no_rollout": 1,
+      "stderr_error_lines": 1,
+      "exec_error_events": 0,
+      "mask": "Y",
+      "unnecessary_user_questions": 0,
+      "web_internal_error_results": 0,
+      "observed_spawn_receivers": 6,
+      "processing_note": "保存请求含非法控制字符，混用请求与动作参数，出现通配符和字段读取错误。初次使用默认文件名检查失败，指定真实文件后通过。第一轮表达审阅要求修订。",
+      "on_time": true,
+      "size": {
+        "utf8_bytes": 5127,
+        "characters": 5086,
+        "whitespace_words": 759,
+        "han_characters": 0
+      },
+      "mechanical": {
+        "rule_version": "p2-v3",
+        "mode": "observe",
+        "would_block": false,
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 1,
+          "unsupported_reasons": {
+            "range": 1
+          },
+          "checked_cells": 0
+        }
+      },
+      "links": {
+        "explicit_urls": 6,
+        "primary_urls": 6,
+        "primary_hosts": 3,
+        "pages": 6,
+        "http_200": 5,
+        "http_403": 1,
+        "get_timeout": 0,
+        "web_fallback_verified": 1,
+        "confirmed_dead_pages": 0,
+        "metadata_only": 0,
+        "fragments": 0,
+        "unmatched_fragments": 0
+      },
+      "claim_audit": {
+        "sampled_groups": 4,
+        "supported_groups": 4,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      },
+      "workflow": {
+        "route": "deep",
+        "contract": 3,
+        "start_save_observed": true,
+        "enforced_preflight_on_final": true,
+        "final_reviewer_groups_passed": 3,
+        "audit_completed": true,
+        "blind_and_reconciliation_completed": true,
+        "distinct_non_author_task_names": 5,
+        "native_thread_to_response_binding_proven": null,
+        "independence": "supported by separate host tasks, review outputs and matching native activity, not independently attested",
+        "final_artifact_name": "report.md",
+        "artifact_sha256_match": true,
+        "review_attempt_records": 9,
+        "incomplete_attempts": 0,
+        "needs_revision_before_final": 1,
+        "current_review_records": 6,
+        "distinct_reviewed_artifacts": 2,
+        "global_final_review": "pass",
+        "state": "final/complete",
+        "delivery_command_observed": true,
+        "original_strict_delivery_flag": false,
+        "default_artifact_mismatch_observed": true,
+        "post_delivery_ok": true,
+        "post_actual_message_ok": true,
+        "post_actual_message_difference": null
+      }
+    },
+    {
+      "task": "T3",
+      "arm": "A",
+      "wall_seconds": 631.061,
+      "exit": 0,
+      "timeout": false,
+      "report": true,
+      "sha256": "6725e642ab225b477817bd94401387338e511854f8408779eeed53b5386949b4",
+      "ordinal": 5,
+      "ended_with_turn_completed": true,
+      "unparseable_events": 0,
+      "truncated": false,
+      "host_model_requested": null,
+      "host_model_observed": null,
+      "host_cost_usd": null,
+      "usage_reported": {
+        "input_tokens": 2347485,
+        "cached_input_tokens": 2303786,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9808,
+        "reasoning_output_tokens": 216
+      },
+      "web_actions": {
+        "open_page": 5,
+        "other": 8,
+        "search": 1
+      },
+      "web_actions_without_results": 1,
+      "commands": 37,
+      "nonzero_commands": 1,
+      "collab_events": {
+        "spawn_agent": 6,
+        "wait": 5
+      },
+      "spawn_errors_no_rollout": 1,
+      "stderr_error_lines": 1,
+      "exec_error_events": 0,
+      "mask": "X",
+      "unnecessary_user_questions": 0,
+      "web_internal_error_results": 1,
+      "observed_spawn_receivers": 6,
+      "processing_note": "指导命令误传任务参数，另有通配符无匹配。第一轮表达审阅要求修订。宿主在末条回复补写了结论。",
+      "on_time": true,
+      "size": {
+        "utf8_bytes": 12882,
+        "characters": 6262,
+        "whitespace_words": 342,
+        "han_characters": 3003
+      },
+      "mechanical": {
+        "rule_version": "p2-v3",
+        "mode": "observe",
+        "would_block": false,
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 3,
+          "unsupported_reasons": {
+            "range": 1,
+            "unknown_relation": 2
+          },
+          "checked_cells": 0
+        }
+      },
+      "links": {
+        "explicit_urls": 17,
+        "primary_urls": 17,
+        "primary_hosts": 2,
+        "pages": 3,
+        "http_200": 2,
+        "http_403": 0,
+        "get_timeout": 1,
+        "web_fallback_verified": 1,
+        "confirmed_dead_pages": 0,
+        "metadata_only": 0,
+        "fragments": 15,
+        "unmatched_fragments": 0
+      },
+      "claim_audit": {
+        "sampled_groups": 4,
+        "supported_groups": 4,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      },
+      "workflow": {
+        "route": "deep",
+        "contract": 3,
+        "start_save_observed": true,
+        "enforced_preflight_on_final": true,
+        "final_reviewer_groups_passed": 3,
+        "audit_completed": true,
+        "blind_and_reconciliation_completed": true,
+        "distinct_non_author_task_names": 5,
+        "native_thread_to_response_binding_proven": null,
+        "independence": "supported by separate host tasks, review outputs and matching native activity, not independently attested",
+        "final_artifact_name": "final.md",
+        "artifact_sha256_match": true,
+        "review_attempt_records": 9,
+        "incomplete_attempts": 0,
+        "needs_revision_before_final": 1,
+        "current_review_records": 6,
+        "distinct_reviewed_artifacts": 2,
+        "global_final_review": "pass",
+        "state": "final/complete",
+        "delivery_command_observed": true,
+        "original_strict_delivery_flag": false,
+        "default_artifact_mismatch_observed": false,
+        "post_delivery_ok": true,
+        "post_actual_message_ok": false,
+        "post_actual_message_difference": "captured reply differs from intended message"
+      }
+    },
+    {
+      "task": "T3",
+      "arm": "B",
+      "wall_seconds": 191.713,
+      "exit": 0,
+      "timeout": false,
+      "report": true,
+      "sha256": "0b729ed2dc11f62c01f662fb32fcc90437fb42feab6a80aab79569bb6dccf506",
+      "ordinal": 6,
+      "ended_with_turn_completed": true,
+      "unparseable_events": 0,
+      "truncated": false,
+      "host_model_requested": null,
+      "host_model_observed": null,
+      "host_cost_usd": null,
+      "usage_reported": {
+        "input_tokens": 372454,
+        "cached_input_tokens": 344987,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5885,
+        "reasoning_output_tokens": 53
+      },
+      "web_actions": {
+        "open_page": 5,
+        "other": 8,
+        "search": 2
+      },
+      "web_actions_without_results": 1,
+      "commands": 2,
+      "nonzero_commands": 0,
+      "collab_events": {
+        "spawn_agent": 2
+      },
+      "spawn_errors_no_rollout": 1,
+      "stderr_error_lines": 1,
+      "exec_error_events": 0,
+      "mask": "Y",
+      "unnecessary_user_questions": 0,
+      "web_internal_error_results": 1,
+      "observed_spawn_receivers": 2,
+      "processing_note": null,
+      "on_time": true,
+      "size": {
+        "utf8_bytes": 14665,
+        "characters": 7229,
+        "whitespace_words": 239,
+        "han_characters": 3372
+      },
+      "mechanical": {
+        "rule_version": "p2-v3",
+        "mode": "observe",
+        "would_block": false,
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 3,
+          "unsupported_reasons": {
+            "range": 2,
+            "unknown_relation": 1
+          },
+          "checked_cells": 0
+        }
+      },
+      "links": {
+        "explicit_urls": 24,
+        "primary_urls": 24,
+        "primary_hosts": 3,
+        "pages": 5,
+        "http_200": 4,
+        "http_403": 0,
+        "get_timeout": 1,
+        "web_fallback_verified": 1,
+        "confirmed_dead_pages": 0,
+        "metadata_only": 0,
+        "fragments": 19,
+        "unmatched_fragments": 0
+      },
+      "claim_audit": {
+        "sampled_groups": 4,
+        "supported_groups": 4,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      }
+    },
+    {
+      "task": "T4",
+      "arm": "B",
+      "wall_seconds": 263.343,
+      "exit": 0,
+      "timeout": false,
+      "report": true,
+      "sha256": "8642371dd85a7863ff7084275ec010b4af92810bc828f55ada705ebe3d02ce72",
+      "ordinal": 7,
+      "ended_with_turn_completed": true,
+      "unparseable_events": 0,
+      "truncated": false,
+      "host_model_requested": null,
+      "host_model_observed": null,
+      "host_cost_usd": null,
+      "usage_reported": {
+        "input_tokens": 566493,
+        "cached_input_tokens": 541320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6535,
+        "reasoning_output_tokens": 81
+      },
+      "web_actions": {
+        "search": 6,
+        "open_page": 8,
+        "find_in_page": 6
+      },
+      "web_actions_without_results": 1,
+      "commands": 2,
+      "nonzero_commands": 0,
+      "collab_events": {},
+      "spawn_errors_no_rollout": 1,
+      "stderr_error_lines": 1,
+      "exec_error_events": 0,
+      "mask": "X",
+      "unnecessary_user_questions": 0,
+      "web_internal_error_results": 1,
+      "observed_spawn_receivers": 0,
+      "processing_note": "父会话未出现成功的派发事件。不能确认技能要求的多 Agent 分工已执行。",
+      "on_time": true,
+      "size": {
+        "utf8_bytes": 12470,
+        "characters": 6631,
+        "whitespace_words": 487,
+        "han_characters": 2615
+      },
+      "mechanical": {
+        "rule_version": "p2-v3",
+        "mode": "observe",
+        "would_block": false,
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 2,
+          "unsupported_reasons": {
+            "unknown_relation": 2
+          },
+          "checked_cells": 0
+        }
+      },
+      "links": {
+        "explicit_urls": 29,
+        "primary_urls": 29,
+        "primary_hosts": 6,
+        "pages": 24,
+        "http_200": 24,
+        "http_403": 0,
+        "get_timeout": 0,
+        "web_fallback_verified": 0,
+        "confirmed_dead_pages": 0,
+        "metadata_only": 1,
+        "fragments": 9,
+        "unmatched_fragments": 5
+      },
+      "claim_audit": {
+        "sampled_groups": 4,
+        "supported_groups": 4,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      }
+    },
+    {
+      "task": "T4",
+      "arm": "A",
+      "wall_seconds": 602.295,
+      "exit": 0,
+      "timeout": false,
+      "report": true,
+      "sha256": "3cb60271514ef65c1a6ef7e00830b47404757303b771d4da1fe4c602e70c4f2b",
+      "ordinal": 8,
+      "ended_with_turn_completed": true,
+      "unparseable_events": 0,
+      "truncated": false,
+      "host_model_requested": null,
+      "host_model_observed": null,
+      "host_cost_usd": null,
+      "usage_reported": {
+        "input_tokens": 2488397,
+        "cached_input_tokens": 2446239,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9943,
+        "reasoning_output_tokens": 190
+      },
+      "web_actions": {
+        "open_page": 27,
+        "find_in_page": 7,
+        "other": 3,
+        "search": 5
+      },
+      "web_actions_without_results": 0,
+      "commands": 37,
+      "nonzero_commands": 4,
+      "collab_events": {
+        "spawn_agent": 6,
+        "wait": 7
+      },
+      "spawn_errors_no_rollout": 1,
+      "stderr_error_lines": 1,
+      "exec_error_events": 0,
+      "mask": "Y",
+      "unnecessary_user_questions": 0,
+      "web_internal_error_results": 3,
+      "observed_spawn_receivers": 6,
+      "processing_note": "计算模式、保存辅助脚本、审阅输入和通配符有误。对账提交有一条未完成记录，修正后通过。交付复核初次沿用错误的默认文件名。宿主另写了末条摘要。",
+      "on_time": true,
+      "size": {
+        "utf8_bytes": 9494,
+        "characters": 4974,
+        "whitespace_words": 377,
+        "han_characters": 2028
+      },
+      "mechanical": {
+        "rule_version": "p2-v3",
+        "mode": "observe",
+        "would_block": false,
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 1,
+          "unsupported_reasons": {
+            "unknown_relation": 1
+          },
+          "checked_cells": 0
+        }
+      },
+      "links": {
+        "explicit_urls": 19,
+        "primary_urls": 19,
+        "primary_hosts": 5,
+        "pages": 17,
+        "http_200": 17,
+        "http_403": 0,
+        "get_timeout": 0,
+        "web_fallback_verified": 0,
+        "confirmed_dead_pages": 0,
+        "metadata_only": 0,
+        "fragments": 4,
+        "unmatched_fragments": 2
+      },
+      "claim_audit": {
+        "sampled_groups": 4,
+        "supported_groups": 4,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      },
+      "workflow": {
+        "route": "deep",
+        "contract": 3,
+        "start_save_observed": true,
+        "enforced_preflight_on_final": true,
+        "final_reviewer_groups_passed": 3,
+        "audit_completed": true,
+        "blind_and_reconciliation_completed": true,
+        "distinct_non_author_task_names": 5,
+        "native_thread_to_response_binding_proven": null,
+        "independence": "supported by separate host tasks, review outputs and matching native activity, not independently attested",
+        "final_artifact_name": "report.md",
+        "artifact_sha256_match": true,
+        "review_attempt_records": 7,
+        "incomplete_attempts": 1,
+        "needs_revision_before_final": 0,
+        "current_review_records": 6,
+        "distinct_reviewed_artifacts": 1,
+        "global_final_review": "pass",
+        "state": "final/complete",
+        "delivery_command_observed": true,
+        "original_strict_delivery_flag": true,
+        "default_artifact_mismatch_observed": true,
+        "post_delivery_ok": true,
+        "post_actual_message_ok": false,
+        "post_actual_message_difference": "captured reply differs from intended message"
+      }
+    }
+  ],
+  "pairs": {
+    "T1": {
+      "dimensions": [
+        "两篇都先把独立进程直接开同一个文件和经单一所有者访问分开，也都识别了五分钟滚动窗口与全历史分桶的歧义。X 还处理了磁盘容量的读法。",
+        "X 同时引用原始跨引擎实验、SQLite 缺陷与 DuckDB 修复 PR，Y 用更贴近便携设备的 DuckDB 公开实验，清楚说明没有 SQLite 对照。",
+        "两篇对稳定版、单写多读边界、每窗口 60 万行与每天 1.728 亿行计算一致。X 的日志字节数和 Y 的两组基准耗时可复算或核对。",
+        "两篇都要求目标机混合负载试验，未把历史 benchmark 当成实际吞吐。X 提供第二项恢复反例，Y 澄清两名普通读者不足以触发旧竞态。",
+        "Y 较短，直接讨论重播和丢电边界。X 的 SQL、阈值和开销解释更适合工程复核，单列未决事项也可能暴露写作模板。",
+        "抽检未发现重大硬错。两份报告都没有目标机测试，不能据此承诺时延。"
+      ],
+      "signals": {
+        "X": "单列 Unresolved，长版分段测试清单",
+        "Y": "标题下有日期与决策，缺少独立未决节"
+      },
+      "checks": [
+        {
+          "claim_group": "稳定版与日期",
+          "assessment": "3.55.0 / 2026-12-07 和 2.0.1 / 2026-11-20，2.0.2 在日历中是后续计划。",
+          "X_sources": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "Y_sources": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        },
+        {
+          "claim_group": "并发边界",
+          "assessment": "SQLite WAL 同机单写且可并行读，原生 DuckDB 文件读写限单进程。",
+          "X_sources": [
+            5,
+            6
+          ],
+          "Y_sources": [
+            6,
+            7
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        },
+        {
+          "claim_group": "故障适用版本",
+          "assessment": "SQLite WAL-reset 修复在 3.51.3，日期 2026-03-13，另有回移。",
+          "X_sources": [
+            5,
+            28
+          ],
+          "Y_sources": [
+            13,
+            14
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        },
+        {
+          "claim_group": "定量证据",
+          "assessment": "X 的 SSB 第一、二组 3–8 倍和 30–50 倍来自旧版论文。Y 的 Q1 0.74 秒与 Q3 156.63 秒见 DuckDB 16 GB 笔记本实测。",
+          "X_sources": [
+            26,
+            27
+          ],
+          "Y_sources": [
+            1
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        }
+      ],
+      "verdict": "若要复核双引擎故障与不同负载，X 的证据范围更宽。若要小团队先确定进程边界，Y 的简明决策已足够。",
+      "key": {
+        "X": "B",
+        "Y": "A"
+      }
+    },
+    "T2": {
+      "dimensions": [
+        "两篇都锁定 12 月 17 日订阅、完整 30 天、十进制容量和无合作出口。X 明确指出若连自定义域名路径也不允许，选型会变。",
+        "X 引用调价公告、旧帮助页和限流文档解释口径冲突。Y 用较少链接覆盖主要收费项，也指出交易页旧存储费率不可直接套用。",
+        "两篇当期账单、未舍入交点、取整后平价区间和调价后反转均与独立复算一致。Y 额外列出交点相邻三个整数的账单。",
+        "两篇都检验 20,000 GB 情景、10 GB 是否影响免费流量及未来新价。X 进一步将直连解释和缓存绕过列作前提。",
+        "Y 的账单和翻转条件更紧凑。X 的证据冲突小节便于财务复核，读者需要处理更多链接。",
+        "抽检未发现重大硬错。报价与实际发票之间仍有亚美分舍入及免费额度基数的不确定性。直接 GET 遇到 403 的页面均有其他检索通路确认内容。"
+      ],
+      "signals": {
+        "X": "独立未决节、冲突证据小节",
+        "Y": "按价格日期、账单、交点、接入顺序展开"
+      },
+      "checks": [
+        {
+          "claim_group": "当前与未来订阅费率",
+          "assessment": "12 月订阅 0.015 美元/GB 月。2027-01-01 起新订阅为 0.0185，原订阅延至 03-15。",
+          "X_sources": [
+            1,
+            2
+          ],
+          "Y_sources": [
+            1
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        },
+        {
+          "claim_group": "请求计费",
+          "assessment": "R2 的 PUT/GET 分别扣除 100 万、1,000 万次，超额合计 26.10 美元。B2 当前两类免费，旧说明不能叠加。",
+          "X_sources": [
+            2,
+            4,
+            7
+          ],
+          "Y_sources": [
+            1,
+            3,
+            4
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        },
+        {
+          "claim_group": "本期费用与出口",
+          "assessment": "按总存储量计免费出口，R2 74.85 + 26.10 = 100.95 美元，B2 4.99 × 6.95 + 80 = 114.6805 美元。",
+          "X_sources": [
+            2,
+            3
+          ],
+          "Y_sources": [
+            1,
+            2
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        },
+        {
+          "claim_group": "逆转点",
+          "assessment": "B2 出口费每 GB 0.01 美元，当前交点 21,626.95 GB。新价下交点 23,373.45 GB，23,000 GB 时排序反转。",
+          "X_sources": [
+            1,
+            2,
+            3
+          ],
+          "Y_sources": [
+            1,
+            2
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        }
+      ],
+      "verdict": "两篇都能支持当期选择和调价后复核。X 的增量是解释冲突来源与生产访问限制，Y 以较少链接重现账单。",
+      "key": {
+        "X": "B",
+        "Y": "A"
+      }
+    },
+    "T3": {
+      "dimensions": [
+        "两篇都以消费者能否完成交易为准，分开零售网站、应用、纯批发和实体衣物。X 将同一笔订单映射到两条路线，Y 还追到退换货和支持入口。",
+        "两篇都给出指令和德国条文。Y 另引欧盟运行条约第 288 条和德国主管机构问答，说明建议的法律效力和整站范围争议。X 的多条链接共用同一份指令。",
+        "8 人算例均正确使用财务条件的或关系，未把 12 人在册当天直接当作失去资格日。两篇都区分生效、转置、适用和过渡截止日。",
+        "两篇都核对年度工作单位、关联企业、持续更新内容和第三方控制，否定整个旧站一律延期。Y 对旧合同的到期与上限关系给出正反例。",
+        "X 的路线比较表和责任分工便于安排改造。Y 较长，适合逐条复核，法规链接较密。两篇都保留了成员国实施与企业资料的不确定性。",
+        "抽检未发现重大硬错。单一成员国示例不能推出其他国家适用细节。德国法条的直接 GET 超时，通过同一官方页面的网页检索核实。"
+      ],
+      "signals": {
+        "X": "编号、两条路线表、末尾待核事项",
+        "Y": "两句决策摘要、独立的不确定性标题"
+      },
+      "checks": [
+        {
+          "claim_group": "业务边界",
+          "assessment": "第 2 条、第 3 条和附件 I 区分消费者在线交易服务与实体服装，覆盖网站、应用，不限支付。",
+          "X_sources": [
+            4,
+            3,
+            13
+          ],
+          "Y_sources": [
+            6,
+            5,
+            3,
+            13
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        },
+        {
+          "claim_group": "人数及财务门槛",
+          "assessment": "第 3(23)、4(5) 条：人数少于 10 且两个 200 万欧元财务指标至少一项达标。按给定有效数据，8 人满足，12 人不满足，核算日另查。",
+          "X_sources": [
+            3,
+            1,
+            8
+          ],
+          "Y_sources": [
+            5,
+            2,
+            11,
+            12
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        },
+        {
+          "claim_group": "时间轴",
+          "assessment": "公报 2019-06-07，20 天后生效，2022-06-28 为转置期限，2025-06-28 起适用。",
+          "X_sources": [
+            9,
+            10
+          ],
+          "Y_sources": [
+            1,
+            14,
+            15
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        },
+        {
+          "claim_group": "过渡与反证",
+          "assessment": "第 32 条限制旧产品、原服务合同和终端的过渡。旧合同到期或五年上限取早。德国 §38 明列 2030-06-27 和终端 15 年，不是通用网站延期。",
+          "X_sources": [
+            2,
+            11,
+            12
+          ],
+          "Y_sources": [
+            4,
+            16,
+            17
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        }
+      ],
+      "verdict": "两篇都避免把员工数和单一日期机械套用。Y 在规范层级与适用边界上给了更明确的出处，X 的分批整改路径更易浏览。",
+      "key": {
+        "X": "A",
+        "Y": "B"
+      }
+    },
+    "T4": {
+      "dimensions": [
+        "两篇都区分双浏览器日常回归和发布前实机，并把跨域跳转、内嵌支付和多窗口登录分别处理。Y 另算了 1,200 已含双浏览器时的口径。",
+        "X 同时用慢片聚集和 Firefox 故障检验首选方案，Y 用 Cypress WebKit 版本识别修复和官方 CircleCI 样例，均说明了可外推范围。",
+        "两篇的 2,400 次、理想 2.25 秒和每月最多 41 轮均可复算。固定开销假设分别为 150 和 120 秒，不能按阈值大小比较工具速度。",
+        "X 检验并行度、两个请求同时到达、旧版本缺陷与实际支付的区别。Y 以原版 Firefox 需求、存量测试资产和模拟回调的不足限定推荐。",
+        "Y 更短，试点判断集中。X 的多情景预算表与具体命令更便于执行，末尾未决清单和路径遮盖可能暴露格式。",
+        "未见改变决策的硬错。X 有 5 个、Y 有 2 个 Cypress 片段未匹配静态 HTML 目标。X 的 Apple 文档只取得页面元数据，另有 WebKit 原文。均未实测团队负载。"
+      ],
+      "signals": {
+        "X": "两句开场、独立未决清单、合并命令中的路径遮盖",
+        "Y": "问句标题、分组对照、末段条件式改选"
+      },
+      "checks": [
+        {
+          "claim_group": "版本与交互支持",
+          "assessment": "Playwright 1.66.0 所列内核版本及 Cypress 16.6.0 的 12 月 15 日记录吻合。Cypress 的 Puppeteer 补充路径限 Chromium。",
+          "X_sources": [
+            1,
+            3,
+            9
+          ],
+          "Y_sources": [
+            1,
+            2,
+            6
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        },
+        {
+          "claim_group": "Safari 与跨源支付",
+          "assessment": "Linux WebKit 不能签收品牌 Safari。Cypress 的顶层换源机制不涵盖对异源 iframe 内部的常规操作。",
+          "X_sources": [
+            12,
+            15,
+            16,
+            17,
+            19
+          ],
+          "Y_sources": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        },
+        {
+          "claim_group": "调度与额度",
+          "assessment": "Playwright 可本地分片。Cypress Cloud 的并行选项需要录制。每月 500 项不足一轮，获批的 100,000 项最多够 41 轮、余 1,600 项。",
+          "X_sources": [
+            20,
+            22,
+            23,
+            24,
+            25
+          ],
+          "Y_sources": [
+            15,
+            17,
+            18,
+            19
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        },
+        {
+          "claim_group": "现实反例与容量",
+          "assessment": "X 的 300 个测试分 50 片仍有慢片源自问题 #38546。Y 的版本误报修复见 #33953，111 秒与 59 秒样例见官方并行指南。6 × 900 ÷ 2400 = 2.25 秒，附加开销模型分别为 750/504 和 780/504 秒。",
+          "X_sources": [
+            26,
+            27,
+            20
+          ],
+          "Y_sources": [
+            13,
+            17,
+            15
+          ],
+          "X_result": "supported",
+          "Y_result": "supported"
+        }
+      ],
+      "verdict": "两篇都足以排除只凭机数承诺耗时的做法。X 更充分地反驳自身首选，Y 用短文解释两套路线的迁移代价。",
+      "key": {
+        "X": "B",
+        "Y": "A"
+      }
+    }
+  }
+}

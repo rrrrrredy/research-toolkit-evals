@@ -1,0 +1,1612 @@
+{
+  "scope": "Codex 宿主下 4 题探索性对称对比，与五模型 API 基准完全隔离，不做统计显著性或市场胜率宣称。",
+  "method": "Each report uses one-based source indices in order of first explicit URL. GET status is for the fragment-free page, shared across identical URLs. Page response, original source classification, fragment match and substantive support are separate. See summary.json for the sampled claims. Metadata-only responses are marked in comments.",
+  "reports": {
+    "T1X": [
+      {
+        "index": 1,
+        "url": "https://sqlite.org/releaselog/3_55_0.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 2,
+        "url": "https://sqlite.org/changes.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 3,
+        "url": "https://duckdb.org/2026/11/20/announcing-duckdb-201",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 4,
+        "url": "https://duckdb.org/release_calendar",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 5,
+        "url": "https://sqlite.org/wal.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 6,
+        "url": "https://duckdb.org/docs/2.0/connect/concurrency",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 7,
+        "url": "https://sqlite.org/isolation.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 8,
+        "url": "https://duckdb.org/docs/2.0/sql/statements/transactions",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 9,
+        "url": "https://duckdb.org/docs/2.0/data/appender",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 10,
+        "url": "https://duckdb.org/docs/2.0/guides/performance/indexing",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 11,
+        "url": "https://sqlite.org/eqp.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 12,
+        "url": "https://sqlite.org/pragma.html#pragma_synchronous",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 13,
+        "url": "https://sqlite.org/walformat.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 14,
+        "url": "https://sqlite.org/fileformat2.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 15,
+        "url": "https://sqlite.org/c3ref/wal_checkpoint_v2.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 16,
+        "url": "https://duckdb.org/2024/10/30/analytics-optimized-concurrent-transactions",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 17,
+        "url": "https://duckdb.org/docs/2.0/guides/troubleshooting/crashes",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 18,
+        "url": "https://duckdb.org/docs/2.0/configuration/overview",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 19,
+        "url": "https://duckdb.org/docs/2.0/sql/statements/checkpoint",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 20,
+        "url": "https://sqlite.org/backup.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 21,
+        "url": "https://sqlite.org/limits.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 22,
+        "url": "https://sqlite.org/pragma.html#pragma_cache_size",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 23,
+        "url": "https://duckdb.org/docs/2.0/operations_manual/limits",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 24,
+        "url": "https://duckdb.org/docs/2.0/guides/performance/oom",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 25,
+        "url": "https://duckdb.org/docs/2.0/guides/performance/how_to_tune_workloads",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 26,
+        "url": "https://par.nsf.gov/servlets/purl/10390276#page=7",
+        "source": "original experiment",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "PDF page present"
+      },
+      {
+        "index": 27,
+        "url": "https://par.nsf.gov/servlets/purl/10390276#page=6",
+        "source": "original experiment",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "PDF page present"
+      },
+      {
+        "index": 28,
+        "url": "https://sqlite.org/releaselog/3_51_3.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 29,
+        "url": "https://github.com/duckdb/duckdb/pull/26814",
+        "source": "upstream change",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      }
+    ],
+    "T1Y": [
+      {
+        "index": 1,
+        "url": "https://duckdb.org/2024/03/29/external-aggregation",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 2,
+        "url": "https://sqlite.org/releaselog/3_55_0.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 3,
+        "url": "https://sqlite.org/changes.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 4,
+        "url": "https://duckdb.org/2026/11/20/announcing-duckdb-201",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 5,
+        "url": "https://duckdb.org/release_calendar",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 6,
+        "url": "https://sqlite.org/wal.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 7,
+        "url": "https://duckdb.org/docs/2.0/connect/concurrency",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 8,
+        "url": "https://sqlite.org/isolation.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 9,
+        "url": "https://duckdb.org/docs/2.0/sql/statements/transactions",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 10,
+        "url": "https://duckdb.org/docs/2.0/data/appender",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 11,
+        "url": "https://sqlite.org/pragma.html#pragma_synchronous",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 12,
+        "url": "https://sqlite.org/c3ref/wal_checkpoint_v2.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 13,
+        "url": "https://sqlite.org/wal.html#walreset",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "unmatched",
+        "comment": "Chapter 11 supports the claim. The document lists the_wal_reset_bug and walresetbug, not walreset.",
+        "observed_html_id": "the_wal_reset_bug"
+      },
+      {
+        "index": 14,
+        "url": "https://sqlite.org/releaselog/3_51_3.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 15,
+        "url": "https://duckdb.org/2024/10/30/analytics-optimized-concurrent-transactions",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 16,
+        "url": "https://duckdb.org/docs/2.0/guides/troubleshooting/crashes",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 17,
+        "url": "https://duckdb.org/docs/2.0/configuration/overview",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 18,
+        "url": "https://duckdb.org/docs/2.0/sql/statements/checkpoint",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 19,
+        "url": "https://sqlite.org/limits.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 20,
+        "url": "https://sqlite.org/pragma.html#pragma_cache_size",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 21,
+        "url": "https://sqlite.org/eqp.html",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 22,
+        "url": "https://duckdb.org/docs/2.0/operations_manual/limits",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 23,
+        "url": "https://duckdb.org/docs/2.0/guides/performance/how_to_tune_workloads",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      }
+    ],
+    "T2X": [
+      {
+        "index": 1,
+        "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 2,
+        "url": "https://developers.cloudflare.com/r2/pricing/",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 3,
+        "url": "https://www.backblaze.com/cloud-storage/pricing",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 4,
+        "url": "https://www.backblaze.com/cloud-storage/transaction-pricing",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 5,
+        "url": "https://developers.cloudflare.com/r2/pricing/#minimum-storage-duration",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 6,
+        "url": "https://help.backblaze.com/hc/en-us/articles/217931138-How-to-use-B2-data-caps-alerts",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 403,
+        "get_exit": 0,
+        "via_web": "Same provider help page verified via web search. Direct GET returned 403.",
+        "fragment": null
+      },
+      {
+        "index": 7,
+        "url": "https://ir.backblaze.com/news/news-details/2026/Backblaze-Announces-First-Quarter-2026-Financial-Results/default.aspx",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 403,
+        "get_exit": 0,
+        "via_web": "Same issuer release verified via web search. Direct GET returned 403.",
+        "fragment": null
+      },
+      {
+        "index": 8,
+        "url": "https://developers.cloudflare.com/r2/buckets/public-buckets/",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 9,
+        "url": "https://developers.cloudflare.com/cache/how-to/cache-rules/settings/",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 10,
+        "url": "https://developers.cloudflare.com/r2/platform/limits/",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 11,
+        "url": "https://www.backblaze.com/docs/cloud-storage-create-and-manage-buckets",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      }
+    ],
+    "T2Y": [
+      {
+        "index": 1,
+        "url": "https://developers.cloudflare.com/r2/pricing/",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 2,
+        "url": "https://www.backblaze.com/cloud-storage/pricing",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 3,
+        "url": "https://www.backblaze.com/cloud-storage/transaction-pricing",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 4,
+        "url": "https://ir.backblaze.com/news/news-details/2026/Backblaze-Announces-First-Quarter-2026-Financial-Results/default.aspx",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 403,
+        "get_exit": 0,
+        "via_web": "Same issuer release verified via web search. Direct GET returned 403.",
+        "fragment": null
+      },
+      {
+        "index": 5,
+        "url": "https://developers.cloudflare.com/r2/buckets/public-buckets/",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 6,
+        "url": "https://www.backblaze.com/docs/cloud-storage-create-and-manage-buckets",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      }
+    ],
+    "T3X": [
+      {
+        "index": 1,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#art_4",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 2,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#art_32",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 3,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#art_3",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 4,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#art_2",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 5,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#rct_43",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 6,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#art_14",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 7,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#rct_53",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 8,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003H0361",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 9,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#art_34",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 10,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#art_31",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 11,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#rct_101",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 12,
+        "url": "https://www.gesetze-im-internet.de/bfsg/__38.html",
+        "source": "official text",
+        "primary": true,
+        "get_status": null,
+        "get_exit": 28,
+        "via_web": "Same statutory URL opened through web search. The direct request timed out.",
+        "fragment": null
+      },
+      {
+        "index": 13,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#anx_I",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 14,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#art_30",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 15,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#art_13",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 16,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#anx_V",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 17,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0882#anx_VI",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      }
+    ],
+    "T3Y": [
+      {
+        "index": 1,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 2,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_4",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 3,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#anx_I",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 4,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_32",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 5,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_3",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 6,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_2",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 7,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#rct_43",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 8,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_7",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 9,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_14",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 10,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#rct_53",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 11,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32003H0361",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 12,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A12016E288",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 13,
+        "url": "https://www.bundesfachstelle-barrierefreiheit.de/DE/Barrierefreiheitsstaerkungsgesetz/FAQ-elektronischer-Geschaeftsverkehr/faq-elektronischer-Geschaeftsverkehr_node",
+        "source": "official guidance",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 14,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_34",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 15,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_31",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 16,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#rct_101",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 17,
+        "url": "https://www.gesetze-im-internet.de/bfsg/__38.html",
+        "source": "official text",
+        "primary": true,
+        "get_status": null,
+        "get_exit": 28,
+        "via_web": "Same statutory URL opened through web search. The direct request timed out.",
+        "fragment": null
+      },
+      {
+        "index": 18,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_13",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 19,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#anx_V",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 20,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_15",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 21,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#anx_VI",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 22,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_35",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 23,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_23",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 24,
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng#art_29",
+        "source": "official text",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      }
+    ],
+    "T4X": [
+      {
+        "index": 1,
+        "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+        "source": "upstream release or repository",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 2,
+        "url": "https://playwright.dev/docs/release-notes#version-166",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 3,
+        "url": "https://docs.cypress.io/app/references/changelog#1660",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "unmatched",
+        "observed_html_id": "16-6-0"
+      },
+      {
+        "index": 4,
+        "url": "https://github.com/cypress-io/cypress/releases/tag/v16.6.0",
+        "source": "upstream release or repository",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 5,
+        "url": "https://playwright.dev/docs/test-projects",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 6,
+        "url": "https://playwright.dev/docs/browsers#firefox",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 7,
+        "url": "https://docs.cypress.io/app/references/launching-browsers",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 8,
+        "url": "https://playwright.dev/docs/pages#handling-popups",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 9,
+        "url": "https://docs.cypress.io/app/guides/multi-tab-testing",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 10,
+        "url": "https://docs.cypress.io/app/references/trade-offs",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 11,
+        "url": "https://playwright.dev/docs/pages",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 12,
+        "url": "https://docs.cypress.io/api/commands/origin",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 13,
+        "url": "https://docs.cypress.io/app/guides/cross-origin-testing",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 14,
+        "url": "https://playwright.dev/docs/frames",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 15,
+        "url": "https://docs.cypress.io/app/guides/cross-origin-testing#cross-origin-iframes",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "unmatched",
+        "observed_html_id": "Cross-origin-iframes"
+      },
+      {
+        "index": 16,
+        "url": "https://playwright.dev/docs/browsers#webkit",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 17,
+        "url": "https://docs.cypress.io/app/references/launching-browsers#webkit-experimental",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "unmatched",
+        "observed_html_id": "WebKit-Experimental"
+      },
+      {
+        "index": 18,
+        "url": "https://developer.apple.com/documentation/webkit/testing-with-webdriver-in-safari",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null,
+        "comment": "JavaScript shell. Title and description only. WebKit original provides separate support."
+      },
+      {
+        "index": 19,
+        "url": "https://webkit.org/blog/6900/webdriver-support-in-safari-10/",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 20,
+        "url": "https://playwright.dev/docs/test-sharding",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 21,
+        "url": "https://docs.cypress.io/app/references/command-line#cypress-run---spec-spec",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "unmatched",
+        "observed_html_id": "cypress-run-spec-lt-spec-gt"
+      },
+      {
+        "index": 22,
+        "url": "https://docs.cypress.io/cloud/features/smart-orchestration/parallelization",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 23,
+        "url": "https://www.cypress.io/pricing",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 24,
+        "url": "https://docs.cypress.io/cloud/account-management/billing-and-usage#open-source-plan",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "unmatched",
+        "observed_html_id": "Open-Source-Plan"
+      },
+      {
+        "index": 25,
+        "url": "https://docs.cypress.io/cloud/account-management/billing-and-usage",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 26,
+        "url": "https://github.com/microsoft/playwright/issues/38546",
+        "source": "original issue",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 27,
+        "url": "https://github.com/microsoft/playwright/pull/38624",
+        "source": "upstream change",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 28,
+        "url": "https://playwright.dev/docs/test-cli",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 29,
+        "url": "https://github.com/microsoft/playwright/issues/44668",
+        "source": "original issue",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      }
+    ],
+    "T4Y": [
+      {
+        "index": 1,
+        "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+        "source": "upstream release or repository",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 2,
+        "url": "https://docs.cypress.io/app/references/changelog#1660",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "unmatched",
+        "observed_html_id": "16-6-0"
+      },
+      {
+        "index": 3,
+        "url": "https://playwright.dev/docs/browsers#firefox",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 4,
+        "url": "https://docs.cypress.io/app/references/launching-browsers",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 5,
+        "url": "https://playwright.dev/docs/pages",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 6,
+        "url": "https://github.com/cypress-io/cypress/blob/v16.6.0/npm/puppeteer/README.md",
+        "source": "upstream release or repository",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 7,
+        "url": "https://playwright.dev/docs/frames",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 8,
+        "url": "https://docs.cypress.io/api/commands/origin",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 9,
+        "url": "https://docs.cypress.io/app/guides/cross-origin-testing",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 10,
+        "url": "https://playwright.dev/docs/browsers#webkit",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "HTML id or name found"
+      },
+      {
+        "index": 11,
+        "url": "https://docs.cypress.io/app/references/launching-browsers#webkit-experimental",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": "unmatched",
+        "observed_html_id": "WebKit-Experimental"
+      },
+      {
+        "index": 12,
+        "url": "https://webkit.org/blog/6900/webdriver-support-in-safari-10/",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 13,
+        "url": "https://github.com/cypress-io/cypress/issues/33953",
+        "source": "original issue",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 14,
+        "url": "https://playwright.dev/docs/test-cli",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 15,
+        "url": "https://playwright.dev/docs/test-sharding",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 16,
+        "url": "https://docs.cypress.io/app/references/command-line",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 17,
+        "url": "https://docs.cypress.io/cloud/features/smart-orchestration/parallelization",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 18,
+        "url": "https://www.cypress.io/pricing",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      },
+      {
+        "index": 19,
+        "url": "https://docs.cypress.io/cloud/account-management/billing-and-usage",
+        "source": "publisher",
+        "primary": true,
+        "get_status": 200,
+        "get_exit": 0,
+        "via_web": null,
+        "fragment": null
+      }
+    ]
+  }
+}
