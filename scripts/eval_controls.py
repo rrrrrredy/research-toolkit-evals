@@ -25,18 +25,24 @@ def supports_v42():
     rule = verify_draft.RULE_VERSION
     features = (callable(getattr(guard, "calibrated_prompt_tokens", None)),
                 callable(getattr(guard, "check_revision_budget", None)),
-                callable(getattr(research_guidance, "writer_guidance", None)), rule in ("p2-v2", "p2-v3"))
+                callable(getattr(research_guidance, "writer_guidance", None)), rule in ("p2-v2", "p2-v3", "p2-v4"))
     if version < (4, 2, 0) and not any(features) and verify_draft.RULE_VERSION == "p2-v1":
         return False
     if version < (4, 2, 0) or not all(features):
         raise AssertionError("Incomplete v4.2 runtime")
-    if rule == "p2-v3":
-        if getattr(verify_draft, "SUPPORTED_RULE_VERSIONS", ()) != ("p2-v1", "p2-v2", "p2-v3"):
+    if rule in ("p2-v3", "p2-v4"):
+        history = ("p2-v1", "p2-v2", "p2-v3")
+        expected = history + (("p2-v4",) if rule == "p2-v4" else ())
+        if getattr(verify_draft, "SUPPORTED_RULE_VERSIONS", ()) != expected:
             raise AssertionError("Incomplete preflight history")
-        for legacy in ("p2-v1", "p2-v2"):
-            result = verify_draft.verify_draft("14+28=72", rule_version=legacy)
-            if result["rule_version"] != legacy or result["would_block"] != (legacy == "p2-v2"):
-                raise AssertionError("Historical preflight semantics changed")
+        probes = ("14+28=72", "**14+28=72**", "20×5=0.1千元", "20×5 = $300")
+        for legacy, blocks in zip(history, ((False, False, False, False),
+                                            (True, False, True, False),
+                                            (True, True, False, False))):
+            for text, block in zip(probes, blocks):
+                result = verify_draft.verify_draft(text, rule_version=legacy)
+                if result["rule_version"] != legacy or result["would_block"] != block:
+                    raise AssertionError(f"Historical preflight semantics changed: {legacy} {text}")
     return True
 
 
@@ -51,7 +57,9 @@ def frozen_rule(rule):
     import run_release_slice as release
     import verify_draft
     current = verify_draft.RULE_VERSION
-    if rule not in ("p2-v1", "p2-v2") or (current != rule and not supports_v42()):
+    if (rule not in ("p2-v1", "p2-v2", "p2-v3")
+            or (rule == "p2-v3" and current not in ("p2-v3", "p2-v4"))
+            or (current != rule and not supports_v42())):
         raise AssertionError("Unavailable preflight version")
     with ExitStack() as stack:
         if current == "p2-v2" and rule == "p2-v1":

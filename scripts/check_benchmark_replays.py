@@ -72,9 +72,12 @@ class ReplayTests(unittest.TestCase):
             if row["delivered"]:
                 result = self.check_clean(row["report"])
                 self.assertEqual(result["rule_version"], release.RULE_VERSION)
-                if release.RULE_VERSION == "p2-v3":
+                if release.RULE_VERSION in ("p2-v3", "p2-v4"):
+                    # Keep the original v2/v3 comparison independent of later coverage gains.
                     old = verify_draft(row["report"], rule_version="p2-v2")
-                    self.assertEqual(result["counts"]["unsupported_reasons"], old["counts"]["unsupported_reasons"])
+                    prior = verify_draft(row["report"], rule_version="p2-v3")
+                    self.assertFalse(prior["would_block"])
+                    self.assertEqual(prior["counts"]["unsupported_reasons"], old["counts"]["unsupported_reasons"])
                 delivered.append(row["core"])
             if path.stem not in {"trackb_0_9", "trackb_3_9", "trackb_4_9"}:
                 continue
