@@ -17,6 +17,9 @@ def missing_replay(test, message):
     test.skipTest(message)
 
 
+PREFLIGHT_RULES = ("p2-v1", "p2-v2", "p2-v3", "p2-v4", "p2-v5")
+
+
 def supports_v42():
     import verify_draft
     import reasoning_guard as guard
@@ -25,21 +28,25 @@ def supports_v42():
     rule = verify_draft.RULE_VERSION
     features = (callable(getattr(guard, "calibrated_prompt_tokens", None)),
                 callable(getattr(guard, "check_revision_budget", None)),
-                callable(getattr(research_guidance, "writer_guidance", None)), rule in ("p2-v2", "p2-v3", "p2-v4"))
+                callable(getattr(research_guidance, "writer_guidance", None)), rule in PREFLIGHT_RULES[1:])
     if version < (4, 2, 0) and not any(features) and verify_draft.RULE_VERSION == "p2-v1":
         return False
     if version < (4, 2, 0) or not all(features):
         raise AssertionError("Incomplete v4.2 runtime")
-    if rule in ("p2-v3", "p2-v4"):
-        history = ("p2-v1", "p2-v2", "p2-v3")
-        expected = history + (("p2-v4",) if rule == "p2-v4" else ())
+    if rule in PREFLIGHT_RULES[2:]:
+        expected = PREFLIGHT_RULES[:PREFLIGHT_RULES.index(rule) + 1]
         if getattr(verify_draft, "SUPPORTED_RULE_VERSIONS", ()) != expected:
             raise AssertionError("Incomplete preflight history")
-        probes = ("14+28=72", "**14+28=72**", "20×5=0.1千元", "20×5 = $300")
-        for legacy, blocks in zip(history, ((False, False, False, False),
-                                            (True, False, True, False),
-                                            (True, True, False, False))):
-            for text, block in zip(probes, blocks):
+        probes = ("14+28=72", "**14+28=72**", "20×5=0.1千元", "20×5 = $300", "20×5 = **$300**")
+        semantics = {
+            "p2-v1": (False, False, False, False, False),
+            "p2-v2": (True, False, True, False, False),
+            "p2-v3": (True, True, False, False, False),
+            "p2-v4": (True, True, False, True, False),
+            "p2-v5": (True, True, False, True, True),
+        }
+        for legacy in expected:
+            for text, block in zip(probes, semantics[legacy], strict=True):
                 result = verify_draft.verify_draft(text, rule_version=legacy)
                 if result["rule_version"] != legacy or result["would_block"] != block:
                     raise AssertionError(f"Historical preflight semantics changed: {legacy} {text}")
@@ -57,8 +64,8 @@ def frozen_rule(rule):
     import run_release_slice as release
     import verify_draft
     current = verify_draft.RULE_VERSION
-    if (rule not in ("p2-v1", "p2-v2", "p2-v3")
-            or (rule == "p2-v3" and current not in ("p2-v3", "p2-v4"))
+    if (current not in PREFLIGHT_RULES or rule not in PREFLIGHT_RULES
+            or PREFLIGHT_RULES.index(rule) > PREFLIGHT_RULES.index(current)
             or (current != rule and not supports_v42())):
         raise AssertionError("Unavailable preflight version")
     with ExitStack() as stack:
