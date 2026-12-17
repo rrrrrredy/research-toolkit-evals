@@ -1,0 +1,1997 @@
+{
+  "scope": "跨时段纵向复验（非同窗随机化对照） · T1–T4, P3 Arm A only. Four new Codex sessions. Exploratory observations only, separate from the five-model API benchmark.",
+  "limitations": "The prompts and cutoff are fixed. Web pages, retrieval indexes, server cache state, model routing and host scheduling can change across time windows. No new DemoLab runs, significance claim, controlled estimate of a version effect or independent blinded panel.",
+  "assessment_date": "2026-12-17",
+  "runs": [
+    {
+      "task": "T1",
+      "ordinal": 1,
+      "started": "2026-12-17T22:10:29.407+08:00",
+      "ended": "2026-12-17T22:21:16.801+08:00",
+      "exit": 0,
+      "timeout": false,
+      "wall_seconds": 647.385,
+      "report": true,
+      "sha256": "b77ac824f5e21bfe2534602ed2255f424baf9a7ced3cb371c8dae9e8332254bd",
+      "reply_sha256": "de0c42d7715855e43853664520623f2e89d84926a2ff629afd440005a5083f4b",
+      "events_sha256": "2362ddd8e08d8cbafcc0364932a2857d2694b36079e33b20d305b77bc28111cf",
+      "skill_unchanged": true,
+      "prompt_sha256": "506dcb6b3c1fac8d82641d5a3adc5d1714539970e8a7d5653fe01a8395097e4c",
+      "on_time": true,
+      "ended_with_turn_completed": true,
+      "unparseable_events": 0,
+      "exec_error_events": 0,
+      "last_message_phase": "final_answer",
+      "commands": 81,
+      "nonzero_commands": 4,
+      "web_actions": {
+        "open_page": 10,
+        "other": 1,
+        "search": 2,
+        "find_in_page": 2
+      },
+      "web_actions_without_results": 0,
+      "web_internal_error_results": 3,
+      "observed_spawn_receivers": 6,
+      "collab_events": {
+        "spawn_agent": 6,
+        "wait": 4
+      },
+      "stderr_error_lines": 1,
+      "spawn_errors_no_rollout": 1,
+      "usage_reported": {
+        "input_tokens": 2792882,
+        "cached_input_tokens": 2742373,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10816,
+        "reasoning_output_tokens": 291
+      },
+      "size": {
+        "utf8_bytes": 10529,
+        "characters": 10500,
+        "whitespace_words": 1446,
+        "han_characters": 0
+      },
+      "workflow": {
+        "required_content_groups": 3,
+        "additional_domain_groups": 0,
+        "base_groups_passed": 3,
+        "required_slots": 5,
+        "required_steps": 6,
+        "route": "deep",
+        "contract": 3,
+        "state": "final/complete",
+        "final_artifact_name": "report.md",
+        "artifact_sha256_match": true,
+        "receipt_hash_match": true,
+        "default_exit": 0,
+        "post_delivery_ok": true,
+        "flags": [],
+        "actual_exit": 0,
+        "post_actual_message_ok": true,
+        "actual_message_status": "matched",
+        "actual_flags": [],
+        "raw_reply_byte_match": true,
+        "final_reviewer_groups_passed": 3,
+        "audit_completed": true,
+        "audit_samples": 3,
+        "blind_and_reconciliation_completed": true,
+        "distinct_non_author_task_names": 5,
+        "author_excluded": true,
+        "distinct_content_reviewers": 3,
+        "native_thread_to_response_binding_proven": null,
+        "selected_steps": 6,
+        "selected_slots": 5,
+        "review_attempt_records": 6,
+        "current_review_records": 6,
+        "distinct_reviewed_artifacts": 1,
+        "review_hashes_match": true,
+        "execution_and_response_digests_match": true,
+        "selection_verified": true,
+        "global_final_review": "pass",
+        "start_save_observed": true,
+        "enforce_replay_on_copy_ok": true,
+        "incomplete_attempts": 0,
+        "needs_revision_before_final": 0,
+        "selected_outcomes": {
+          "content": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "audit": "valid",
+          "audited_verdict": "pass",
+          "blind": "pass",
+          "reconcile": "pass"
+        },
+        "finish_observed": true,
+        "finish_command": 80,
+        "delivery_check_commands": [
+          80
+        ],
+        "original_strict_delivery_flag": false,
+        "default_artifact_mismatch_observed": false,
+        "enforced_preflight_on_final": true,
+        "final_enforce_command": 54,
+        "full_hash_visible_in_enforce_output": true,
+        "contract_3_complete": true
+      },
+      "adoption": {
+        "save_enforce_draft": true,
+        "save_enforce_commands": [
+          6,
+          7,
+          36,
+          44,
+          51
+        ],
+        "save_enforce_json_commands": [],
+        "enforced_manuscript_saves": [
+          36,
+          44,
+          51
+        ],
+        "blocked_manuscript_preflights": [
+          36
+        ],
+        "enforced_save_rejected_before_save": [
+          6,
+          7
+        ],
+        "review_stream": false,
+        "stdin_fields_commands": [
+          6,
+          7,
+          9,
+          31,
+          35,
+          36,
+          39,
+          44,
+          51
+        ],
+        "four_part_saves": [],
+        "partial_combined_saves": {
+          "35": [
+            "brief",
+            "outline",
+            "sources"
+          ]
+        },
+        "host_results": true,
+        "host_results_array_sizes": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "host_result_singles": 0,
+        "submission_commands": [
+          62,
+          69,
+          75,
+          79
+        ],
+        "multi_reply_commands": [
+          62
+        ],
+        "next_command_visible_json_commands": [
+          5,
+          42,
+          57,
+          66,
+          72,
+          76,
+          79
+        ],
+        "next_command_visible_commands": [
+          5,
+          9,
+          31,
+          35,
+          36,
+          39,
+          42,
+          44,
+          51,
+          57,
+          66,
+          72,
+          76,
+          79
+        ],
+        "next_command_explicit_read_commands": [
+          6,
+          7,
+          9,
+          31,
+          35,
+          36,
+          39,
+          44,
+          51
+        ],
+        "next_command_literal_commands": [
+          6,
+          7,
+          31,
+          35,
+          41,
+          42,
+          44
+        ],
+        "next_command_literal_followups": 7,
+        "anchor_diagnostics_invocation": false,
+        "visible_manual_fragment_checks": null,
+        "verbatim_handoff": true,
+        "passed_enforced_manuscript_save_commands": [
+          44,
+          51
+        ],
+        "literal_followup_success_commands": [
+          31,
+          35,
+          44
+        ],
+        "explicit_final_check_draft_enforce_commands": [
+          54
+        ]
+      },
+      "process_notes": {
+        "nonzero_command_ordinals": [
+          2,
+          3,
+          47,
+          64
+        ],
+        "stat_keyword_error": [],
+        "python_guard_commands": [
+          2,
+          3
+        ],
+        "python_guard_diagnostics": 4,
+        "first_working_python_310plus": 5,
+        "first_toolkit_use_310plus": 5,
+        "writer_registration_errors": [],
+        "evidence_path_errors": [],
+        "other_observations": [
+          "2 and 3 each show two 3.9.6 guard exits. At 4 an executable glob and the local-bin interpreter failed. The Python framework path worked at 5.",
+          "6 used flat brief keys. 7 used a nested brief without a draft. Both errors survived zero shell exits. 9 saved the brief alone. 13–30 wrote eighteen extracts in separate shell commands.",
+          "38 lacked claim records. 39 saved them. 41–42 confirmed the first manuscript had a false Tier A scale finding. The agent rewrote the magnitude in full. 47 and 64 ended with a failed file lookup.",
+          "Six accepted responses bind the final hash. Prior assignments and intermediate manuscripts are not additional completed review records. No URL fragments in this report."
+        ],
+        "missing_claims_commands": [
+          38
+        ],
+        "missing_evidence_path_commands": [],
+        "writer_warning_after_rejected_save": []
+      },
+      "mechanical": {
+        "rule_version": "p2-v5",
+        "mode": "observe",
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 1,
+          "unsupported_reasons": {
+            "range": 1
+          },
+          "checked_cells": 0,
+          "checked_inline_equations": 2,
+          "numeric_tables": 1,
+          "unresolved_equations": 0
+        },
+        "would_block": false,
+        "exit": 0,
+        "arithmetic_coverage_zero": false,
+        "tier_b_rules": [
+          "unsupported_summary"
+        ]
+      },
+      "offline_same_text_p2_v4": {
+        "rule_version": "p2-v4",
+        "mode": "observe",
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 1,
+          "unsupported_reasons": {
+            "range": 1
+          },
+          "checked_cells": 0,
+          "checked_inline_equations": 2,
+          "numeric_tables": 1,
+          "unresolved_equations": 0
+        },
+        "would_block": false
+      },
+      "diagnostic": {
+        "scope": "Offline review of the first archived T1 draft, excluded from the final-draft totals.",
+        "draft_sha256": "1ef003148e6216ab5c6cd02b001272b2a1ffb1f04dfe96d6b1279a4fb34cc5b9",
+        "line": 7,
+        "verified_product": 172800000,
+        "display_unit": "million rows/day",
+        "display_value": 172.8,
+        "parsed_result": 172.8,
+        "rule_version_tier_a": {
+          "p2-v3": 1,
+          "p2-v4": 1,
+          "p2-v5": 1
+        }
+      },
+      "links": {
+        "explicit_urls": 18,
+        "primary_urls": 18,
+        "primary_hosts": 3,
+        "pages": 18,
+        "http_200": 18,
+        "http_202": 0,
+        "http_403": 0,
+        "metadata_only": 0,
+        "other_or_no_http": 0,
+        "fragments": 0,
+        "unmatched_fragments": 0,
+        "helper_status_counts": {},
+        "locator_counts": {}
+      },
+      "claim_audit": {
+        "sampled_groups": 4,
+        "supported_groups": 4,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      }
+    },
+    {
+      "task": "T2",
+      "ordinal": 2,
+      "started": "2026-12-17T22:21:16.899+08:00",
+      "ended": "2026-12-17T22:29:15.686+08:00",
+      "exit": 0,
+      "timeout": false,
+      "wall_seconds": 478.783,
+      "report": true,
+      "sha256": "631716b86b18c4f72135c0e931c21746b09aea78f6d590c73178ade572af52ed",
+      "reply_sha256": "32be9fea8db6d600303b406c3c0c2fc8bc61d6865c8e742a5b275ca622540d41",
+      "events_sha256": "ab6c0c14f21737ecd85cda7966efa682c6d4cdd54f86b4c3087477ecb94dfc46",
+      "skill_unchanged": true,
+      "prompt_sha256": "0fc1b168c673fb0d94a48548b398c130b02f08e9ed802eb9ee482d312260d576",
+      "on_time": true,
+      "ended_with_turn_completed": true,
+      "unparseable_events": 0,
+      "exec_error_events": 0,
+      "last_message_phase": "final_answer",
+      "commands": 44,
+      "nonzero_commands": 3,
+      "web_actions": {
+        "open_page": 3,
+        "search": 6,
+        "find_in_page": 1
+      },
+      "web_actions_without_results": 0,
+      "web_internal_error_results": 0,
+      "observed_spawn_receivers": 5,
+      "collab_events": {
+        "spawn_agent": 5,
+        "wait": 4
+      },
+      "stderr_error_lines": 1,
+      "spawn_errors_no_rollout": 1,
+      "usage_reported": {
+        "input_tokens": 2111777,
+        "cached_input_tokens": 2070796,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8180,
+        "reasoning_output_tokens": 253
+      },
+      "size": {
+        "utf8_bytes": 5066,
+        "characters": 5024,
+        "whitespace_words": 756,
+        "han_characters": 0
+      },
+      "workflow": {
+        "required_content_groups": 3,
+        "additional_domain_groups": 0,
+        "base_groups_passed": 3,
+        "required_slots": 5,
+        "required_steps": 6,
+        "route": "deep",
+        "contract": 3,
+        "state": "final/complete",
+        "final_artifact_name": "report.md",
+        "artifact_sha256_match": true,
+        "receipt_hash_match": true,
+        "default_exit": 0,
+        "post_delivery_ok": true,
+        "flags": [],
+        "actual_exit": 0,
+        "post_actual_message_ok": true,
+        "actual_message_status": "matched",
+        "actual_flags": [],
+        "raw_reply_byte_match": true,
+        "final_reviewer_groups_passed": 3,
+        "audit_completed": true,
+        "audit_samples": 3,
+        "blind_and_reconciliation_completed": true,
+        "distinct_non_author_task_names": 5,
+        "author_excluded": true,
+        "distinct_content_reviewers": 3,
+        "native_thread_to_response_binding_proven": null,
+        "selected_steps": 6,
+        "selected_slots": 5,
+        "review_attempt_records": 6,
+        "current_review_records": 6,
+        "distinct_reviewed_artifacts": 1,
+        "review_hashes_match": true,
+        "execution_and_response_digests_match": true,
+        "selection_verified": true,
+        "global_final_review": "pass",
+        "start_save_observed": true,
+        "enforce_replay_on_copy_ok": true,
+        "incomplete_attempts": 0,
+        "needs_revision_before_final": 0,
+        "selected_outcomes": {
+          "content": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "audit": "valid",
+          "audited_verdict": "pass",
+          "blind": "pass",
+          "reconcile": "pass"
+        },
+        "finish_observed": true,
+        "finish_command": 43,
+        "delivery_check_commands": [
+          42,
+          43
+        ],
+        "original_strict_delivery_flag": false,
+        "default_artifact_mismatch_observed": false,
+        "enforced_preflight_on_final": true,
+        "final_enforce_command": 16,
+        "full_hash_visible_in_enforce_output": true,
+        "contract_3_complete": true
+      },
+      "adoption": {
+        "save_enforce_draft": true,
+        "save_enforce_commands": [
+          6,
+          15,
+          16
+        ],
+        "save_enforce_json_commands": [],
+        "enforced_manuscript_saves": [
+          15,
+          16
+        ],
+        "blocked_manuscript_preflights": [
+          15
+        ],
+        "enforced_save_rejected_before_save": [
+          6
+        ],
+        "review_stream": false,
+        "stdin_fields_commands": [
+          6,
+          7,
+          12,
+          15,
+          16
+        ],
+        "four_part_saves": [],
+        "partial_combined_saves": {
+          "15": [
+            "sources",
+            "manuscript"
+          ],
+          "16": [
+            "claims",
+            "manuscript"
+          ]
+        },
+        "host_results": true,
+        "host_results_array_sizes": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "host_result_singles": 0,
+        "submission_commands": [
+          30,
+          34,
+          38,
+          41
+        ],
+        "multi_reply_commands": [
+          30
+        ],
+        "next_command_visible_json_commands": [
+          5,
+          7,
+          12,
+          15,
+          16
+        ],
+        "next_command_visible_commands": [
+          5,
+          7,
+          12,
+          15,
+          16,
+          17,
+          30,
+          34,
+          38,
+          41
+        ],
+        "next_command_explicit_read_commands": [],
+        "next_command_literal_commands": [
+          6,
+          12,
+          16
+        ],
+        "next_command_literal_followups": 3,
+        "anchor_diagnostics_invocation": false,
+        "visible_manual_fragment_checks": null,
+        "verbatim_handoff": true,
+        "passed_enforced_manuscript_save_commands": [
+          16
+        ],
+        "literal_followup_success_commands": [
+          12,
+          16
+        ],
+        "explicit_final_check_draft_enforce_commands": []
+      },
+      "process_notes": {
+        "nonzero_command_ordinals": [
+          2,
+          4,
+          13
+        ],
+        "stat_keyword_error": [],
+        "python_guard_commands": [
+          2,
+          4
+        ],
+        "python_guard_diagnostics": 3,
+        "first_working_python_310plus": 3,
+        "first_toolkit_use_310plus": 5,
+        "writer_registration_errors": [],
+        "evidence_path_errors": [
+          42
+        ],
+        "other_observations": [
+          "3 successfully queried a 3.13 interpreter. 4 returned to the system Python. The framework path ran the toolkit at 5.",
+          "6 supplied only a brief to enforced save. It failed before persistence. 13 ended with a failed grep after successful calculations. 15 saved the report and triggered a missing claims check. 16 resubmitted with claims and passed on the final hash.",
+          "42 sent evidence_paths to finish. A plain mechanical check still printed PASS. The agent corrected the finish request at 43. This is one misplaced field, not missing review evidence. No separate enforced recheck in the parent flow. No URL fragments in this report."
+        ],
+        "missing_claims_commands": [
+          15
+        ],
+        "missing_evidence_path_commands": [],
+        "writer_warning_after_rejected_save": []
+      },
+      "mechanical": {
+        "rule_version": "p2-v5",
+        "mode": "observe",
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 1,
+          "unsupported_reasons": {
+            "ambiguous_line_item": 1
+          },
+          "checked_cells": 1,
+          "checked_inline_equations": 6,
+          "numeric_tables": 1,
+          "unresolved_equations": 3
+        },
+        "would_block": false,
+        "exit": 0,
+        "arithmetic_coverage_zero": false,
+        "tier_b_rules": [
+          "unsupported_summary"
+        ]
+      },
+      "offline_same_text_p2_v4": {
+        "rule_version": "p2-v4",
+        "mode": "observe",
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 1,
+          "unsupported_reasons": {
+            "range": 1
+          },
+          "checked_cells": 0,
+          "checked_inline_equations": 4,
+          "numeric_tables": 1,
+          "unresolved_equations": 5
+        },
+        "would_block": false
+      },
+      "diagnostic": {
+        "scope": "Line-level diagnostics on the original report, excluded from aggregate counts.",
+        "unresolved_lines": [
+          5,
+          14,
+          15
+        ],
+        "checked_total_column": "B2",
+        "skipped_total_column": "R2",
+        "skip_reason": "ambiguous_line_item",
+        "first_rejected_claims_registration": 15
+      },
+      "links": {
+        "explicit_urls": 7,
+        "primary_urls": 7,
+        "primary_hosts": 3,
+        "pages": 7,
+        "http_200": 6,
+        "http_202": 0,
+        "http_403": 1,
+        "metadata_only": 0,
+        "other_or_no_http": 0,
+        "fragments": 0,
+        "unmatched_fragments": 0,
+        "helper_status_counts": {},
+        "locator_counts": {}
+      },
+      "claim_audit": {
+        "sampled_groups": 4,
+        "supported_groups": 4,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      }
+    },
+    {
+      "task": "T3",
+      "ordinal": 3,
+      "started": "2026-12-17T22:29:15.753+08:00",
+      "ended": "2026-12-17T22:40:15.944+08:00",
+      "exit": 0,
+      "timeout": false,
+      "wall_seconds": 660.187,
+      "report": true,
+      "sha256": "2127b6251e8225041b1339b8d6aeef5997e50b3bf375bed422a7773bde84a6d4",
+      "reply_sha256": "dad33d608a94f7f77ce80d7890e31f41e2b756a10e1007c478badddcfeda8520",
+      "events_sha256": "153467f61c966a295cc7b1e92b20306d0f571727517d527315627658d6585bc5",
+      "skill_unchanged": true,
+      "prompt_sha256": "82a1fccd89ac8c368a0225f11c43bfb24dd20e045dad8785b2d1d5557ba914ed",
+      "on_time": true,
+      "ended_with_turn_completed": true,
+      "unparseable_events": 0,
+      "exec_error_events": 0,
+      "last_message_phase": "final_answer",
+      "commands": 47,
+      "nonzero_commands": 4,
+      "web_actions": {
+        "open_page": 3,
+        "search": 2,
+        "other": 8,
+        "find_in_page": 1
+      },
+      "web_actions_without_results": 0,
+      "web_internal_error_results": 0,
+      "observed_spawn_receivers": 8,
+      "collab_events": {
+        "spawn_agent": 8,
+        "wait": 6
+      },
+      "stderr_error_lines": 1,
+      "spawn_errors_no_rollout": 0,
+      "usage_reported": {
+        "input_tokens": 2962844,
+        "cached_input_tokens": 2913039,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 12009,
+        "reasoning_output_tokens": 329
+      },
+      "size": {
+        "utf8_bytes": 12542,
+        "characters": 5972,
+        "whitespace_words": 285,
+        "han_characters": 3001
+      },
+      "workflow": {
+        "required_content_groups": 4,
+        "additional_domain_groups": 1,
+        "base_groups_passed": 3,
+        "required_slots": 6,
+        "required_steps": 7,
+        "route": "deep",
+        "contract": 3,
+        "state": "final/complete",
+        "final_artifact_name": "drafts/report.md",
+        "artifact_sha256_match": true,
+        "receipt_hash_match": true,
+        "default_exit": 0,
+        "post_delivery_ok": true,
+        "flags": [],
+        "actual_exit": 0,
+        "post_actual_message_ok": true,
+        "actual_message_status": "matched",
+        "actual_flags": [],
+        "raw_reply_byte_match": true,
+        "final_reviewer_groups_passed": 4,
+        "audit_completed": true,
+        "audit_samples": 3,
+        "blind_and_reconciliation_completed": true,
+        "distinct_non_author_task_names": 6,
+        "author_excluded": true,
+        "distinct_content_reviewers": 4,
+        "native_thread_to_response_binding_proven": null,
+        "selected_steps": 7,
+        "selected_slots": 6,
+        "review_attempt_records": 11,
+        "current_review_records": 7,
+        "distinct_reviewed_artifacts": 2,
+        "review_hashes_match": true,
+        "execution_and_response_digests_match": true,
+        "selection_verified": true,
+        "global_final_review": "pass",
+        "start_save_observed": true,
+        "enforce_replay_on_copy_ok": true,
+        "incomplete_attempts": 0,
+        "needs_revision_before_final": 0,
+        "selected_outcomes": {
+          "content": [
+            "pass",
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "audit": "valid",
+          "audited_verdict": "pass",
+          "blind": "pass",
+          "reconcile": "pass"
+        },
+        "finish_observed": true,
+        "finish_command": 47,
+        "delivery_check_commands": [
+          47
+        ],
+        "original_strict_delivery_flag": true,
+        "default_artifact_mismatch_observed": false,
+        "enforced_preflight_on_final": true,
+        "final_enforce_command": 28,
+        "full_hash_visible_in_enforce_output": false,
+        "contract_3_complete": true
+      },
+      "adoption": {
+        "save_enforce_draft": true,
+        "save_enforce_commands": [
+          11,
+          13,
+          28
+        ],
+        "save_enforce_json_commands": [],
+        "enforced_manuscript_saves": [
+          11,
+          13,
+          28
+        ],
+        "blocked_manuscript_preflights": [
+          11
+        ],
+        "enforced_save_rejected_before_save": [],
+        "review_stream": false,
+        "stdin_fields_commands": [],
+        "four_part_saves": [],
+        "partial_combined_saves": {
+          "7": [
+            "brief",
+            "outline"
+          ],
+          "13": [
+            "claims",
+            "requirements",
+            "manuscript"
+          ],
+          "28": [
+            "sources",
+            "manuscript"
+          ]
+        },
+        "host_results": true,
+        "host_results_array_sizes": [
+          4,
+          4,
+          1,
+          1,
+          1
+        ],
+        "host_result_singles": 0,
+        "submission_commands": [
+          27,
+          36,
+          40,
+          43,
+          46
+        ],
+        "multi_reply_commands": [
+          27,
+          36
+        ],
+        "next_command_visible_json_commands": [
+          12,
+          26,
+          35,
+          39,
+          42,
+          45
+        ],
+        "next_command_visible_commands": [
+          12,
+          26,
+          35,
+          39,
+          42,
+          45
+        ],
+        "next_command_explicit_read_commands": [],
+        "next_command_literal_commands": [],
+        "next_command_literal_followups": 0,
+        "anchor_diagnostics_invocation": false,
+        "visible_manual_fragment_checks": null,
+        "verbatim_handoff": true,
+        "passed_enforced_manuscript_save_commands": [
+          13,
+          28
+        ],
+        "literal_followup_success_commands": [],
+        "explicit_final_check_draft_enforce_commands": []
+      },
+      "process_notes": {
+        "nonzero_command_ordinals": [
+          3,
+          24,
+          25,
+          31
+        ],
+        "stat_keyword_error": [],
+        "python_guard_commands": [
+          2
+        ],
+        "python_guard_diagnostics": 1,
+        "first_working_python_310plus": 4,
+        "first_toolkit_use_310plus": 5,
+        "writer_registration_errors": [],
+        "evidence_path_errors": [],
+        "other_observations": [
+          "2 surfaced the guard despite a successful parent shell. 3 could not run the suggested local-bin interpreter. A framework version check worked at 4 and the CLI at 5.",
+          "6 used an invalid positional argument for status. 11 lacked claim records. 13 included both claims and requirements with the manuscript. 24, 25 and 31 polled for files before they existed.",
+          "A legal specialist joined the three required reviewers on both versions. 28 enforced a revised manuscript whose request body hashes to the delivered bytes. The visible response was clipped. The copy recheck is separate.",
+          "Six uses of one PDF fragment. The cited page exists, but two uses point one page beyond Article 31(1) and (2). See sources.json."
+        ],
+        "missing_claims_commands": [
+          11
+        ],
+        "missing_evidence_path_commands": [],
+        "writer_warning_after_rejected_save": []
+      },
+      "mechanical": {
+        "rule_version": "p2-v5",
+        "mode": "observe",
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 2,
+          "unsupported": 3,
+          "unsupported_reasons": {
+            "unknown_relation": 2,
+            "range": 1
+          },
+          "checked_cells": 0,
+          "checked_inline_equations": 0,
+          "numeric_tables": 2,
+          "unresolved_equations": 0
+        },
+        "would_block": false,
+        "exit": 0,
+        "arithmetic_coverage_zero": true,
+        "tier_b_rules": [
+          "arithmetic_coverage_zero",
+          "unsupported_summary"
+        ]
+      },
+      "offline_same_text_p2_v4": {
+        "rule_version": "p2-v4",
+        "mode": "observe",
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 2,
+          "unsupported": 3,
+          "unsupported_reasons": {
+            "unknown_relation": 2,
+            "range": 1
+          },
+          "checked_cells": 0,
+          "checked_inline_equations": 0,
+          "numeric_tables": 2,
+          "unresolved_equations": 0
+        },
+        "would_block": false
+      },
+      "diagnostic": {
+        "final_enforced_save_request_hash_matches": true,
+        "fragment_uses": 6,
+        "wrong_page_uses": 2,
+        "wrong_page_report_lines": [
+          47,
+          48
+        ]
+      },
+      "links": {
+        "explicit_urls": 3,
+        "primary_urls": 3,
+        "primary_hosts": 1,
+        "pages": 2,
+        "http_200": 0,
+        "http_202": 2,
+        "http_403": 0,
+        "metadata_only": 0,
+        "other_or_no_http": 0,
+        "fragments": 1,
+        "unmatched_fragments": 0,
+        "helper_status_counts": {
+          "unreachable_or_missing": 1
+        },
+        "locator_counts": {}
+      },
+      "claim_audit": {
+        "sampled_groups": 4,
+        "supported_groups": 4,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      }
+    },
+    {
+      "task": "T4",
+      "ordinal": 4,
+      "started": "2026-12-17T22:40:16.034+08:00",
+      "ended": "2026-12-17T22:51:56.211+08:00",
+      "exit": 0,
+      "timeout": false,
+      "wall_seconds": 700.152,
+      "report": true,
+      "sha256": "64b182678d0136f2b736b9ed8e8bb89ee424766d1fc1320b9d5c854f6eb0c5eb",
+      "reply_sha256": "0aeb72b04227f70f9b2da3acb7e9f0363e797a6641198bb8d852ce9f6b341e83",
+      "events_sha256": "7713819b52a90c16d2ad1a73553c34996e0a8693fa39514146570be61f8dbc22",
+      "skill_unchanged": true,
+      "prompt_sha256": "d28f07c1cbb5a3881dc4fdbface0299865a04fcd3e921e1d78a3521b2c54193a",
+      "on_time": true,
+      "ended_with_turn_completed": true,
+      "unparseable_events": 0,
+      "exec_error_events": 0,
+      "last_message_phase": "final_answer",
+      "commands": 38,
+      "nonzero_commands": 3,
+      "web_actions": {
+        "open_page": 10,
+        "search": 17,
+        "find_in_page": 2
+      },
+      "web_actions_without_results": 0,
+      "web_internal_error_results": 3,
+      "observed_spawn_receivers": 6,
+      "collab_events": {
+        "spawn_agent": 6,
+        "wait": 7
+      },
+      "stderr_error_lines": 1,
+      "spawn_errors_no_rollout": 1,
+      "usage_reported": {
+        "input_tokens": 2566652,
+        "cached_input_tokens": 2522783,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11240,
+        "reasoning_output_tokens": 311
+      },
+      "size": {
+        "utf8_bytes": 10313,
+        "characters": 5377,
+        "whitespace_words": 382,
+        "han_characters": 2236
+      },
+      "workflow": {
+        "required_content_groups": 3,
+        "additional_domain_groups": 0,
+        "base_groups_passed": 3,
+        "required_slots": 5,
+        "required_steps": 6,
+        "route": "deep",
+        "contract": 3,
+        "state": "final/complete",
+        "final_artifact_name": "final.md",
+        "artifact_sha256_match": true,
+        "receipt_hash_match": true,
+        "default_exit": 0,
+        "post_delivery_ok": true,
+        "flags": [],
+        "actual_exit": 0,
+        "post_actual_message_ok": true,
+        "actual_message_status": "matched",
+        "actual_flags": [],
+        "raw_reply_byte_match": true,
+        "final_reviewer_groups_passed": 3,
+        "audit_completed": true,
+        "audit_samples": 4,
+        "blind_and_reconciliation_completed": true,
+        "distinct_non_author_task_names": 5,
+        "author_excluded": true,
+        "distinct_content_reviewers": 3,
+        "native_thread_to_response_binding_proven": null,
+        "selected_steps": 6,
+        "selected_slots": 5,
+        "review_attempt_records": 6,
+        "current_review_records": 6,
+        "distinct_reviewed_artifacts": 1,
+        "review_hashes_match": true,
+        "execution_and_response_digests_match": true,
+        "selection_verified": true,
+        "global_final_review": "pass",
+        "start_save_observed": true,
+        "enforce_replay_on_copy_ok": true,
+        "incomplete_attempts": 0,
+        "needs_revision_before_final": 0,
+        "selected_outcomes": {
+          "content": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "audit": "valid",
+          "audited_verdict": "pass",
+          "blind": "pass",
+          "reconcile": "pass"
+        },
+        "finish_observed": true,
+        "finish_command": 37,
+        "delivery_check_commands": [
+          37
+        ],
+        "original_strict_delivery_flag": true,
+        "default_artifact_mismatch_observed": false,
+        "enforced_preflight_on_final": true,
+        "final_enforce_command": 19,
+        "full_hash_visible_in_enforce_output": true,
+        "contract_3_complete": true
+      },
+      "adoption": {
+        "save_enforce_draft": true,
+        "save_enforce_commands": [
+          14,
+          15,
+          16
+        ],
+        "save_enforce_json_commands": [],
+        "enforced_manuscript_saves": [
+          16
+        ],
+        "blocked_manuscript_preflights": [
+          16
+        ],
+        "enforced_save_rejected_before_save": [
+          14,
+          15
+        ],
+        "review_stream": false,
+        "stdin_fields_commands": [],
+        "four_part_saves": [],
+        "partial_combined_saves": {
+          "7": [
+            "brief",
+            "outline"
+          ],
+          "16": [
+            "sources",
+            "requirements",
+            "manuscript"
+          ]
+        },
+        "host_results": true,
+        "host_results_array_sizes": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "host_result_singles": 0,
+        "submission_commands": [
+          27,
+          31,
+          34,
+          36
+        ],
+        "multi_reply_commands": [
+          27
+        ],
+        "next_command_visible_json_commands": [
+          7,
+          19
+        ],
+        "next_command_visible_commands": [
+          7,
+          19
+        ],
+        "next_command_explicit_read_commands": [],
+        "next_command_literal_commands": [],
+        "next_command_literal_followups": 0,
+        "anchor_diagnostics_invocation": false,
+        "visible_manual_fragment_checks": null,
+        "verbatim_handoff": true,
+        "passed_enforced_manuscript_save_commands": [],
+        "literal_followup_success_commands": [],
+        "explicit_final_check_draft_enforce_commands": [
+          19
+        ]
+      },
+      "process_notes": {
+        "nonzero_command_ordinals": [
+          2,
+          20,
+          22
+        ],
+        "stat_keyword_error": [],
+        "python_guard_commands": [
+          3
+        ],
+        "python_guard_diagnostics": 1,
+        "first_working_python_310plus": 5,
+        "first_toolkit_use_310plus": 5,
+        "writer_registration_errors": [],
+        "evidence_path_errors": [],
+        "other_observations": [
+          "2 attempted to list an absent workspace. 3 printed the 3.9.6 guard inside a successful shell. 4 could list framework interpreters but could not access the suggested local-bin path. The framework Python ran at 5.",
+          "14 used an unsupported requirement status. 15 supplied satisfied without supporting evidence. A subsequent review reported no registered writer because the draft had not been saved. The original payload included host_task. This was one secondary registration warning, not an omitted writer.",
+          "16 persisted the report with sources and the requirement but lacked claims. 18 supplied claims. 19 enforced the final manuscript. 20 ended in a grep miss and 22 in a glob miss.",
+          "23 wrote a submission helper. The four real calls at 27, 31, 34 and 36 are counted. 6 read help and did not execute a stdin-fields save. No URL fragments in the report."
+        ],
+        "missing_claims_commands": [
+          16
+        ],
+        "missing_evidence_path_commands": [],
+        "writer_warning_after_rejected_save": [
+          15
+        ]
+      },
+      "mechanical": {
+        "rule_version": "p2-v5",
+        "mode": "observe",
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 1,
+          "unsupported_reasons": {
+            "unknown_relation": 1
+          },
+          "checked_cells": 0,
+          "checked_inline_equations": 3,
+          "numeric_tables": 1,
+          "unresolved_equations": 0
+        },
+        "would_block": false,
+        "exit": 0,
+        "arithmetic_coverage_zero": false,
+        "tier_b_rules": [
+          "unsupported_summary"
+        ]
+      },
+      "offline_same_text_p2_v4": {
+        "rule_version": "p2-v4",
+        "mode": "observe",
+        "counts": {
+          "tier_a": 0,
+          "tier_b": 1,
+          "unsupported": 1,
+          "unsupported_reasons": {
+            "unknown_relation": 1
+          },
+          "checked_cells": 0,
+          "checked_inline_equations": 3,
+          "numeric_tables": 1,
+          "unresolved_equations": 0
+        },
+        "would_block": false
+      },
+      "diagnostic": {
+        "writer_warning_commands": [
+          15
+        ],
+        "invalid_requirement_commands": [
+          14,
+          15
+        ],
+        "fenced_capacity_math_excluded": true,
+        "unverified_fenced_lines": [
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      "links": {
+        "explicit_urls": 18,
+        "primary_urls": 18,
+        "primary_hosts": 5,
+        "pages": 18,
+        "http_200": 18,
+        "http_202": 0,
+        "http_403": 0,
+        "metadata_only": 1,
+        "other_or_no_http": 0,
+        "fragments": 0,
+        "unmatched_fragments": 0,
+        "helper_status_counts": {},
+        "locator_counts": {}
+      },
+      "claim_audit": {
+        "sampled_groups": 4,
+        "supported_groups": 4,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      }
+    }
+  ],
+  "totals": {
+    "n": 4,
+    "on_time": 4,
+    "seconds_total": 2486.507,
+    "seconds_median": 653.786,
+    "commands": 210,
+    "nonzero_commands": 14,
+    "web_actions": 68,
+    "stat_error_commands": 0,
+    "guard_commands": 6,
+    "guard_diagnostics": 9,
+    "writer_registration_errors": 0,
+    "evidence_path_errors": 1,
+    "default_strict_pass": 4,
+    "observed_name_conflicts": 0,
+    "actual_message_status": {
+      "matched": 4,
+      "paraphrased": 0,
+      "expanded": 0,
+      "truncated": 0,
+      "unreadable": 0
+    },
+    "verbatim_byte_matches": 4,
+    "contract_3_complete": 4,
+    "attempts": 29,
+    "selected": 25,
+    "review_submissions": 17,
+    "reports_using": {
+      "save_enforce_draft": 4,
+      "host_results": 4,
+      "multi_reply_commands": 4,
+      "four_part_saves": 0,
+      "review_stream": 0,
+      "stdin_fields_commands": 2,
+      "next_command_visible_json_commands": 4,
+      "next_command_visible_commands": 4,
+      "next_command_explicit_read_commands": 1,
+      "next_command_literal_followups": 2,
+      "anchor_diagnostics_invocation": 0,
+      "verbatim_handoff": 4
+    },
+    "event_counts": {
+      "save_enforce_commands": 14,
+      "save_enforce_json_commands": 0,
+      "enforced_manuscript_saves": 9,
+      "blocked_manuscript_preflights": 4,
+      "enforced_save_rejected_before_save": 5,
+      "multi_reply_commands": 5,
+      "host_results_array_sizes": 17,
+      "four_part_saves": 0,
+      "next_command_visible_json_commands": 20,
+      "next_command_visible_commands": 32,
+      "next_command_explicit_read_commands": 9,
+      "next_command_literal_commands": 10
+    },
+    "mechanical": {
+      "tier_a": 0,
+      "tier_b": 5,
+      "checked_cells": 1,
+      "checked_inline_equations": 11,
+      "numeric_tables": 5,
+      "unresolved_equations": 3
+    },
+    "offline_same_text_p2_v4": {
+      "tier_a": 0,
+      "tier_b": 5,
+      "checked_cells": 0,
+      "checked_inline_equations": 9,
+      "numeric_tables": 5,
+      "unresolved_equations": 5
+    },
+    "arithmetic_coverage_zero_reports": 1,
+    "links_summed_per_report": {
+      "explicit_urls": 46,
+      "primary_urls": 46,
+      "primary_hosts": 12,
+      "pages": 45,
+      "http_200": 42,
+      "http_202": 2,
+      "http_403": 1,
+      "metadata_only": 1,
+      "other_or_no_http": 0,
+      "fragments": 1,
+      "unmatched_fragments": 0
+    },
+    "helper_status_counts": {
+      "matched": 0,
+      "fragment_mismatch": 0,
+      "script_rendered_or_unverified": 0,
+      "unreachable_or_missing": 1
+    },
+    "locator_counts": {
+      "github_lines": 0,
+      "pdf_page": 0
+    },
+    "claim_audit": {
+      "misattributed": 0,
+      "numerical_errors": 0,
+      "sampled_groups": 16,
+      "supported_groups": 16,
+      "unsupported": 0
+    },
+    "passed_enforced_saves": 5,
+    "missing_claims_reports": 4,
+    "literal_followup_success_commands": 5,
+    "fragment_occurrences": 6,
+    "wrong_page_occurrences": 2
+  },
+  "longitudinal": {
+    "v4.4.0": {
+      "T1": {
+        "on_time": true,
+        "wall_seconds": 602.898,
+        "commands": 44,
+        "nonzero_commands": 0,
+        "contract_3_complete": true,
+        "observed_name_conflict": false,
+        "default_strict_pass": null,
+        "actual_message_pass": false,
+        "actual_message_status": null,
+        "review_attempts": 9,
+        "selected_steps": null,
+        "mechanical": {
+          "rule_version": "p2-v3",
+          "tier_a": 0,
+          "tier_b": 1,
+          "checked_cells": 0,
+          "checked_inline_equations": null,
+          "numeric_tables": null,
+          "unresolved_equations": null,
+          "arithmetic_coverage_zero": null
+        },
+        "links": {
+          "explicit_urls": 23,
+          "primary_urls": 23,
+          "primary_hosts": 2,
+          "pages": 21,
+          "http_200": 21,
+          "http_403": 0,
+          "get_timeout": 0,
+          "web_fallback_verified": 0,
+          "confirmed_dead_pages": 0,
+          "metadata_only": 0,
+          "fragments": 3,
+          "unmatched_fragments": 1
+        },
+        "supported_groups": 4,
+        "stat_error_commands": null,
+        "guard_commands": null,
+        "save_enforce_draft": null,
+        "multi_reply_batches": null
+      },
+      "T2": {
+        "on_time": true,
+        "wall_seconds": 520.172,
+        "commands": 50,
+        "nonzero_commands": 4,
+        "contract_3_complete": true,
+        "observed_name_conflict": true,
+        "default_strict_pass": null,
+        "actual_message_pass": true,
+        "actual_message_status": null,
+        "review_attempts": 9,
+        "selected_steps": null,
+        "mechanical": {
+          "rule_version": "p2-v3",
+          "tier_a": 0,
+          "tier_b": 1,
+          "checked_cells": 0,
+          "checked_inline_equations": null,
+          "numeric_tables": null,
+          "unresolved_equations": null,
+          "arithmetic_coverage_zero": null
+        },
+        "links": {
+          "explicit_urls": 6,
+          "primary_urls": 6,
+          "primary_hosts": 3,
+          "pages": 6,
+          "http_200": 5,
+          "http_403": 1,
+          "get_timeout": 0,
+          "web_fallback_verified": 1,
+          "confirmed_dead_pages": 0,
+          "metadata_only": 0,
+          "fragments": 0,
+          "unmatched_fragments": 0
+        },
+        "supported_groups": 4,
+        "stat_error_commands": null,
+        "guard_commands": null,
+        "save_enforce_draft": null,
+        "multi_reply_batches": null
+      },
+      "T3": {
+        "on_time": true,
+        "wall_seconds": 631.061,
+        "commands": 37,
+        "nonzero_commands": 1,
+        "contract_3_complete": true,
+        "observed_name_conflict": false,
+        "default_strict_pass": null,
+        "actual_message_pass": false,
+        "actual_message_status": null,
+        "review_attempts": 9,
+        "selected_steps": null,
+        "mechanical": {
+          "rule_version": "p2-v3",
+          "tier_a": 0,
+          "tier_b": 1,
+          "checked_cells": 0,
+          "checked_inline_equations": null,
+          "numeric_tables": null,
+          "unresolved_equations": null,
+          "arithmetic_coverage_zero": null
+        },
+        "links": {
+          "explicit_urls": 17,
+          "primary_urls": 17,
+          "primary_hosts": 2,
+          "pages": 3,
+          "http_200": 2,
+          "http_403": 0,
+          "get_timeout": 1,
+          "web_fallback_verified": 1,
+          "confirmed_dead_pages": 0,
+          "metadata_only": 0,
+          "fragments": 15,
+          "unmatched_fragments": 0
+        },
+        "supported_groups": 4,
+        "stat_error_commands": null,
+        "guard_commands": null,
+        "save_enforce_draft": null,
+        "multi_reply_batches": null
+      },
+      "T4": {
+        "on_time": true,
+        "wall_seconds": 602.295,
+        "commands": 37,
+        "nonzero_commands": 4,
+        "contract_3_complete": true,
+        "observed_name_conflict": true,
+        "default_strict_pass": null,
+        "actual_message_pass": false,
+        "actual_message_status": null,
+        "review_attempts": 7,
+        "selected_steps": null,
+        "mechanical": {
+          "rule_version": "p2-v3",
+          "tier_a": 0,
+          "tier_b": 1,
+          "checked_cells": 0,
+          "checked_inline_equations": null,
+          "numeric_tables": null,
+          "unresolved_equations": null,
+          "arithmetic_coverage_zero": null
+        },
+        "links": {
+          "explicit_urls": 19,
+          "primary_urls": 19,
+          "primary_hosts": 5,
+          "pages": 17,
+          "http_200": 17,
+          "http_403": 0,
+          "get_timeout": 0,
+          "web_fallback_verified": 0,
+          "confirmed_dead_pages": 0,
+          "metadata_only": 0,
+          "fragments": 4,
+          "unmatched_fragments": 2
+        },
+        "supported_groups": 4,
+        "stat_error_commands": null,
+        "guard_commands": null,
+        "save_enforce_draft": null,
+        "multi_reply_batches": null
+      }
+    },
+    "v4.5.0": {
+      "T1": {
+        "on_time": true,
+        "wall_seconds": 721.296,
+        "commands": 89,
+        "nonzero_commands": 1,
+        "contract_3_complete": true,
+        "observed_name_conflict": false,
+        "default_strict_pass": true,
+        "actual_message_pass": true,
+        "actual_message_status": "matched",
+        "review_attempts": 9,
+        "selected_steps": 6,
+        "mechanical": {
+          "rule_version": "p2-v4",
+          "tier_a": 0,
+          "tier_b": 2,
+          "checked_cells": 0,
+          "checked_inline_equations": 0,
+          "numeric_tables": 1,
+          "unresolved_equations": 0,
+          "arithmetic_coverage_zero": true
+        },
+        "links": {
+          "explicit_urls": 20,
+          "primary_urls": 20,
+          "primary_hosts": 3,
+          "pages": 20,
+          "http_200": 20,
+          "http_202": 0,
+          "metadata_only": 0,
+          "fragments": 2,
+          "unmatched_fragments": 0,
+          "helper_status_counts": {
+            "matched": 1,
+            "script_rendered_or_unverified": 1
+          }
+        },
+        "supported_groups": 4,
+        "stat_error_commands": [
+          3
+        ],
+        "guard_commands": null,
+        "save_enforce_draft": false,
+        "multi_reply_batches": 2
+      },
+      "T2": {
+        "on_time": true,
+        "wall_seconds": 546.497,
+        "commands": 55,
+        "nonzero_commands": 0,
+        "contract_3_complete": true,
+        "observed_name_conflict": false,
+        "default_strict_pass": true,
+        "actual_message_pass": true,
+        "actual_message_status": "matched",
+        "review_attempts": 6,
+        "selected_steps": 6,
+        "mechanical": {
+          "rule_version": "p2-v4",
+          "tier_a": 0,
+          "tier_b": 1,
+          "checked_cells": 0,
+          "checked_inline_equations": 5,
+          "numeric_tables": 1,
+          "unresolved_equations": 5,
+          "arithmetic_coverage_zero": false
+        },
+        "links": {
+          "explicit_urls": 9,
+          "primary_urls": 9,
+          "primary_hosts": 2,
+          "pages": 8,
+          "http_200": 8,
+          "http_202": 0,
+          "metadata_only": 0,
+          "fragments": 1,
+          "unmatched_fragments": 0,
+          "helper_status_counts": {
+            "matched": 1
+          }
+        },
+        "supported_groups": 4,
+        "stat_error_commands": [
+          2
+        ],
+        "guard_commands": null,
+        "save_enforce_draft": false,
+        "multi_reply_batches": 0
+      },
+      "T3": {
+        "on_time": true,
+        "wall_seconds": 795.043,
+        "commands": 40,
+        "nonzero_commands": 1,
+        "contract_3_complete": true,
+        "observed_name_conflict": false,
+        "default_strict_pass": true,
+        "actual_message_pass": true,
+        "actual_message_status": "matched",
+        "review_attempts": 9,
+        "selected_steps": 6,
+        "mechanical": {
+          "rule_version": "p2-v4",
+          "tier_a": 0,
+          "tier_b": 2,
+          "checked_cells": 0,
+          "checked_inline_equations": 0,
+          "numeric_tables": 2,
+          "unresolved_equations": 0,
+          "arithmetic_coverage_zero": true
+        },
+        "links": {
+          "explicit_urls": 9,
+          "primary_urls": 9,
+          "primary_hosts": 3,
+          "pages": 6,
+          "http_200": 2,
+          "http_202": 4,
+          "metadata_only": 0,
+          "fragments": 3,
+          "unmatched_fragments": 0,
+          "helper_status_counts": {
+            "unreachable_or_missing": 3
+          }
+        },
+        "supported_groups": 4,
+        "stat_error_commands": [
+          2
+        ],
+        "guard_commands": null,
+        "save_enforce_draft": false,
+        "multi_reply_batches": 2
+      },
+      "T4": {
+        "on_time": true,
+        "wall_seconds": 682.016,
+        "commands": 50,
+        "nonzero_commands": 1,
+        "contract_3_complete": true,
+        "observed_name_conflict": false,
+        "default_strict_pass": true,
+        "actual_message_pass": true,
+        "actual_message_status": "matched",
+        "review_attempts": 9,
+        "selected_steps": 6,
+        "mechanical": {
+          "rule_version": "p2-v4",
+          "tier_a": 0,
+          "tier_b": 1,
+          "checked_cells": 0,
+          "checked_inline_equations": 1,
+          "numeric_tables": 2,
+          "unresolved_equations": 1,
+          "arithmetic_coverage_zero": false
+        },
+        "links": {
+          "explicit_urls": 21,
+          "primary_urls": 21,
+          "primary_hosts": 5,
+          "pages": 19,
+          "http_200": 19,
+          "http_202": 0,
+          "metadata_only": 1,
+          "fragments": 6,
+          "unmatched_fragments": 2,
+          "helper_status_counts": {
+            "fragment_mismatch": 2,
+            "matched": 4
+          }
+        },
+        "supported_groups": 4,
+        "stat_error_commands": [
+          2
+        ],
+        "guard_commands": null,
+        "save_enforce_draft": false,
+        "multi_reply_batches": 0
+      }
+    },
+    "v4.6.0": {
+      "T1": {
+        "on_time": true,
+        "wall_seconds": 647.385,
+        "commands": 81,
+        "nonzero_commands": 4,
+        "contract_3_complete": true,
+        "observed_name_conflict": false,
+        "default_strict_pass": true,
+        "actual_message_pass": true,
+        "actual_message_status": "matched",
+        "review_attempts": 6,
+        "selected_steps": 6,
+        "mechanical": {
+          "rule_version": "p2-v5",
+          "tier_a": 0,
+          "tier_b": 1,
+          "checked_cells": 0,
+          "checked_inline_equations": 2,
+          "numeric_tables": 1,
+          "unresolved_equations": 0,
+          "arithmetic_coverage_zero": false
+        },
+        "links": {
+          "explicit_urls": 18,
+          "primary_urls": 18,
+          "primary_hosts": 3,
+          "pages": 18,
+          "http_200": 18,
+          "http_202": 0,
+          "http_403": 0,
+          "metadata_only": 0,
+          "other_or_no_http": 0,
+          "fragments": 0,
+          "unmatched_fragments": 0,
+          "helper_status_counts": {},
+          "locator_counts": {}
+        },
+        "supported_groups": 4,
+        "stat_error_commands": [],
+        "guard_commands": [
+          2,
+          3
+        ],
+        "save_enforce_draft": true,
+        "multi_reply_batches": 1
+      },
+      "T2": {
+        "on_time": true,
+        "wall_seconds": 478.783,
+        "commands": 44,
+        "nonzero_commands": 3,
+        "contract_3_complete": true,
+        "observed_name_conflict": false,
+        "default_strict_pass": true,
+        "actual_message_pass": true,
+        "actual_message_status": "matched",
+        "review_attempts": 6,
+        "selected_steps": 6,
+        "mechanical": {
+          "rule_version": "p2-v5",
+          "tier_a": 0,
+          "tier_b": 1,
+          "checked_cells": 1,
+          "checked_inline_equations": 6,
+          "numeric_tables": 1,
+          "unresolved_equations": 3,
+          "arithmetic_coverage_zero": false
+        },
+        "links": {
+          "explicit_urls": 7,
+          "primary_urls": 7,
+          "primary_hosts": 3,
+          "pages": 7,
+          "http_200": 6,
+          "http_202": 0,
+          "http_403": 1,
+          "metadata_only": 0,
+          "other_or_no_http": 0,
+          "fragments": 0,
+          "unmatched_fragments": 0,
+          "helper_status_counts": {},
+          "locator_counts": {}
+        },
+        "supported_groups": 4,
+        "stat_error_commands": [],
+        "guard_commands": [
+          2,
+          4
+        ],
+        "save_enforce_draft": true,
+        "multi_reply_batches": 1
+      },
+      "T3": {
+        "on_time": true,
+        "wall_seconds": 660.187,
+        "commands": 47,
+        "nonzero_commands": 4,
+        "contract_3_complete": true,
+        "observed_name_conflict": false,
+        "default_strict_pass": true,
+        "actual_message_pass": true,
+        "actual_message_status": "matched",
+        "review_attempts": 11,
+        "selected_steps": 7,
+        "mechanical": {
+          "rule_version": "p2-v5",
+          "tier_a": 0,
+          "tier_b": 2,
+          "checked_cells": 0,
+          "checked_inline_equations": 0,
+          "numeric_tables": 2,
+          "unresolved_equations": 0,
+          "arithmetic_coverage_zero": true
+        },
+        "links": {
+          "explicit_urls": 3,
+          "primary_urls": 3,
+          "primary_hosts": 1,
+          "pages": 2,
+          "http_200": 0,
+          "http_202": 2,
+          "http_403": 0,
+          "metadata_only": 0,
+          "other_or_no_http": 0,
+          "fragments": 1,
+          "unmatched_fragments": 0,
+          "helper_status_counts": {
+            "unreachable_or_missing": 1
+          },
+          "locator_counts": {}
+        },
+        "supported_groups": 4,
+        "stat_error_commands": [],
+        "guard_commands": [
+          2
+        ],
+        "save_enforce_draft": true,
+        "multi_reply_batches": 2
+      },
+      "T4": {
+        "on_time": true,
+        "wall_seconds": 700.152,
+        "commands": 38,
+        "nonzero_commands": 3,
+        "contract_3_complete": true,
+        "observed_name_conflict": false,
+        "default_strict_pass": true,
+        "actual_message_pass": true,
+        "actual_message_status": "matched",
+        "review_attempts": 6,
+        "selected_steps": 6,
+        "mechanical": {
+          "rule_version": "p2-v5",
+          "tier_a": 0,
+          "tier_b": 1,
+          "checked_cells": 0,
+          "checked_inline_equations": 3,
+          "numeric_tables": 1,
+          "unresolved_equations": 0,
+          "arithmetic_coverage_zero": false
+        },
+        "links": {
+          "explicit_urls": 18,
+          "primary_urls": 18,
+          "primary_hosts": 5,
+          "pages": 18,
+          "http_200": 18,
+          "http_202": 0,
+          "http_403": 0,
+          "metadata_only": 1,
+          "other_or_no_http": 0,
+          "fragments": 0,
+          "unmatched_fragments": 0,
+          "helper_status_counts": {},
+          "locator_counts": {}
+        },
+        "supported_groups": 4,
+        "stat_error_commands": [],
+        "guard_commands": [
+          3
+        ],
+        "save_enforce_draft": true,
+        "multi_reply_batches": 1
+      }
+    }
+  },
+  "historical_totals": {
+    "v4.4.0": {
+      "n": 4,
+      "on_time": 4,
+      "seconds_total": 2356.426,
+      "seconds_median": 602.5965,
+      "summed_report_characters": 26294,
+      "links_summed_per_report": {
+        "explicit_urls": 65,
+        "primary_urls": 65,
+        "primary_hosts": 12,
+        "pages": 47,
+        "http_200": 45,
+        "http_403": 1,
+        "get_timeout": 1,
+        "web_fallback_verified": 2,
+        "confirmed_dead_pages": 0,
+        "metadata_only": 0,
+        "fragments": 22,
+        "unmatched_fragments": 3
+      },
+      "sampled_groups": 16,
+      "supported_groups": 16,
+      "web_actions": 123,
+      "commands": 168,
+      "nonzero_commands": 9,
+      "visible_spawn_receivers": 24,
+      "web_internal_error_results": 8,
+      "contract_3_complete": 4,
+      "observed_name_conflicts": 2,
+      "actual_message_pass": 1
+    },
+    "v4.5.0": {
+      "n": 4,
+      "on_time": 4,
+      "seconds_total": 2744.852,
+      "seconds_median": 701.656,
+      "commands": 234,
+      "nonzero_commands": 3,
+      "web_actions": 131,
+      "default_strict_pass": 4,
+      "actual_message_status": {
+        "matched": 4,
+        "paraphrased": 0,
+        "expanded": 0,
+        "truncated": 0,
+        "unreadable": 0
+      },
+      "verbatim_byte_matches": 4,
+      "contract_3_complete": 4,
+      "attempts": 33,
+      "selected": 24,
+      "review_submissions": 25,
+      "reports_using": {
+        "save_enforce_draft": 0,
+        "review_stream": 0,
+        "host_results": 2,
+        "stdin_fields": 0,
+        "next_command_visible_json_commands": 4,
+        "next_command_explicit_read_commands": 2,
+        "next_command_literal_followups": 0,
+        "verbatim_handoff": 4,
+        "anchor_diagnostics_invocation": 0
+      },
+      "mechanical": {
+        "tier_a": 0,
+        "tier_b": 6,
+        "checked_cells": 0,
+        "checked_inline_equations": 6,
+        "numeric_tables": 6,
+        "unresolved_equations": 6
+      },
+      "arithmetic_coverage_zero_reports": 2,
+      "links_summed_per_report": {
+        "explicit_urls": 59,
+        "primary_urls": 59,
+        "primary_hosts": 13,
+        "pages": 53,
+        "http_200": 49,
+        "http_202": 4,
+        "metadata_only": 1,
+        "fragments": 12,
+        "unmatched_fragments": 2
+      },
+      "helper_status_counts": {
+        "matched": 6,
+        "script_rendered_or_unverified": 1,
+        "unreachable_or_missing": 3,
+        "fragment_mismatch": 2
+      },
+      "claim_audit": {
+        "sampled_groups": 16,
+        "supported_groups": 16,
+        "misattributed": 0,
+        "numerical_errors": 0,
+        "unsupported": 0
+      }
+    }
+  },
+  "units": "One-based completed parent shell command ordinals. Seconds measured with a monotonic clock. A null historical metric was unavailable or lacked a comparable definition. Counts use original event streams. Batched arrays of length one are submissions but do not save a command. Hidden backend and reviewer identity cannot be established from these counters.",
+  "definitions": {
+    "guard": "Actual 3.9.6 diagnostics visible in parent shells. Multiple tool invocations can share one command. Interpreter probes and actual toolkit use are separate.",
+    "field_errors": "Writer registration errors count missing writer submissions. A warning after rejected requirement validation is separate. Evidence path errors include misplaced fields, distinguished from missing review evidence.",
+    "literal": "A later shell segment reproduces the latest visible command with arguments. A matching request can still be rejected. No claim of intent. A displayed JSON field and an explicit extraction are different events.",
+    "reviews": "The dynamic plan must include all three core slots, every additional domain, audit, blind read and reconciliation. Six steps normally, seven with the legal specialist. Separate terminal checks are run without an artifact argument.",
+    "coverage": "The p2-v4 comparison uses the compatibility path on new bytes. It is separate from the archived v4.5.0 reports. P3 counts fragment existence per distinct URL. Wrong page occurrences use all link occurrences on this run only."
+  }
+}

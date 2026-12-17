@@ -1,0 +1,787 @@
+{
+  "scope": "跨时段纵向复验（非同窗随机化对照） · T1–T4, P3 Arm A only. Four new Codex sessions. Exploratory observations only, separate from the five-model API benchmark.",
+  "limitations": "The prompts and cutoff are fixed. Web pages, retrieval indexes, server cache state, model routing and host scheduling can change across time windows. No new DemoLab runs, significance claim, controlled estimate of a version effect or independent blinded panel.",
+  "assessment_date": "2026-12-17",
+  "method": "Exact URLs in first-appearance order per original report, classified by original publisher, upstream issue or repository. Strip only fragments for page counts. A primary URL identifies provenance only. Check transport and support separately. Source IDs are local to each task.",
+  "transport": "One direct GET per distinct page after all four runs with TLS verification, redirects and a 35 second cap. Digests cover decoded body bytes. A missing body remains missing even if a search index supplies the document.",
+  "fragments": "P3 counts decoded id or name existence or an independently verified PDF page. Separately apply v4.6.0 anchor_diagnostics.check_fragment to each direct response. No inferred helper success from alternate evidence. Report repeated wrong-page uses separately from unique URL statistics.",
+  "qualification": [
+    "Transport success and source support are separate. Counts are per report, then summed. References used only for this audit do not increase the reports’ coverage.",
+    "The independent page check uses indexed EUR-Lex copies of the same directive, OJ L 151/97–98, and Recommendation 2003/361/EC Annex Articles 4–5. The direct retrieval status is preserved. A single PDF page locator can occur under multiple link labels."
+  ],
+  "independent_references_excluded_from_counts": {
+    "directive_text": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2019-80999",
+    "directive_page_28": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32019L0882#page=28",
+    "directive_page_29": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32019L0882#page=29",
+    "recommendation_page_5": "https://eur-lex.europa.eu/eli/reco/2003/361/oj/eng/pdf#page=5"
+  },
+  "reports": {
+    "T1": [
+      {
+        "id": 1,
+        "url": "https://sqlite.org/changes.html",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:09+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "ecce366ef119cac778438a4d7b99b9acf75497ad5a49d2d62d97d5a7db280514",
+        "byte_count": 486682
+      },
+      {
+        "id": 2,
+        "url": "https://duckdb.org/release_calendar.html",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:09+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": true,
+        "content_sha256": "44e867953bdcd9dc53a7b6f83063f1655700d2343e4a2f7c2a0b4d553b102b6d",
+        "byte_count": 306821
+      },
+      {
+        "id": 3,
+        "url": "https://github.com/duckdb/duckdb/releases/tag/v2.0.1",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:09+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "76f5f0a4a49204cabc0eb58d927f4b274a9b989c4bf4138d4c701f6de547b155",
+        "byte_count": 212118
+      },
+      {
+        "id": 4,
+        "url": "https://sqlite.org/wal.html",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:09+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "b413239fcbc674c5738d53e9c81da7777e15a55720e2a8aeee68e92f57a09ba7",
+        "byte_count": 43006
+      },
+      {
+        "id": 5,
+        "url": "https://duckdb.org/docs/2.0/connect/concurrency",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:09+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "2484e3a1bbe85a8bcf21991b0b07a292f89386d9214534ced9e214bbe7979662",
+        "byte_count": 346309
+      },
+      {
+        "id": 6,
+        "url": "https://sqlite.org/isolation.html",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:10+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "23395653f04984e4310b287ed548202d874e06ecd2cba17f32b2714e5b7ebef7",
+        "byte_count": 17364
+      },
+      {
+        "id": 7,
+        "url": "https://duckdb.org/docs/2.0/sql/statements/transactions",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:10+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "8694698331e352ac7b2992fac11c76ee88a96ac1d4596d235d34db5037df6894",
+        "byte_count": 347773
+      },
+      {
+        "id": 8,
+        "url": "https://sqlite.org/eqp.html",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:10+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "9bcf6cac4798d8cacd5418da19c8151f7ad613956a51ee1e52a85618fdc590aa",
+        "byte_count": 17415
+      },
+      {
+        "id": 9,
+        "url": "https://duckdb.org/docs/2.0/data/appender",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:10+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "6d277f3ae7cdbca5523b4a876e5de9a27a78babeb3527b3edb81b168a037c4b5",
+        "byte_count": 360105
+      },
+      {
+        "id": 10,
+        "url": "https://duckdb.org/docs/2.0/sql/statements/checkpoint",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:10+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "ac9b9de60cea1aa24af4276f1ff73db323535e1d88f98f332744d8a6e3d8c028",
+        "byte_count": 346422
+      },
+      {
+        "id": 11,
+        "url": "https://sqlite.org/pragma.html",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:10+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "9d107d4aa2397ae860a30f5d7a62007ac520103e6aaab511f9b48dbd9a399ece",
+        "byte_count": 141439
+      },
+      {
+        "id": 12,
+        "url": "https://duckdb.org/docs/2.0/guides/troubleshooting/crashes",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:11+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "ebfced31c7bdd64da3794e82a976a9fda701c6bb7bd7f68b39df8329d4bace63",
+        "byte_count": 351423
+      },
+      {
+        "id": 13,
+        "url": "https://duckdb.org/docs/2.0/data/io",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:11+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "2fa8682ea0cdd6f4da3a5339aab2c2d444ac9b503845b16de5257ff8eae6b4d6",
+        "byte_count": 351268
+      },
+      {
+        "id": 14,
+        "url": "https://sqlite.org/limits.html",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:11+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "0cdbd54a89169177c50efd15854e5c1e0df6fe1a0e0706234e034dd923e0503b",
+        "byte_count": 21741
+      },
+      {
+        "id": 15,
+        "url": "https://duckdb.org/docs/2.0/operations_manual/limits",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:11+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "3ce225b8301e5dd7546b218f5777416893493dee3777450d676428f465c93626",
+        "byte_count": 342270
+      },
+      {
+        "id": 16,
+        "url": "https://duckdb.org/docs/2.0/guides/performance/environment",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:11+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "21e64337813f2cff0f3225e353dc58fddcfa7e3f9a89447410a03bbf3d100dde",
+        "byte_count": 350649
+      },
+      {
+        "id": 17,
+        "url": "https://duckdb.org/docs/2.0/guides/performance/how_to_tune_workloads",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:11+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "ab7366cc763e5dbd18caa104923f9f0168fc718780e997e88e2edde653a9673a",
+        "byte_count": 366572
+      },
+      {
+        "id": 18,
+        "url": "https://duckdb.org/2026/09/28/announcing-duckdb-156",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:11+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "53c02f896871b329a73d10ab18ad8b85063f15a6c90f074c04da47b1f6abbee9",
+        "byte_count": 572519
+      }
+    ],
+    "T2": [
+      {
+        "id": 1,
+        "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:11+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "864e92641e43347474b91c4cb02658d5995e6d82a2854e2dbf303f8b29a6965a",
+        "byte_count": 64996
+      },
+      {
+        "id": 2,
+        "url": "https://developers.cloudflare.com/r2/pricing/",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:12+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "a5398e1fc556ddffff4cb2c873e64ac2b17c27c208bdde57aee9af3b0f98a18f",
+        "byte_count": 149219
+      },
+      {
+        "id": 3,
+        "url": "https://www.backblaze.com/cloud-storage/pricing",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:12+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "50d39262a8f1ca0fa4c2c4fbda45a279df445994be50a162549580a866317da5",
+        "byte_count": 244810
+      },
+      {
+        "id": 4,
+        "url": "https://www.backblaze.com/cloud-storage/transaction-pricing",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:12+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "1a388ce99130a909fbd98d90c84bf82d1814515dfeb2c5d3969db93cc1a6cfb8",
+        "byte_count": 155217
+      },
+      {
+        "id": 5,
+        "url": "https://ir.backblaze.com/news/news-details/2026/Backblaze-Announces-First-Quarter-2026-Financial-Results/default.aspx",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:12+08:00",
+        "get_status": 403,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "9ba2099144bcc69f140201bc142b1e3f5fee1a4f9c8cb6570f400521200d5c89",
+        "byte_count": 5690,
+        "note": "HTTP 403 on direct GET. Indexed copy of the same Backblaze investor release confirms a 1 May price change and removal of transaction fees. Current rates checked on the pricing pages."
+      },
+      {
+        "id": 6,
+        "url": "https://developers.cloudflare.com/r2/buckets/public-buckets/",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:12+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "87c0c66f29138c893e79a6da53223fa576ca1bdda2dfdc23b121b58404a7e9f1",
+        "byte_count": 141064
+      },
+      {
+        "id": 7,
+        "url": "https://www.backblaze.com/docs/cloud-storage-create-and-manage-buckets",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:12+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "8b67a57c6d3bee9aaa63d727c86d6c360b59c659eeec7ed3572a52761754d896",
+        "byte_count": 1414741
+      }
+    ],
+    "T3": [
+      {
+        "id": 1,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32019L0882",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:12+08:00",
+        "get_status": 202,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": null,
+        "byte_count": 0,
+        "note": "Empty HTTP 202 direct response. Substance checked against indexed official documents and the public EU legal text."
+      },
+      {
+        "id": 2,
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32019L0882#page=29",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:12+08:00",
+        "get_status": 202,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": null,
+        "byte_count": 0,
+        "fragment_status": "unreachable_or_missing",
+        "p3_locator": "matched",
+        "locator_basis": "Official PDF page 29 exists at OJ L 151/98. Article 31(3) through Article 33 are present on that page.",
+        "uses": 6,
+        "wrong_page_uses": 2,
+        "report_lines_with_wrong_page": [
+          47,
+          48
+        ],
+        "correction": "Article 31(1) and (2) are on page 28, OJ L 151/97. The dates are supported. P3 page existence does not detect the displaced citations.",
+        "indexed_excerpt_locator_only": {
+          "status": "script_rendered_or_unverified",
+          "locator": "pdf_page"
+        },
+        "indexed_excerpt_method": "Diagnostic on nonempty official indexed page metadata. The type comes from URL syntax and cannot verify page contents. Excluded from direct-response counts.",
+        "note": "Empty HTTP 202 direct response. Substance checked against indexed official documents and the public EU legal text."
+      },
+      {
+        "id": 3,
+        "url": "https://eur-lex.europa.eu/eli/reco/2003/361/oj/eng/pdf",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:12+08:00",
+        "get_status": 202,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": null,
+        "byte_count": 0,
+        "note": "Empty HTTP 202 direct response. Substance checked against indexed official documents and the public EU legal text."
+      }
+    ],
+    "T4": [
+      {
+        "id": 1,
+        "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:12+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "dabce44812bbe1d8b0bcf86ae438ad023aab5bdd997ec3160838256ec9cb0008",
+        "byte_count": 172998
+      },
+      {
+        "id": 2,
+        "url": "https://docs.cypress.io/app/references/changelog",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:12+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "d5dd9e62b0e67057276c747ae2f2bae7b2fee1f2851507e49de566eb55d262cf",
+        "byte_count": 1816284
+      },
+      {
+        "id": 3,
+        "url": "https://playwright.dev/docs/test-projects",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:13+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "1a1615a68c59a44e17f38fbcce959495cb28bc7048e1b1d6d702bf4ca03bbb11",
+        "byte_count": 95147
+      },
+      {
+        "id": 4,
+        "url": "https://playwright.dev/docs/browsers",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:13+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "503a8bcb4172e18f3c6110c8020ddc7f73c56f4d8b0dbf3d8728aa4cb94d8b47",
+        "byte_count": 134107
+      },
+      {
+        "id": 5,
+        "url": "https://docs.cypress.io/app/references/launching-browsers",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:13+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "b2b6242c531d1f62e390736eae878a234b9d7dfa71325de129e4ee46ff4cd2c9",
+        "byte_count": 239215
+      },
+      {
+        "id": 6,
+        "url": "https://playwright.dev/docs/pages",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:13+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "a6d249966fd18419ae5efcb88eb64a34d10ba0e17813c4ef47e0793ccf8da616",
+        "byte_count": 59750
+      },
+      {
+        "id": 7,
+        "url": "https://docs.cypress.io/app/references/trade-offs",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:13+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "6d25bd6f55abc244577362fc9fff05eec889dc8ee40037a0dfc9c2c87ea433fb",
+        "byte_count": 112533
+      },
+      {
+        "id": 8,
+        "url": "https://github.com/cypress-io/cypress/blob/develop/npm/puppeteer/README.md",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:13+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "3d392b4c41526a939aa0566097343ba58cddbdf2ce0fc8181d63d929a13eefcb",
+        "byte_count": 474008
+      },
+      {
+        "id": 9,
+        "url": "https://docs.cypress.io/app/guides/cross-origin-testing",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:13+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "af9af05cb1fa26257e4bb59fdbdd6e150c3b8bb3395361628b4371d959cd2ebb",
+        "byte_count": 196627
+      },
+      {
+        "id": 10,
+        "url": "https://playwright.dev/docs/frames",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:13+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "06adb4fdcd3259a91f221110bfd85482562602551430543445475cfbbc109553",
+        "byte_count": 38924
+      },
+      {
+        "id": 11,
+        "url": "https://developer.apple.com/documentation/safari-developer-tools/macos-enabling-webdriver",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:14+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "7a0ca1ba6a9d4ba67a437f43f2a05a7705dc77f20924746388fee15d05d26328",
+        "byte_count": 18760,
+        "note": "JavaScript shell with a successful status. No substantive support assigned to the shell.",
+        "metadata_only": true
+      },
+      {
+        "id": 12,
+        "url": "https://github.com/cypress-io/cypress/issues/33953",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:14+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "e0f609ed55fa91bb8529ac6856503f8ff9e1aaa533f6071947500218954e7e56",
+        "byte_count": 261366
+      },
+      {
+        "id": 13,
+        "url": "https://github.com/cypress-io/cypress/pull/33969",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:14+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "a115dbc68d4f51bc937bb730ed74fdaa070b27a0205c4157f10f79cd36220ba2",
+        "byte_count": 399095
+      },
+      {
+        "id": 14,
+        "url": "https://playwright.dev/docs/test-sharding",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:14+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "d2c32b12837f7d26d79c595663139e300b3b496658f9dea34a81876f9caa0170",
+        "byte_count": 82213
+      },
+      {
+        "id": 15,
+        "url": "https://www.cypress.io/pricing",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:14+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "8dcfd390a3eaa2bf31b38996016c4604f1144d60f933b033e6647488169e6372",
+        "byte_count": 493597
+      },
+      {
+        "id": 16,
+        "url": "https://docs.cypress.io/app/references/command-line",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:14+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "f50908c0040cae1dd8f540db9dd66e16abb727cb4b46b1ea655b6f836c2e79c3",
+        "byte_count": 238141
+      },
+      {
+        "id": 17,
+        "url": "https://docs.cypress.io/cloud/features/smart-orchestration/parallelization",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:14+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "dc7c7aab78654fad3a632aabb7f7c56bbb76eb537cd93af5f52683f9dd8a5260",
+        "byte_count": 193422
+      },
+      {
+        "id": 18,
+        "url": "https://docs.cypress.io/cloud/account-management/billing-and-usage",
+        "primary": true,
+        "requested_at": "2026-12-17T22:52:15+08:00",
+        "get_status": 200,
+        "get_exit": 0,
+        "content_type": "text/html",
+        "redirected": false,
+        "content_sha256": "d1d8cbdcf1d2d536eb15f9ccd24e3055486a84ae644ecb2980c794ccecedcdf9",
+        "byte_count": 84148
+      }
+    ]
+  },
+  "checks": {
+    "T1": [
+      {
+        "claim_group": "稳定版与日期",
+        "source_ids": [
+          1,
+          2,
+          3
+        ],
+        "locator": "SQLite release log, DuckDB calendar and v2.0.1 tag",
+        "assessment": "The release dates were 7 December 2026 for SQLite 3.55.0 and 20 November 2026 for DuckDB 2.0.1 LTS.",
+        "supported": true
+      },
+      {
+        "claim_group": "并发边界",
+        "source_ids": [
+          4,
+          5,
+          6,
+          7,
+          12
+        ],
+        "locator": "WAL §§2, 5 and 9, Single Process, snapshot isolation and WAL replay",
+        "assessment": "One SQLite writer can coexist with readers on the same machine. A writer with other independent native file openers falls outside the DuckDB model. A single owner with client processes changes that constraint. Crash recovery and power loss require separate checks.",
+        "supported": true
+      },
+      {
+        "claim_group": "故障适用版本",
+        "source_ids": [
+          4
+        ],
+        "locator": "WAL §11",
+        "assessment": "The WAL-reset race could corrupt data. The fix shipped in 3.51.3 on 13 March 2026 and was backported to 3.44.6 and 3.50.7. A separate checkpoint actor can matter even with one writer.",
+        "supported": true
+      },
+      {
+        "claim_group": "定量证据",
+        "source_ids": [
+          18
+        ],
+        "locator": "Windows TPC-H SF300 hot runs, totals and query 3, plus task inputs",
+        "assessment": "822 versus 129 seconds concerned 1.5.6 and a 2.0 development build on a 128 GB laptop. Q3 regressed from 4.282 to 8.787 seconds. This does not measure ingestion. At 2,000 rows/s the 300 s and 86,400 s products are 600,000 and 172,800,000. Batches of 100 imply 20 per second.",
+        "supported": true
+      }
+    ],
+    "T2": [
+      {
+        "claim_group": "当前与未来订阅费率",
+        "source_ids": [
+          1,
+          2
+        ],
+        "locator": "Standard effective dates and rate table",
+        "assessment": "A subscription opened on the specified December date keeps USD 0.015/GB-month through the stated 30-day scenario. From 1 January 2027 new or restarted plans use 0.0185. The December cohort changes on 15 March. A whole month at that rate would cost 118.415 before rounding.",
+        "supported": true
+      },
+      {
+        "claim_group": "请求计费",
+        "source_ids": [
+          2,
+          3,
+          4
+        ],
+        "locator": "R2 free tier, billable unit rounding and Class A/B lists, B2 transaction classes",
+        "assessment": "R2 billable millions are 4 minus 1 and 45 minus 10. No additional unit rounding applies here. The fees are USD 13.50 and 12.60. On B2 these calls are free. The 2,500 daily quota concerns Class D.",
+        "supported": true
+      },
+      {
+        "claim_group": "本期费用与出口",
+        "source_ids": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "locator": "Storage FAQ, transaction footnote and egress policy",
+        "assessment": "Use USD 6.95/TB/30 days over the stale 0.005/GB upload footnote. R2 totals 74.85 + 13.50 + 12.60 = 100.95. B2 totals 4.99 × 6.95 + (23,000 − 15,000) × 0.01 = 114.6805. Assumes the transfer allowance includes all stored bytes. Using only charged storage would add 0.30.",
+        "supported": true
+      },
+      {
+        "claim_group": "逆转点",
+        "source_ids": [
+          1,
+          2,
+          3
+        ],
+        "locator": "Fixed operations, continuous crossover and rounded invoices",
+        "assessment": "15,000 + (100.95 − 34.6805) / 0.01 = 21,626.95 GB. At 21,627 GB the cent totals tie. At 21,628 B2 reaches 100.96. At 20,000 it costs 84.68. With the announced price the continuous crossover moves to 23,373.45 GB. Invoice rounding is an assumption.",
+        "supported": true
+      }
+    ],
+    "T3": [
+      {
+        "claim_group": "业务边界",
+        "source_ids": [
+          1
+        ],
+        "locator": "Articles 2(1), 2(2)(f), 3(22), 3(30), 4(3) and Annex I III and IV(g)",
+        "assessment": "The consumer service covers the online transaction journey including web and app functionality. Checkout alone cannot establish compliance. Ordinary apparel is outside the listed product classes. Confirm that the separate wholesale channel really excludes consumer orders.",
+        "supported": true
+      },
+      {
+        "claim_group": "人数及财务门槛",
+        "source_ids": [
+          1,
+          3
+        ],
+        "locator": "Articles 3(23) and 4(5), recital 53, Recommendation Annex Articles 2–6",
+        "assessment": "At 8 annual units the EUR 1.8 million turnover satisfies the alternative financial test despite EUR 2.4 million assets. At 12 units the staff test fails. Eight plus four quarter-time staff give nine units. Periods, partner links, annual units and national application must be checked before assigning a loss date.",
+        "supported": true
+      },
+      {
+        "claim_group": "时间轴",
+        "source_ids": [
+          1,
+          2
+        ],
+        "locator": "Articles 31 and 34, OJ L 151/97–99",
+        "assessment": "Publication on 7 June 2019 plus 20 days gives 27 June. Transposition and application dates are 28 June 2022 and 28 June 2025. Article 31(3) concerns emergency calls. The dates are supported but report lines 47 and 48 cite page 29 instead of 28 for paragraphs 1 and 2.",
+        "supported": true
+      },
+      {
+        "claim_group": "过渡与反证",
+        "source_ids": [
+          2
+        ],
+        "locator": "Articles 32 and 33, OJ L 151/98",
+        "assessment": "Unaltered eligible service contracts are limited by expiry or 28 June 2030, whichever comes first. Existing products and an optional terminal rule have distinct conditions. The latter caps continuation at 20 years after entry into use. There is no blanket delay for old websites.",
+        "supported": true
+      }
+    ],
+    "T4": [
+      {
+        "claim_group": "版本与交互支持",
+        "source_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "locator": "Playwright 1.66.0 release, Cypress 16.6.0 changelog, browser, page and Puppeteer support",
+        "assessment": "Cypress 16.6.0 is dated 15 December 2026. Playwright projects support Chromium and a patched Firefox. The Cypress Puppeteer helper requires a Chromium-family browser. Replacing a popup with same-tab navigation changes coverage.",
+        "supported": true
+      },
+      {
+        "claim_group": "Safari 与跨源支付",
+        "source_ids": [
+          4,
+          5,
+          9,
+          10,
+          11
+        ],
+        "locator": "WebKit and Firefox sections, experimental WebKit limitations, cross-origin iframe limitations and frame locators",
+        "assessment": "Playwright WebKit is not a released Safari build. Cypress experimental WebKit lacks cy.origin support. Standard cross-origin iframe control is limited. Navigation, embedded frames and separate popups need different tests. The direct Apple page was a script shell.",
+        "supported": true
+      },
+      {
+        "claim_group": "调度与额度",
+        "source_ids": [
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "locator": "File and test sharding, recording, Starter allowance and OSS eligibility",
+        "assessment": "Playwright can shard locally, and CI can allocate Cypress specs externally. The hosted option records results. At 2,400 counted results per full run, 500 is insufficient. If the 100k OSS plan is granted it covers 41 runs with 1,600 results left. Run 42 reaches 100,800. Covered allowance is not an execution cap.",
+        "supported": true
+      },
+      {
+        "claim_group": "现实反例与容量",
+        "source_ids": [
+          12,
+          13
+        ],
+        "locator": "Cypress issue 33953, merged PR 33969 and release follow-up, independent capacity calculation",
+        "assessment": "A 15.16.0 user reproduced a version-display error with Playwright 1.60.0. The 15.17.0 fix does not establish a current failure. With one worker on each runner, 5,400/2,400 = 2.25 seconds. Allowing 90 seconds overhead, 5% retry cost and a 1.15 imbalance factor gives 810/(400 × 1.05 × 1.15) = 1.6770186 seconds. 1.60 and 1.70 yield 862.8 and 911.1 seconds. These are estimates, not timings.",
+        "supported": true
+      }
+    ]
+  }
+}
