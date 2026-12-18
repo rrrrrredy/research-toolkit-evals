@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from toolkit_loader import EVALS_ROOT as ROOT
-from eval_controls import missing_replay
+from eval_controls import PREFLIGHT_RULES, missing_replay
 import benchmark_metrics
 from benchmark_shadow import assess_shadow, SHADOW_SCORER_VERSION
 import reasoning_guard as guard
@@ -72,14 +72,14 @@ class ReplayTests(unittest.TestCase):
             if row["delivered"]:
                 result = self.check_clean(row["report"])
                 self.assertEqual(result["rule_version"], release.RULE_VERSION)
-                if release.RULE_VERSION in ("p2-v3", "p2-v4", "p2-v5"):
+                if release.RULE_VERSION in PREFLIGHT_RULES[2:]:
                     # Keep the original v2/v3 comparison independent of later coverage gains.
                     old = verify_draft(row["report"], rule_version="p2-v2")
                     prior = verify_draft(row["report"], rule_version="p2-v3")
                     self.assertFalse(prior["would_block"])
                     self.assertEqual(prior["counts"]["unsupported_reasons"], old["counts"]["unsupported_reasons"])
-                if release.RULE_VERSION == "p2-v5":
-                    for version in ("p2-v1", "p2-v2", "p2-v3", "p2-v4"):
+                if release.RULE_VERSION in PREFLIGHT_RULES[4:]:
+                    for version in PREFLIGHT_RULES[:PREFLIGHT_RULES.index(release.RULE_VERSION)]:
                         replay = verify_draft(row["report"], rule_version=version, mode="enforce")
                         self.assertEqual(replay["rule_version"], version)
                         self.assertEqual(replay["tier_a"], [])

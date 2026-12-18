@@ -17,7 +17,7 @@ def missing_replay(test, message):
     test.skipTest(message)
 
 
-PREFLIGHT_RULES = ("p2-v1", "p2-v2", "p2-v3", "p2-v4", "p2-v5")
+PREFLIGHT_RULES = ("p2-v1", "p2-v2", "p2-v3", "p2-v4", "p2-v5", "p2-v6")
 
 
 def supports_v42():
@@ -37,13 +37,15 @@ def supports_v42():
         expected = PREFLIGHT_RULES[:PREFLIGHT_RULES.index(rule) + 1]
         if getattr(verify_draft, "SUPPORTED_RULE_VERSIONS", ()) != expected:
             raise AssertionError("Incomplete preflight history")
-        probes = ("14+28=72", "**14+28=72**", "20×5=0.1千元", "20×5 = $300", "20×5 = **$300**")
+        probes = ("14+28=72", "**14+28=72**", "20×5=0.1千元", "20×5 = $300", "20×5 = **$300**",
+                  "1000 × 1500 = 1.5 million rows", "3 × 5 = 15 million rows")
         semantics = {
-            "p2-v1": (False, False, False, False, False),
-            "p2-v2": (True, False, True, False, False),
-            "p2-v3": (True, True, False, False, False),
-            "p2-v4": (True, True, False, True, False),
-            "p2-v5": (True, True, False, True, True),
+            "p2-v1": (False, False, False, False, False, False, False),
+            "p2-v2": (True, False, True, False, False, True, False),
+            "p2-v3": (True, True, False, False, False, True, False),
+            "p2-v4": (True, True, False, True, False, True, False),
+            "p2-v5": (True, True, False, True, True, True, False),
+            "p2-v6": (True, True, False, True, True, False, True),
         }
         for legacy in expected:
             for text, block in zip(probes, semantics[legacy], strict=True):
