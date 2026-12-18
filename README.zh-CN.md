@@ -6,22 +6,22 @@
 
 ## 离线运行
 
-需要 Python 3.10+ 和保留完整历史的 Git 仓库。CI 固定验证 v4.6.0。离线检查使用本地夹具和模拟响应，无需密钥、付费调用或下载原件。
+需要 Python 3.10+ 和保留完整历史的 Git 仓库。CI 固定验证 v4.6.1。离线检查使用本地夹具和模拟响应，无需密钥、付费调用或下载原件。
 
 ```sh
-git clone --branch v4.6.0 https://github.com/rrrrrredy/research-toolkit.git
+git clone --branch v4.6.1 https://github.com/rrrrrredy/research-toolkit.git
 git clone https://github.com/rrrrrredy/research-toolkit-evals.git
 cd research-toolkit-evals
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_evals.py
 ```
 
-默认读取同级 `../research-toolkit`。也可以先在独立的被测仓库中检出指定标签，再用 `RESEARCH_TOOLKIT_ROOT=/path/to/checkout` 指向它。历史对照会读取固定 Git 对象，协议或运行时不匹配时拒绝重放。实验性 v4b 探针要求匹配的 v4 审阅任务，在 v4.6.0 上，该探针的离线测试使用 v3 合成任务验证模拟收发流程。
+默认读取同级 `../research-toolkit`。也可以先在独立的被测仓库中检出指定标签，再用 `RESEARCH_TOOLKIT_ROOT=/path/to/checkout` 指向它。历史对照会读取固定 Git 对象，协议或运行时不匹配时拒绝重放。实验性 v4b 探针要求匹配的 v4 审阅任务，在 v4.6.1 上，该探针的离线测试使用 v3 合成任务验证模拟收发流程。
 
 [数据与复现说明](evals/README.zh-CN.md)介绍了冻结证据和[裁判量表](evals/rubrics/blinded-pairwise.v2.json)。本机记录放在 `evals/runs/`，来源原件放在 `evals/cache/`，两者均不入库。有历史记录时会追加只读回放。离线入口不会启动实时评测。
 
 ## 验证发布候选版本
 
-推送和拉取请求默认验证[固定的 v4.6.0 提交](https://github.com/rrrrrredy/research-toolkit/commit/721582411b344ec177140a38f23e9ca566af7b36)。要验证候选版本，在本仓 `main` 分支手动运行 `eval-checks.yml`。可选输入 `toolkit_ref` 接受 40 位小写十六进制提交 SHA 或正式标签 `vX.Y.Z`，留空时使用固定版本。打标签前请传入候选提交的完整 SHA。
+推送和拉取请求默认验证[固定的 v4.6.1 提交](https://github.com/rrrrrredy/research-toolkit/commit/657fe73eb9ed17598e6aaa091735b2e94e37726a)。要验证候选版本，在本仓 `main` 分支手动运行 `eval-checks.yml`。可选输入 `toolkit_ref` 接受 40 位小写十六进制提交 SHA 或正式标签 `vX.Y.Z`，留空时使用固定版本。打标签前请传入候选提交的完整 SHA。
 
 ```sh
 gh workflow run eval-checks.yml --repo rrrrrredy/research-toolkit-evals --ref main -f toolkit_ref="$(git -C ../research-toolkit rev-parse HEAD)"

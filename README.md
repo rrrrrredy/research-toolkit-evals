@@ -6,22 +6,22 @@ This independent suite tests [Research Toolkit](https://github.com/rrrrrredy/res
 
 ## Run offline
 
-Use Python 3.10+ and Git with full history. CI tests v4.6.0. The offline checks use synthetic responses and local fixtures. No API key, paid request or source download is required.
+Use Python 3.10+ and Git with full history. CI tests v4.6.1. The offline checks use synthetic responses and local fixtures. No API key, paid request or source download is required.
 
 ```sh
-git clone --branch v4.6.0 https://github.com/rrrrrredy/research-toolkit.git
+git clone --branch v4.6.1 https://github.com/rrrrrredy/research-toolkit.git
 git clone https://github.com/rrrrrredy/research-toolkit-evals.git
 cd research-toolkit-evals
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_evals.py
 ```
 
-Set `RESEARCH_TOOLKIT_ROOT=/path/to/checkout` to test another checkout. The default is `../research-toolkit`. Select a tag in that checkout before running the suite. Historical comparisons read pinned Git objects. A changed protocol or runtime can block replay. In particular the experimental v4b probe requires a matching v4 assignment. On v4.6.0, the offline tests for that probe use synthetic v3 assignments to exercise the transport.
+Set `RESEARCH_TOOLKIT_ROOT=/path/to/checkout` to test another checkout. The default is `../research-toolkit`. Select a tag in that checkout before running the suite. Historical comparisons read pinned Git objects. A changed protocol or runtime can block replay. In particular the experimental v4b probe requires a matching v4 assignment. On v4.6.1, the offline tests for that probe use synthetic v3 assignments to exercise the transport.
 
 [Inputs and reproduction notes](evals/README.md) cover the frozen evidence and [judge rubric](evals/rubrics/blinded-pairwise.v2.json). Keep local receipts in `evals/runs/` and originals in `evals/cache/`. When receipts are present, additional checks replay them read-only. Live runners are separate from this command.
 
 ## Check a release candidate
 
-Push and pull request checks use the [pinned v4.6.0 commit](https://github.com/rrrrrredy/research-toolkit/commit/721582411b344ec177140a38f23e9ca566af7b36). For a candidate, run `eval-checks.yml` on this repository’s `main` branch with the optional `toolkit_ref` input. It accepts a full 40-character lowercase commit SHA or a stable `vX.Y.Z` tag. A blank input uses the pin. Use the exact candidate SHA for the pre-tag gate.
+Push and pull request checks use the [pinned v4.6.1 commit](https://github.com/rrrrrredy/research-toolkit/commit/657fe73eb9ed17598e6aaa091735b2e94e37726a). For a candidate, run `eval-checks.yml` on this repository’s `main` branch with the optional `toolkit_ref` input. It accepts a full 40-character lowercase commit SHA or a stable `vX.Y.Z` tag. A blank input uses the pin. Use the exact candidate SHA for the pre-tag gate.
 
 ```sh
 gh workflow run eval-checks.yml --repo rrrrrredy/research-toolkit-evals --ref main -f toolkit_ref="$(git -C ../research-toolkit rev-parse HEAD)"
